@@ -47,18 +47,18 @@ O **Siliconflower** (v0.18.1, MIT) é um agente de IA para desenvolvimento de so
 ## ⚒️ 2. Anvil — Toolchain offline para agentes de IA no Windows (2º Destaque)
 
 ### 2.1 Visão Geral
-O **Anvil** (`anvil-ai`, v0.3.6, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura. Não precisa de Visual Studio Build Tools.
+O **Anvil** (`anvil-ai`, v0.4.0, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura. Não precisa de Visual Studio Build Tools.
 
 - Código e releases: https://github.com/1155dosilicon/anvil-ai
 - Um único `anvil.exe` (~4 MB, sem dependências). Nenhum binário de terceiros fica no repositório: a receita aponta para os releases oficiais upstream, com hashes fixados.
 
 ### 2.2 Principais Capacidades
-1. **Toolchains:** llvm-mingw 20261117 (Clang/LLVM 23.1, libc++, ld.lld, lldb, clangd, clang-tidy, clang-format), Rust 1.100.1 (`x86_64-pc-windows-gnu` self-contained, com clippy, rustfmt, rust-analyzer e `rust-std` para `gnullvm`), CMake 4.5, CTest e Ninja 1.13. Os executáveis gerados são standalone, sem DLLs extras.
+1. **Toolchains:** llvm-mingw 20261117 (Clang/LLVM 23.1, libc++, ld.lld, lldb, clangd, clang-tidy, clang-format), Rust 1.100.1 (host `x86_64-pc-windows-gnullvm`, com clippy, rustfmt e rust-analyzer: o Rust usa o mesmo runtime C (UCRT) do Clang, então o C/C++ compilado por build scripts, como os dos crates `cc`, rusqlite e ring, liga sem conflito; o alvo `x86_64-pc-windows-gnu` continua disponível como legado), CMake 4.5, CTest e Ninja 1.13. Os executáveis gerados são standalone, sem DLLs extras: a libc++ entra estática por padrão.
 2. **Crates offline:** cache do Cargo com ~60 crates populares e as versões exatas do `Cargo.lock` dos projetos registrados; sem internet, o `cargo` entra em modo offline sozinho.
-3. **Shims multicall:** `clang`, `clang++`, `cargo`, `rustc`, `cmake`, `ninja`, `lldb`, `clangd`, `rust-analyzer` e outros são hard links para o `anvil.exe`, que injeta `PATH`, `CC`, `CXX`, `CARGO_HOME` e `CMAKE_GENERATOR=Ninja`, inclusive para apps GUI.
+3. **Shims multicall:** `clang`, `clang++`, `cargo`, `rustc`, `cmake`, `ninja`, `lldb`, `clangd`, `rust-analyzer` e outros são hard links para o `anvil.exe`, que injeta `PATH`, `CC`, `CXX`, `CARGO_HOME` e `CMAKE_GENERATOR=Ninja`, inclusive para apps GUI. Com o rustup instalado, `cargo +toolchain` e projetos com `rust-toolchain.toml` são repassados ao rustup.
 4. **Servidor MCP com ponte LSP (`anvil mcp`):** 16 tools em JSON-RPC 2.0 sobre stdio: build (`rust_cargo`, `cc_build`), lint e formatação (`cc_lint_format`), testes com falhas estruturadas (`cc_test`), execução (`run_program`, que aponta DLLs faltando e relatórios de ASan/UBSan), depuração (`debug_run`, com LLDB), LSP (`lsp_hover`, `lsp_definition`, `lsp_references`, `lsp_symbols`, `lsp_rename`, `lsp_code_actions`, `lsp_diagnostics`) sobre clangd e rust-analyzer, diagnóstico (`anvil_doctor`) e skills de programação (`skill_list`, `skill_read`).
 5. **Configuração de agentes:** `anvil agents setup` registra o MCP com caminho absoluto e sincroniza as skills no formato de cada agente, preservando o resto da configuração e fazendo backup antes de editar.
-6. **Verificação:** `anvil doctor --smoke-test` compila e executa C, C++ (`-static`), Rust, Rust com `raw-dylib` e Rust `gnullvm` com um `PATH` mínimo do Windows; `anvil bundle sync` e `anvil bundle verify` montam, atualizam e conferem o pendrive.
+6. **Verificação:** `anvil doctor --smoke-test` compila e executa C, C++, Rust, Rust + C (o C e o Rust precisam concordar no runtime C), Rust com `raw-dylib` e os alvos `gnu` e `gnullvm` com um `PATH` mínimo do Windows; `anvil bundle sync` e `anvil bundle verify` montam, atualizam e conferem o pendrive.
 
 ---
 
