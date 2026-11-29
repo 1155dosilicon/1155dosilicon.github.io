@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1155DOSILICON — Agentes de IA e ferramentas open source</title>
-  <meta name="description" content="Projetos open source da 1155DOSILICON: Siliconflower (agente de IA para programar, no Windows e no Linux), AeroTop, Roleta, Recorta, monitores de sistema para Windows, GNOME e LXDE, MarkiiDown, Otimizador Windows e estudos sobre LLMs.">
+  <meta name="description" content="Projetos open source da 1155DOSILICON: Siliconflower (agente de IA para programar, no Windows e no Linux), Anvil (toolchain offline para agentes de IA), posixbox, AeroTop, Roleta, Recorta, monitores de sistema para Windows, GNOME e LXDE, MarkiiDown, Otimizador Windows e estudos sobre LLMs.">
   <meta name="author" content="1155dosilicon">
   <meta name="theme-color" content="#151513">
   <meta name="color-scheme" content="dark">
@@ -32,7 +32,7 @@
     "url": "https://1155dosilicon.github.io/",
     "image": "https://1155dosilicon.github.io/og-cover.jpg",
     "sameAs": ["https://github.com/1155dosilicon", "https://youtube.com/@1155doSilicon"],
-    "knowsAbout": ["AI Agents", "Model Context Protocol", "TypeScript", "Bun", "Electron", "Rust", "C", "Win32", "PowerShell", "GNOME Shell", "LXDE", "Windows", "Linux"]
+    "knowsAbout": ["AI Agents", "Model Context Protocol", "Language Server Protocol", "LLVM", "Clang", "TypeScript", "Bun", "Electron", "Rust", "C", "Win32", "PowerShell", "GNOME Shell", "LXDE", "Windows", "Linux"]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,6 +190,7 @@
     .card-state.archived::before { border: 1px solid currentColor; background: transparent; }
     .project-card h3 { margin-bottom: 12px; font: 400 clamp(1.5rem, 2.3vw, 1.85rem)/1.15 var(--serif); letter-spacing: -.025em; }
     .project-card p { max-width: 46ch; color: var(--muted); font-size: .94rem; line-height: 1.7; }
+    .project-card code { color: var(--ink-2); font-size: .86em; }
     .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 28px; }
     .language { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 400 12.5px var(--mono); }
     .language::before { width: 8px; height: 8px; content: ""; border-radius: 50%; background: var(--green); }
@@ -205,6 +206,16 @@
       .project-card:hover { border-color: var(--line-strong); background-color: var(--surface-hover); }
       .project-card.is-archived:hover { border-color: rgba(241, 239, 232, .34); background-color: rgba(255, 255, 255, .02); }
     }
+
+    /* Filtro dos projetos (só aparece com JavaScript) */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -16px 0 28px; }
+    .filters[hidden] { display: none; }
+    .filter { min-height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: transparent; font: 400 12.5px var(--mono); cursor: pointer; transition: border-color .2s, color .2s, background-color .2s; }
+    .filter span { color: var(--muted-2); }
+    .filter:hover { border-color: var(--line-strong); color: var(--ink); }
+    .filter[aria-pressed="true"] { border-color: rgba(183, 200, 170, .55); color: var(--green); background: var(--green-soft); }
+    .filter[aria-pressed="true"] span { color: var(--green); }
+    .project-card[hidden] { display: none; }
 
     /* Contato */
     .contact { padding: 24px 0 clamp(80px, 9vw, 104px); }
@@ -294,7 +305,7 @@
           <span class="h1-line">Software rápido.</span>
           <span class="h1-term"><span class="type">Controle total.</span></span>
         </h1>
-        <p class="hero-copy">Agentes de IA, ferramentas de terminal, utilitários de desktop e monitores de sistema para Windows e Linux, escritos em TypeScript, Rust, C, PowerShell e JavaScript. Todo o código está no GitHub.</p>
+        <p class="hero-copy">Agentes de IA e o ferramental para eles, ferramentas de terminal, utilitários de desktop e monitores de sistema para Windows e Linux, escritos em Rust, TypeScript, C, PowerShell e JavaScript. Todo o código está no GitHub.</p>
         <div class="actions">
           <a class="button primary" href="#siliconflower">Ver projetos <span class="arrow down" aria-hidden="true">↓</span></a>
           <a class="button secondary" href="https://github.com/1155dosilicon" target="_blank" rel="noopener">github.com/1155dosilicon <span class="arrow out" aria-hidden="true">↗</span></a>
@@ -305,9 +316,9 @@
     <div class="status">
       <div class="status-grid shell">
         <a class="status-item" href="https://github.com/1155dosilicon/siliconflower/releases" target="_blank" rel="noopener"><span class="status-name">siliconflower</span><strong class="status-value" data-gh-release="1155dosilicon/siliconflower">v0.18.1</strong><span class="arrow out" aria-hidden="true">↗</span></a>
-        <a class="status-item" href="https://github.com/1155dosilicon/markiidown/releases" target="_blank" rel="noopener"><span class="status-name">markiidown</span><strong class="status-value" data-gh-release="1155dosilicon/markiidown">v2.1.0</strong><span class="arrow out" aria-hidden="true">↗</span></a>
-        <a class="status-item" href="https://github.com/1155dosilicon/otimizador-windows/releases" target="_blank" rel="noopener"><span class="status-name">otimizador-windows</span><strong class="status-value" data-gh-release="1155dosilicon/otimizador-windows">v3.4.1</strong><span class="arrow out" aria-hidden="true">↗</span></a>
-        <a class="status-item" href="https://github.com/1155dosilicon?tab=repositories" target="_blank" rel="noopener"><span class="status-name">repositórios públicos</span><strong class="status-value" data-gh-repos="1155dosilicon">17</strong><span class="arrow out" aria-hidden="true">↗</span></a>
+        <a class="status-item" href="https://github.com/1155dosilicon/anvil-ai/releases" target="_blank" rel="noopener"><span class="status-name">anvil-ai</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-ai">v0.3.6</strong><span class="arrow out" aria-hidden="true">↗</span></a>
+        <a class="status-item" href="https://github.com/1155dosilicon/posixbox/releases" target="_blank" rel="noopener"><span class="status-name">posixbox</span><strong class="status-value" data-gh-release="1155dosilicon/posixbox">v0.1.1</strong><span class="arrow out" aria-hidden="true">↗</span></a>
+        <a class="status-item" href="https://github.com/1155dosilicon?tab=repositories" target="_blank" rel="noopener"><span class="status-name">repositórios públicos</span><strong class="status-value" data-gh-repos="1155dosilicon">19</strong><span class="arrow out" aria-hidden="true">↗</span></a>
       </div>
     </div>
 
@@ -360,95 +371,117 @@
           <p class="kicker"># repositórios</p>
           <h2>Outros projetos.</h2>
         </div>
-        <p class="lead">Ferramentas pequenas, cada uma resolvendo um problema específico, do terminal à bandeja do Windows, GNOME e LXDE.</p>
+        <p class="lead">Ferramentas pequenas, cada uma resolvendo um problema específico: do toolchain para agentes de IA ao terminal, à bandeja do Windows e aos painéis do GNOME e do LXDE.</p>
       </header>
 
+      <div class="filters" role="group" aria-label="Filtrar projetos por categoria" hidden>
+        <button class="filter" type="button" data-filter="todos" aria-pressed="true">todos<span></span></button>
+        <button class="filter" type="button" data-filter="dev" aria-pressed="false">ia e dev<span></span></button>
+        <button class="filter" type="button" data-filter="apps" aria-pressed="false">terminal e apps<span></span></button>
+        <button class="filter" type="button" data-filter="monitores" aria-pressed="false">monitores<span></span></button>
+        <button class="filter" type="button" data-filter="hardware" aria-pressed="false">windows e hardware<span></span></button>
+      </div>
+
       <div class="project-grid">
-        <a class="project-card" href="https://github.com/1155dosilicon/windows-extensions" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="dev" href="https://github.com/1155dosilicon/anvil-ai" target="_blank" rel="noopener">
+          <div class="card-top"><span class="card-slug">anvil-ai</span><span class="card-state" data-gh-release="1155dosilicon/anvil-ai">v0.3.6</span></div>
+          <h3>Anvil</h3>
+          <p>Toolchain offline para agentes de IA no Windows: Clang/LLVM, Rust, CMake e Ninja num pendrive, instalados sem admin, com servidor MCP e ponte LSP (clangd, rust-analyzer). Um único <code>anvil.exe</code> de ~4 MB.</p>
+          <div class="card-foot"><span class="language rs">Rust · MCP</span><span class="arrow out" aria-hidden="true">↗</span></div>
+        </a>
+
+        <a class="project-card" data-cat="dev" href="https://github.com/1155dosilicon/posixbox" target="_blank" rel="noopener">
+          <div class="card-top"><span class="card-slug">posixbox</span><span class="card-state" data-gh-release="1155dosilicon/posixbox">v0.1.1</span></div>
+          <h3>posixbox</h3>
+          <p>41 ferramentas Linux/POSIX que faltam no Windows (sed, awk, diff, ps, lsof, tree, gzip, rsync…) num único binário, validadas byte a byte contra o GNU. Instala sem admin.</p>
+          <div class="card-foot"><span class="language rs">Rust · Win32</span><span class="arrow out" aria-hidden="true">↗</span></div>
+        </a>
+
+        <a class="project-card" data-cat="monitores" href="https://github.com/1155dosilicon/windows-extensions" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">windows-extensions</span><span class="card-state" data-gh-release="1155dosilicon/windows-extensions">v1.2.1</span></div>
           <h3>Monitores na bandeja do Windows</h3>
           <p>Cinco monitores de CPU, GPU (AMD e NVIDIA), RAM, disco e rede na bandeja do Windows: uso, temperatura, clocks, energia, VRAM e tráfego. C puro, ~200 KB cada.</p>
           <div class="card-foot"><span class="language c">C · Win32</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://1155dosilicon.github.io/aerotop/" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="apps" href="https://1155dosilicon.github.io/aerotop/" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">aerotop</span><span class="card-state" data-gh-release="1155dosilicon/aerotop">v0.1.8</span></div>
           <h3>AeroTop</h3>
           <p>Monitor do sistema no terminal com visual Frutiger Aero / Windows 7: CPU por núcleo, RAM, zram, GPU AMD e processos, gastando menos de 1,5% de CPU.</p>
           <div class="card-foot"><span class="language rs">Rust</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/1155dosilicon/roleta-rs" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="apps" href="https://github.com/1155dosilicon/roleta-rs" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">roleta-rs</span><span class="card-state" data-gh-release="1155dosilicon/roleta-rs">v0.2.4</span></div>
           <h3>Roleta</h3>
           <p>Menu radial para Windows e Linux (X11) acionado pelo botão lateral do mouse: abre programas, atalhos, comandos e textos num único executável.</p>
           <div class="card-foot"><span class="language rs">Rust</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/1155dosilicon/recorta" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="apps" href="https://github.com/1155dosilicon/recorta" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">recorta</span><span class="card-state" data-gh-release="1155dosilicon/recorta">v0.2.3</span></div>
           <h3>Recorta</h3>
           <p>Editor de imagens portátil para Windows e Linux: recorta com proporções (4:3, 16:9, livre…), redimensiona livre e muda a escala com Lanczos ou pixel art (Scale2x/3x).</p>
           <div class="card-foot"><span class="language rs">Rust</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/1155dosilicon/markiidown" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="apps" href="https://github.com/1155dosilicon/markiidown" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">markiidown</span><span class="card-state" data-gh-release="1155dosilicon/markiidown">v2.1.0</span></div>
           <h3>MarkiiDown</h3>
           <p>Leitor e editor de Markdown e código no terminal, 100% offline. Realce de sintaxe, busca, sumário, exportação HTML e instalação no Windows sem administrador.</p>
           <div class="card-foot"><span class="language ts">TypeScript · Bun</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/1155dosilicon/otimizador-windows" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="hardware" href="https://github.com/1155dosilicon/otimizador-windows" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">otimizador-windows</span><span class="card-state" data-gh-release="1155dosilicon/otimizador-windows">v3.4.1</span></div>
           <h3>Otimizador Windows</h3>
           <p>19 ajustes pós-instalação de desempenho e privacidade para Windows 10/11, como script .ps1 ou .exe.</p>
           <div class="card-foot"><span class="language ps">PowerShell</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/1155dosilicon/lxapplets" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="monitores" href="https://github.com/1155dosilicon/lxapplets" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">lxapplets</span><span class="card-state">LXDE</span></div>
           <h3>lxapplets</h3>
           <p>Applets de monitoramento para o lxpanel (LXDE): cilindros de vidro com líquido no painel para CPU, GPU, memória, disco e rede.</p>
           <div class="card-foot"><span class="language rs">Rust · GTK3</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/1155dosilicon/speedconquest" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="apps" href="https://github.com/1155dosilicon/speedconquest" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">speedconquest</span><span class="card-state">Linux · Wine</span></div>
           <h3>speedconquest</h3>
           <p>42 conquistas offline estilo PS5 para Need for Speed Underground 2 no Wine (Linux): lê a memória do jogo, exibe popups no gamescope e lista em janela egui.</p>
           <div class="card-foot"><span class="language rs">Rust</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/1155dosilicon/cpu-monitor-gnome" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="monitores" href="https://github.com/1155dosilicon/cpu-monitor-gnome" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">cpu-monitor-gnome</span><span class="card-state">GNOME 46</span></div>
           <h3>CPU Monitor</h3>
           <p>Extensão do GNOME Shell com um cilindro de uso no painel. Ao clicar: frequência, temperatura por núcleo, carga e os 5 processos que mais usam CPU.</p>
           <div class="card-foot"><span class="language js">JavaScript</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/1155dosilicon/gpu-monitor-gnome" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="monitores" href="https://github.com/1155dosilicon/gpu-monitor-gnome" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">gpu-monitor-gnome</span><span class="card-state">GNOME 46</span></div>
           <h3>GPU Monitor (AMD)</h3>
           <p>Uso exato de GPUs AMD via DRM fdinfo no painel do GNOME, com VRAM, temperatura, clocks, ventoinha e energia.</p>
           <div class="card-foot"><span class="language js">JavaScript</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/1155dosilicon/gtx550ti-4gb-vbios" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="hardware" href="https://github.com/1155dosilicon/gtx550ti-4gb-vbios" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">gtx550ti-4gb-vbios</span><span class="card-state">ROM</span></div>
           <h3>GTX 550 Ti 4 GB</h3>
           <p>Dump de VBIOS da GeForce GTX 550 Ti 4 GB chinesa (GF106, 70.26.41.00.00), com driver UEFI GOP para boot sem CSM.</p>
           <div class="card-foot"><span class="language bin">BIOS · .rom</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/1155dosilicon/radeon-e9173" target="_blank" rel="noopener">
+        <a class="project-card" data-cat="hardware" href="https://github.com/1155dosilicon/radeon-e9173" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-slug">radeon-e9173</span><span class="card-state">ROM</span></div>
           <h3>Radeon E9173</h3>
           <p>VBIOS da Radeon E9173 low profile (Lexa), com a versão original e uma com overclock.</p>
           <div class="card-foot"><span class="language bin">BIOS · .rom</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card is-archived" href="llm-imprensa.html">
+        <a class="project-card is-archived" data-cat="dev" href="llm-imprensa.html">
           <div class="card-top"><span class="card-slug">llm-imprensa-2026</span><span class="card-state archived">arquivado</span></div>
           <h3>LLMs vs. Imprensa</h3>
           <p>Estudo preliminar sobre viés político no Brasil (jan–set/2026) com 7 LLMs, protocolo A/B/C/D, prompts e dados abertos.</p>
@@ -520,6 +553,22 @@
           });
         }, { rootMargin: '-45% 0px -50% 0px' });
         sectionLinks.forEach((link, section) => spy.observe(section));
+      }
+
+      // Filtro dos projetos por categoria. Sem JavaScript, os botões ficam escondidos e todos os cards aparecem.
+      const filters = document.querySelector('.filters');
+      const cards = [...document.querySelectorAll('.project-card[data-cat]')];
+      if (filters && cards.length) {
+        const buttons = [...filters.querySelectorAll('[data-filter]')];
+        buttons.forEach(btn => {
+          const cat = btn.dataset.filter;
+          btn.querySelector('span').textContent = String(cat === 'todos' ? cards.length : cards.filter(c => c.dataset.cat === cat).length);
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+            cards.forEach(card => { card.hidden = cat !== 'todos' && card.dataset.cat !== cat; });
+          });
+        });
+        filters.hidden = false;
       }
 
       // Mantém versões e contagem de repositórios em dia com o GitHub.
