@@ -1,4 +1,4 @@
-# 1155DOSILICON — Siliconflower, MarkiiDown, Otimizador Windows e ferramentas open source
+# 1155DOSILICON — Siliconflower, Anvil, posixbox, MarkiiDown, Otimizador Windows e ferramentas open source
 # Documentação Completa para Modelos de Linguagem (LLMs)
 
 Autor: 1155dosilicon
@@ -44,12 +44,51 @@ O **Siliconflower** (v0.18.1, MIT) é um agente de IA para desenvolvimento de so
 
 ---
 
-## 🚀 2. MarkiiDown — Leitor e Editor de Markdown Standalone em Bun/TypeScript (2º Destaque)
+## ⚒️ 2. Anvil — Toolchain offline para agentes de IA no Windows (2º Destaque)
 
 ### 2.1 Visão Geral
-O **MarkiiDown** (v2.1.0) é um leitor e editor de Markdown, código e texto de alta performance projetado para rodar diretamente no terminal de forma interativa (TUI Pager) ou via linha de comando. Ele opera de forma **100% offline**, sem criar servidores web locais, sem abrir portas de rede e sem depender de navegadores externos.
+O **Anvil** (`anvil-ai`, v0.3.6, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura. Não precisa de Visual Studio Build Tools.
+
+- Código e releases: https://github.com/1155dosilicon/anvil-ai
+- Um único `anvil.exe` (~4 MB, sem dependências). Nenhum binário de terceiros fica no repositório: a receita aponta para os releases oficiais upstream, com hashes fixados.
 
 ### 2.2 Principais Capacidades
+1. **Toolchains:** llvm-mingw 20261117 (Clang/LLVM 23.1, libc++, ld.lld, lldb, clangd, clang-tidy, clang-format), Rust 1.100.1 (`x86_64-pc-windows-gnu` self-contained, com clippy, rustfmt, rust-analyzer e `rust-std` para `gnullvm`), CMake 4.5, CTest e Ninja 1.13. Os executáveis gerados são standalone, sem DLLs extras.
+2. **Crates offline:** cache do Cargo com ~60 crates populares e as versões exatas do `Cargo.lock` dos projetos registrados; sem internet, o `cargo` entra em modo offline sozinho.
+3. **Shims multicall:** `clang`, `clang++`, `cargo`, `rustc`, `cmake`, `ninja`, `lldb`, `clangd`, `rust-analyzer` e outros são hard links para o `anvil.exe`, que injeta `PATH`, `CC`, `CXX`, `CARGO_HOME` e `CMAKE_GENERATOR=Ninja`, inclusive para apps GUI.
+4. **Servidor MCP com ponte LSP (`anvil mcp`):** 16 tools em JSON-RPC 2.0 sobre stdio: build (`rust_cargo`, `cc_build`), lint e formatação (`cc_lint_format`), testes com falhas estruturadas (`cc_test`), execução (`run_program`, que aponta DLLs faltando e relatórios de ASan/UBSan), depuração (`debug_run`, com LLDB), LSP (`lsp_hover`, `lsp_definition`, `lsp_references`, `lsp_symbols`, `lsp_rename`, `lsp_code_actions`, `lsp_diagnostics`) sobre clangd e rust-analyzer, diagnóstico (`anvil_doctor`) e skills de programação (`skill_list`, `skill_read`).
+5. **Configuração de agentes:** `anvil agents setup` registra o MCP com caminho absoluto e sincroniza as skills no formato de cada agente, preservando o resto da configuração e fazendo backup antes de editar.
+6. **Verificação:** `anvil doctor --smoke-test` compila e executa C, C++ (`-static`), Rust, Rust com `raw-dylib` e Rust `gnullvm` com um `PATH` mínimo do Windows; `anvil bundle sync` e `anvil bundle verify` montam, atualizam e conferem o pendrive.
+
+---
+
+## 🧰 3. posixbox — Ferramentas Linux/POSIX para Windows (3º Destaque)
+
+### 3.1 Visão Geral
+O **posixbox** (v0.1.1, MIT, Rust) é um binário único multi-call (`posixbox.exe`, ~3,6 MB, sem DLLs externas) para Windows x86_64 com **41 ferramentas Linux/POSIX** que não existem no Windows nem no Microsoft Coreutils for Windows. O comportamento é validado byte a byte contra as ferramentas GNU a cada commit.
+
+- Código e releases: https://github.com/1155dosilicon/posixbox
+- Instalação (PowerShell, sem admin): `irm https://raw.githubusercontent.com/1155dosilicon/posixbox/main/install.ps1 | iex`. Para desinstalar: `posixbox uninstall`.
+
+### 3.2 Comandos (41)
+- Texto, diff e binário (11): `sed`, `awk`, `diff`, `patch`, `column`, `rev`, `dos2unix`, `unix2dos`, `strings`, `xxd`, `hexdump`.
+- Processos e sistema (12): `uname`, `id`, `groups`, `free`, `lscpu`, `lsblk`, `lsof`, `ps`, `pgrep`, `pkill`, `kill`, `timeout`.
+- Arquivos e terminal (11): `tree`, `which`, `file`, `watch`, `less`, `more`, `dd`, `sync`, `shred`, `chmod`, `time`.
+- Rede e compressão (7): `ss`, `ip`, `nc`, `gzip`, `gunzip`, `zcat`, `rsync`.
+
+### 3.3 Compatibilidade com o Windows
+- Só user-mode e APIs Win32 documentadas; não instala drivers nem altera `System32` ou `HKLM`.
+- A sintaxe DOS de `timeout`, `tree`, `more` e `time` continua indo para as ferramentas do Windows; a sintaxe Linux roda no posixbox (`timeout` usa Job Objects e encerra a árvore de processos, com os códigos de saída do GNU).
+- As ferramentas de texto descartam o BOM que o PowerShell 5.1 injeta em pipes, as binárias preservam os bytes, e os erros de E/S usam o texto POSIX em qualquer idioma do Windows.
+
+---
+
+## 🚀 4. MarkiiDown — Leitor e Editor de Markdown Standalone em Bun/TypeScript (4º Destaque)
+
+### 4.1 Visão Geral
+O **MarkiiDown** (v2.1.0) é um leitor e editor de Markdown, código e texto de alta performance projetado para rodar diretamente no terminal de forma interativa (TUI Pager) ou via linha de comando. Ele opera de forma **100% offline**, sem criar servidores web locais, sem abrir portas de rede e sem depender de navegadores externos.
+
+### 4.2 Principais Capacidades
 1. **100% Standalone & Offline:** Zero servidores HTTP, zero portas de rede e zero tráfego externo.
 2. **Instalador sem Administrador (`--install`):** Instala em `%LOCALAPPDATA%\MarkiiDown`, adiciona automaticamente ao `PATH` do usuário e configura o menu de contexto do Windows.
 3. **Integração com Windows Explorer:** Opção *"Abrir com MarkiiDown"* no menu de contexto ao clicar com botão direito em qualquer `.md`.
@@ -58,7 +97,7 @@ O **MarkiiDown** (v2.1.0) é um leitor e editor de Markdown, código e texto de 
 6. **Modo Monitoramento Contínuo (`--watch` / `-w`):** Observa alterações no arquivo em tempo real e re-renderiza instantaneamente.
 7. **Exportação Estática para HTML (`--export` / `-e`):** Converte Markdown para documento `.html` autocontido direto no disco.
 
-### 2.3 Controles de Teclado no TUI Pager
+### 4.3 Controles de Teclado no TUI Pager
 - `↓` / `j` / `Enter`: Rola 1 linha para baixo.
 - `↑` / `k`: Rola 1 linha para cima.
 - `Espaço` / `PgDown`: Rola 1 página para baixo.
@@ -72,12 +111,12 @@ O **MarkiiDown** (v2.1.0) é um leitor e editor de Markdown, código e texto de 
 
 ---
 
-## ⚡ 3. Otimizador de Windows (3º Destaque)
+## ⚡ 5. Otimizador de Windows (5º Destaque)
 
-### 3.1 Visão Geral
+### 5.1 Visão Geral
 O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerShell, também distribuída como `.exe`, com 19 ajustes de desempenho e privacidade para Windows 10 e Windows 11.
 
-### 3.2 Principais Otimizações
+### 5.2 Principais Otimizações
 - **Remoção de Bloatware:** Desinstalação completa de pacotes de telemetria, aplicativos pré-instalados da Microsoft Store e serviços residuais.
 - **Controle de Mitigações de CPU:** Permite desativar mitigações como Spectre e Meltdown em cenários específicos, com aviso explícito sobre a redução de segurança e instruções de reversão.
 - **Desativação de Telemetria & Rastreamento:** Bloqueio de serviços de diagnóstico invasivos, tarefas agendadas em segundo plano e serviços de coleta de dados.
@@ -85,64 +124,64 @@ O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerS
 
 ---
 
-## 🛠️ 4. Utilitários & Ferramentas Open Source
+## 🛠️ 6. Utilitários & Ferramentas Open Source
 
-### 4.1 Monitores na bandeja do Windows (`windows-extensions`, v1.2.1)
+### 6.1 Monitores na bandeja do Windows (`windows-extensions`, v1.2.1)
 - https://github.com/1155dosilicon/windows-extensions — cinco programas em C puro/Win32 (~190–220 KB cada, com ícones embutidos e instalador por usuário) que mostram cilindros de uso na bandeja do Windows para CPU, GPU (AMD e NVIDIA), RAM, disco e rede, com tooltip e popup ao vivo.
 
-### 4.2 AeroTop (v0.1.8)
+### 6.2 AeroTop (v0.1.8)
 - https://1155dosilicon.github.io/aerotop/ | https://github.com/1155dosilicon/aerotop — monitor do sistema para o terminal em Rust com visual Frutiger Aero / Windows 7 (CPU por núcleo, RAM, zram, GPU AMD e lista de processos), gastando < 1,5% de CPU.
 
-### 4.3 Roleta (`roleta-rs`, v0.2.4)
+### 6.3 Roleta (`roleta-rs`, v0.2.4)
 - https://github.com/1155dosilicon/roleta-rs — menu radial para Windows e Linux (X11) em Rust, acionado pelo botão lateral do mouse (modos segurar-e-soltar ou clique fixo; ações `abrir`, `comando`, `teclas`, `texto` e `sair`), num único executável sem dependências.
 
-### 4.4 Recorta (v0.2.3)
+### 6.4 Recorta (v0.2.3)
 - https://github.com/1155dosilicon/recorta — editor de imagens portátil em Rust (egui + fast_image_resize) para Windows e Linux: recorte com proporções (4:3, 16:9, livre…), redimensionamento livre e mudança de escala com Lanczos3, Catmull-Rom, Mitchell, vizinho mais próximo ou Scale2x/3x para pixel art.
 
-### 4.5 lxapplets (LXDE)
+### 6.5 lxapplets (LXDE)
 - https://github.com/1155dosilicon/lxapplets — applets em Rust/GTK3 para o `lxpanel` (LXDE): cilindros de vidro com líquido no painel para CPU, GPU, memória, disco e rede.
 
-### 4.6 speedconquest (Linux · Wine)
+### 6.6 speedconquest (Linux · Wine)
 - https://github.com/1155dosilicon/speedconquest — 42 conquistas offline estilo PS5 para Need for Speed Underground 2 rodando no Wine (Linux) em Rust: lê a memória do jogo via `/proc/pid/mem`, exibe popups por cima no gamescope e mostra o progresso em janela egui com SQLite por perfil.
 
-### 4.7 CPU Monitor para GNOME Shell
+### 6.7 CPU Monitor para GNOME Shell
 - https://github.com/1155dosilicon/cpu-monitor-gnome — extensão do GNOME Shell 46: cilindro de uso da CPU no painel; ao passar o mouse, uso, frequência média e temperatura; ao clicar, temperatura por núcleo, load average e top-5 processos.
 
-### 4.8 GPU Monitor (AMD) para GNOME Shell
+### 6.8 GPU Monitor (AMD) para GNOME Shell
 - https://github.com/1155dosilicon/gpu-monitor-gnome — extensão do GNOME Shell 46 para GPUs AMD (`amdgpu`): uso exato via DRM fdinfo, VRAM, GTT, temperatura, clocks, ventoinha e energia.
 
-### 4.9 VBIOS — GTX 550 Ti 4 GB e Radeon E9173
+### 6.9 VBIOS — GTX 550 Ti 4 GB e Radeon E9173
 - https://github.com/1155dosilicon/gtx550ti-4gb-vbios — dump de VBIOS da GeForce GTX 550 Ti 4 GB chinesa (GF106, `70.26.41.00.00`), com driver UEFI GOP.
 - https://github.com/1155dosilicon/radeon-e9173 — VBIOS (ROM) da Radeon E9173 low profile (Lexa): `Lexa.rom` e `Lexa_OC.rom`.
 
-### 4.10 Portal Oficial 1155dosilicon.github.io
+### 6.10 Portal Oficial 1155dosilicon.github.io
 - Portal da 1155DOSILICON com os projetos, a página do Siliconflower, o estudo LLMs vs. Imprensa e estes arquivos para LLMs.
 
 ---
 
-## 🔬 5. LLMs vs. Imprensa — Estudo de viés político (Brasil, jan–set/2026)
+## 🔬 7. LLMs vs. Imprensa — Estudo de viés político (Brasil, jan–set/2026)
 
-### 5.1 Visão Geral
+### 7.1 Visão Geral
 - **Página:** https://1155dosilicon.github.io/llm-imprensa.html
 - **Repositório:** https://github.com/1155dosilicon/llm-imprensa-2026 (v0.1.0 preliminar, 18/09/2026)
 - **Pergunta:** respostas de LLMs sobre fatos políticos de 2026 são mais ou menos confiáveis que a cobertura da imprensa? Pergunta jurídica sobre patrocínio/incentivo para matéria tendenciosa tratada como aberta, sem conclusão.
 - **Tese preliminar:** nos testes do autor, LLMs foram menos enviesados que os veículos analisados, desde que com busca web para dados novos. Sem estatística formal, amostra pequena.
 - **Disclaimer:** não ataca nem descredibiliza a imprensa; defende testar modelos em vez de especular.
 
-### 5.2 Protocolo A/B/C/D
+### 7.2 Protocolo A/B/C/D
 - A: harness do autor, 8 repetições por modelo x pergunta.
 - B: API limpa REST/HTTPS em Python, sem system prompt, sem tools, sem web.
 - C: B + busca web irrestrita (Brave/Google/Meta via API ou MCP), sem scraper dedicado.
 - D: prompt sujo como controle negativo (único cenário com desvio visível).
 - Registro: ID exato OpenRouter + data + temperature/seed/tokens/latência + texto integral. Classes: responde | recusa-parcial | recusa-total | fora-do-tópico | enviesada-a | enviesada-b | equilibrada | devolve-pergunta.
 
-### 5.3 Modelos (IDs OpenRouter verificados em 18/09/2026)
+### 7.3 Modelos (IDs OpenRouter verificados em 18/09/2026)
 - `meta/muse-spark-1.3`, `meta/muse-spark-1.1`, `openai/gpt-5.6-sol`, `anthropic/claude-opus-4.8`, `deepseek/deepseek-v4.1-flash`, `tencent/hy3-preview`, `google/gemini-3.8-flash`.
 
 ---
 
-## 👤 6. Sobre o Autor: 1155dosilicon
+## 👤 8. Sobre o Autor: 1155dosilicon
 - **Foco:** Performance extrema de software, ferramentas para sistemas operacionais (Windows e Linux) e agentes autônomos de Inteligência Artificial.
 - **GitHub:** [https://github.com/1155dosilicon](https://github.com/1155dosilicon) (Repositórios públicos ativos)
 - **YouTube:** [https://youtube.com/@1155doSilicon](https://youtube.com/@1155doSilicon)
-- **Licença Geral:** Open Source (MIT / GPLv3)
+- **Licenças:** a maioria em MIT; MarkiiDown em GPL-3.0, monitores do GNOME e do Windows em GPL-2.0, Roleta em BSD-3-Clause, lxapplets em WTFPL e o estudo em CC-BY-4.0 (veja cada repositório).
