@@ -47,18 +47,18 @@ O **Siliconflower** (v0.18.1, MIT) é um agente de IA para desenvolvimento de so
 ## ⚒️ 2. Anvil — Toolchain offline para agentes de IA no Windows (2º Destaque)
 
 ### 2.1 Visão Geral
-O **Anvil** (`anvil-ai`, v0.4.0, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura. Não precisa de Visual Studio Build Tools.
+O **Anvil** (`anvil-ai`, v0.4.1, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura. Não precisa de Visual Studio Build Tools.
 
 - Código e releases: https://github.com/1155dosilicon/anvil-ai
 - Um único `anvil.exe` (~4 MB, sem dependências). Nenhum binário de terceiros fica no repositório: a receita aponta para os releases oficiais upstream, com hashes fixados.
 
 ### 2.2 Principais Capacidades
-1. **Toolchains:** llvm-mingw 20261117 (Clang/LLVM 23.1, libc++, ld.lld, lldb, clangd, clang-tidy, clang-format), Rust 1.100.1 (host `x86_64-pc-windows-gnullvm`, com clippy, rustfmt e rust-analyzer: o Rust usa o mesmo runtime C (UCRT) do Clang, então o C/C++ compilado por build scripts, como os dos crates `cc`, rusqlite e ring, liga sem conflito; o alvo `x86_64-pc-windows-gnu` continua disponível como legado), CMake 4.5, CTest e Ninja 1.13. Os executáveis gerados são standalone, sem DLLs extras: a libc++ entra estática por padrão.
+1. **Toolchains:** llvm-mingw 20261117 (Clang/LLVM 23.1, libc++, ld.lld, lldb, clangd, clang-tidy, clang-format), Rust 1.100.1 (host `x86_64-pc-windows-gnullvm`, com clippy, rustfmt e rust-analyzer: o Rust usa o mesmo runtime C (UCRT) do Clang, então o C/C++ compilado por build scripts, como os dos crates `cc`, rusqlite e ring, liga sem conflito; o alvo `x86_64-pc-windows-gnu` continua disponível como legado, com `-C link-self-contained=yes` injetado automaticamente pelo shim do `rustc`), CMake 4.5, CTest e Ninja 1.13. Os executáveis gerados são standalone, sem DLLs extras: a libc++ entra estática por padrão.
 2. **Crates offline:** cache do Cargo com ~60 crates populares e as versões exatas do `Cargo.lock` dos projetos registrados; sem internet, o `cargo` entra em modo offline sozinho.
 3. **Shims multicall:** `clang`, `clang++`, `cargo`, `rustc`, `cmake`, `ninja`, `lldb`, `clangd`, `rust-analyzer` e outros são hard links para o `anvil.exe`, que injeta `PATH`, `CC`, `CXX`, `CARGO_HOME` e `CMAKE_GENERATOR=Ninja`, inclusive para apps GUI. Com o rustup instalado, `cargo +toolchain` e projetos com `rust-toolchain.toml` são repassados ao rustup.
 4. **Servidor MCP com ponte LSP (`anvil mcp`):** 16 tools em JSON-RPC 2.0 sobre stdio: build (`rust_cargo`, `cc_build`), lint e formatação (`cc_lint_format`), testes com falhas estruturadas (`cc_test`), execução (`run_program`, que aponta DLLs faltando e relatórios de ASan/UBSan), depuração (`debug_run`, com LLDB), LSP (`lsp_hover`, `lsp_definition`, `lsp_references`, `lsp_symbols`, `lsp_rename`, `lsp_code_actions`, `lsp_diagnostics`) sobre clangd e rust-analyzer, diagnóstico (`anvil_doctor`) e skills de programação (`skill_list`, `skill_read`).
 5. **Configuração de agentes:** `anvil agents setup` registra o MCP com caminho absoluto e sincroniza as skills no formato de cada agente, preservando o resto da configuração e fazendo backup antes de editar.
-6. **Verificação:** `anvil doctor --smoke-test` compila e executa C, C++, Rust, Rust + C (o C e o Rust precisam concordar no runtime C), Rust com `raw-dylib` e os alvos `gnu` e `gnullvm` com um `PATH` mínimo do Windows; `anvil bundle sync` e `anvil bundle verify` montam, atualizam e conferem o pendrive.
+6. **Verificação:** `anvil doctor --smoke-test` compila e executa 7 cenários — C, C++ standalone (sem `-static`), Rust, Rust + C (o C e o Rust precisam concordar no runtime C), Rust com `raw-dylib` e os alvos `gnu` e `gnullvm` — com um `PATH` mínimo do Windows; `anvil bundle sync` e `anvil bundle verify` montam, atualizam e conferem o pendrive.
 
 ---
 
@@ -126,35 +126,22 @@ O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerS
 
 ## 🛠️ 6. Utilitários & Ferramentas Open Source
 
-### 6.1 Monitores na bandeja do Windows (`windows-extensions`, v1.2.1)
-- https://github.com/1155dosilicon/windows-extensions — cinco programas em C puro/Win32 (~190–220 KB cada, com ícones embutidos e instalador por usuário) que mostram cilindros de uso na bandeja do Windows para CPU, GPU (AMD e NVIDIA), RAM, disco e rede, com tooltip e popup ao vivo.
+### 6.1 Monitores de hardware no Windows (`windows-extensions`, v1.3.0)
+- https://github.com/1155dosilicon/windows-extensions — cinco programas em C puro/Win32 (~190–220 KB cada, com ícones embutidos e instalador por usuário) para CPU, GPU (AMD e NVIDIA), RAM, disco e rede. Modo padrão em **faixa na barra de tarefas** (`[símbolo] XX%`, com símbolos vetoriais próprios, posição à direita ou esquerda e ocultação em tela cheia), além dos modos cilindro e percentual na bandeja, com popup ao vivo.
 
 ### 6.2 AeroTop (v0.1.8)
 - https://1155dosilicon.github.io/aerotop/ | https://github.com/1155dosilicon/aerotop — monitor do sistema para o terminal em Rust com visual Frutiger Aero / Windows 7 (CPU por núcleo, RAM, zram, GPU AMD e lista de processos), gastando < 1,5% de CPU.
 
-### 6.3 Roleta (`roleta-rs`, v0.2.4)
-- https://github.com/1155dosilicon/roleta-rs — menu radial para Windows e Linux (X11) em Rust, acionado pelo botão lateral do mouse (modos segurar-e-soltar ou clique fixo; ações `abrir`, `comando`, `teclas`, `texto` e `sair`), num único executável sem dependências.
+### 6.3 Roleta (`roleta`, v0.2.4)
+- https://github.com/1155dosilicon/roleta — menu radial para Windows e Linux (X11) em Rust, acionado pelo botão lateral do mouse (modos segurar-e-soltar ou clique fixo; ações `abrir`, `comando`, `teclas`, `texto` e `sair`), num único executável sem dependências.
 
 ### 6.4 Recorta (v0.2.3)
 - https://github.com/1155dosilicon/recorta — editor de imagens portátil em Rust (egui + fast_image_resize) para Windows e Linux: recorte com proporções (4:3, 16:9, livre…), redimensionamento livre e mudança de escala com Lanczos3, Catmull-Rom, Mitchell, vizinho mais próximo ou Scale2x/3x para pixel art.
 
-### 6.5 lxapplets (LXDE)
-- https://github.com/1155dosilicon/lxapplets — applets em Rust/GTK3 para o `lxpanel` (LXDE): cilindros de vidro com líquido no painel para CPU, GPU, memória, disco e rede.
+### 6.5 VBIOS modificadas (`mod-bios`)
+- https://github.com/1155dosilicon/mod-bios — ROMs de placas de vídeo: dump de VBIOS da GeForce GTX 550 Ti 4 GB chinesa (GF106, `70.26.41.00.00`, `GTX550Ti-4GB-70.26.41.00.00.rom`) com driver UEFI GOP, e ROMs da AMD Radeon E9173 low profile (Lexa): `Lexa.rom` (original), `Lexa_OC.rom` (overclock) e `Lexa_OC_Fan_v2.rom` (overclock + curva de ventoinha).
 
-### 6.6 speedconquest (Linux · Wine)
-- https://github.com/1155dosilicon/speedconquest — 42 conquistas offline estilo PS5 para Need for Speed Underground 2 rodando no Wine (Linux) em Rust: lê a memória do jogo via `/proc/pid/mem`, exibe popups por cima no gamescope e mostra o progresso em janela egui com SQLite por perfil.
-
-### 6.7 CPU Monitor para GNOME Shell
-- https://github.com/1155dosilicon/cpu-monitor-gnome — extensão do GNOME Shell 46: cilindro de uso da CPU no painel; ao passar o mouse, uso, frequência média e temperatura; ao clicar, temperatura por núcleo, load average e top-5 processos.
-
-### 6.8 GPU Monitor (AMD) para GNOME Shell
-- https://github.com/1155dosilicon/gpu-monitor-gnome — extensão do GNOME Shell 46 para GPUs AMD (`amdgpu`): uso exato via DRM fdinfo, VRAM, GTT, temperatura, clocks, ventoinha e energia.
-
-### 6.9 VBIOS — GTX 550 Ti 4 GB e Radeon E9173
-- https://github.com/1155dosilicon/gtx550ti-4gb-vbios — dump de VBIOS da GeForce GTX 550 Ti 4 GB chinesa (GF106, `70.26.41.00.00`), com driver UEFI GOP.
-- https://github.com/1155dosilicon/radeon-e9173 — VBIOS (ROM) da Radeon E9173 low profile (Lexa): `Lexa.rom` e `Lexa_OC.rom`.
-
-### 6.10 Portal Oficial 1155dosilicon.github.io
+### 6.6 Portal Oficial 1155dosilicon.github.io
 - Portal da 1155DOSILICON com os projetos, a página do Siliconflower, o estudo LLMs vs. Imprensa e estes arquivos para LLMs.
 
 ---
@@ -184,4 +171,4 @@ O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerS
 - **Foco:** Performance extrema de software, ferramentas para sistemas operacionais (Windows e Linux) e agentes autônomos de Inteligência Artificial.
 - **GitHub:** [https://github.com/1155dosilicon](https://github.com/1155dosilicon) (Repositórios públicos ativos)
 - **YouTube:** [https://youtube.com/@1155doSilicon](https://youtube.com/@1155doSilicon)
-- **Licenças:** a maioria em MIT; MarkiiDown em GPL-3.0, monitores do GNOME e do Windows em GPL-2.0, Roleta em BSD-3-Clause, lxapplets em WTFPL e o estudo em CC-BY-4.0 (veja cada repositório).
+- **Licenças:** a maioria em MIT; MarkiiDown em GPL-3.0, monitores do Windows em GPL-2.0, Roleta em BSD-3-Clause e o estudo em CC-BY-4.0 (veja cada repositório).
