@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1155DOSILICON — Agentes de IA e ferramentas open source</title>
-  <meta name="description" content="Projetos open source da 1155DOSILICON: Siliconflower (agente de IA para programar, no Windows e no Linux), Anvil (toolchain offline para agentes de IA), posixbox, monitores de sistema para Windows, AeroTop, Roleta, Recorta, MarkiiDown, Otimizador Windows e estudos sobre LLMs.">
+  <meta name="description" content="Projetos open source da 1155DOSILICON: Siliconflower (agente de IA para programar, no Windows e no Linux), Anvil (toolchain offline para agentes de IA), winfind (launcher nativo com indexador NTFS), monitores de sistema para Windows, AeroTop, Roleta, Recorta, Otimizador Windows e estudos sobre LLMs.">
   <meta name="author" content="1155dosilicon">
   <meta name="theme-color" content="#151513">
   <meta name="color-scheme" content="dark">
@@ -315,9 +315,9 @@
     <div class="status">
       <div class="status-grid shell">
         <a class="status-item" href="https://github.com/1155dosilicon/siliconflower/releases" target="_blank" rel="noopener"><span class="status-name">siliconflower</span><strong class="status-value" data-gh-release="1155dosilicon/siliconflower">v0.18.1</strong><span class="arrow out" aria-hidden="true">↗</span></a>
-        <a class="status-item" href="https://github.com/1155dosilicon/anvil-ai/releases" target="_blank" rel="noopener"><span class="status-name">anvil-ai</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-ai">v0.4.1</strong><span class="arrow out" aria-hidden="true">↗</span></a>
-        <a class="status-item" href="https://github.com/1155dosilicon/posixbox/releases" target="_blank" rel="noopener"><span class="status-name">posixbox</span><strong class="status-value" data-gh-release="1155dosilicon/posixbox">v0.1.1</strong><span class="arrow out" aria-hidden="true">↗</span></a>
-        <a class="status-item" href="https://github.com/1155dosilicon?tab=repositories" target="_blank" rel="noopener"><span class="status-name">repositórios públicos</span><strong class="status-value" data-gh-repos="1155dosilicon">13</strong><span class="arrow out" aria-hidden="true">↗</span></a>
+        <a class="status-item" href="https://github.com/1155dosilicon/anvil-ai/releases" target="_blank" rel="noopener"><span class="status-name">anvil-ai</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-ai">v0.5.2</strong><span class="arrow out" aria-hidden="true">↗</span></a>
+        <a class="status-item" href="https://github.com/1155dosilicon/windows-extensions/releases" target="_blank" rel="noopener"><span class="status-name">windows-extensions</span><strong class="status-value" data-gh-release="1155dosilicon/windows-extensions">v1.3.0</strong><span class="arrow out" aria-hidden="true">↗</span></a>
+        <a class="status-item" href="https://github.com/1155dosilicon?tab=repositories" target="_blank" rel="noopener"><span class="status-name">repositórios públicos</span><strong class="status-value" data-gh-repos="1155dosilicon">12</strong><span class="arrow out" aria-hidden="true">↗</span></a>
       </div>
     </div>
 
@@ -382,16 +382,16 @@
 
       <div class="project-grid">
         <a class="project-card" data-cat="dev" href="https://github.com/1155dosilicon/anvil-ai" target="_blank" rel="noopener">
-          <div class="card-top"><span class="card-slug">anvil-ai</span><span class="card-state" data-gh-release="1155dosilicon/anvil-ai">v0.4.1</span></div>
+          <div class="card-top"><span class="card-slug">anvil-ai</span><span class="card-state" data-gh-release="1155dosilicon/anvil-ai">v0.5.2</span></div>
           <h3>Anvil</h3>
-          <p>Toolchain offline para agentes de IA no Windows: Clang/LLVM, Rust, CMake e Ninja num pendrive, instalados sem admin, com servidor MCP e ponte LSP (clangd, rust-analyzer). Um único <code>anvil.exe</code> de ~4 MB.</p>
+          <p>Toolchain offline para agentes de IA no Windows: Clang/LLVM 23, Rust 1.100, CMake, Ninja e NASM num pendrive, instalados sem admin, com servidor MCP (16 tools) e ponte LSP (clangd, rust-analyzer). Um único <code>anvil.exe</code> de ~4 MB.</p>
           <div class="card-foot"><span class="language rs">Rust · MCP</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
-        <a class="project-card" data-cat="dev" href="https://github.com/1155dosilicon/posixbox" target="_blank" rel="noopener">
-          <div class="card-top"><span class="card-slug">posixbox</span><span class="card-state" data-gh-release="1155dosilicon/posixbox">v0.1.1</span></div>
-          <h3>posixbox</h3>
-          <p>41 ferramentas Linux/POSIX que faltam no Windows (sed, awk, diff, ps, lsof, tree, gzip, rsync…) num único binário, validadas byte a byte contra o GNU. Instala sem admin.</p>
+        <a class="project-card" data-cat="apps" href="https://github.com/1155dosilicon/winfind" target="_blank" rel="noopener">
+          <div class="card-top"><span class="card-slug">winfind</span><span class="card-state" data-gh-release="1155dosilicon/winfind">v0.1.0</span></div>
+          <h3>winfind</h3>
+          <p>Launcher nativo para Windows 11 estilo Spotlight + <code>Win+R</code> com índice direto na MFT do NTFS (USN Journal ao vivo), calculadora, ações do sistema e abertura des-elevada. Um único <code>winfind.exe</code> em Direct2D, sem Windows Search.</p>
           <div class="card-foot"><span class="language rs">Rust · Win32</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
@@ -421,13 +421,6 @@
           <h3>Recorta</h3>
           <p>Editor de imagens portátil para Windows e Linux: recorta com proporções (4:3, 16:9, livre…), redimensiona livre e muda a escala com Lanczos ou pixel art (Scale2x/3x).</p>
           <div class="card-foot"><span class="language rs">Rust</span><span class="arrow out" aria-hidden="true">↗</span></div>
-        </a>
-
-        <a class="project-card" data-cat="apps" href="https://github.com/1155dosilicon/markiidown" target="_blank" rel="noopener">
-          <div class="card-top"><span class="card-slug">markiidown</span><span class="card-state" data-gh-release="1155dosilicon/markiidown">v2.1.0</span></div>
-          <h3>MarkiiDown</h3>
-          <p>Leitor e editor de Markdown e código no terminal, 100% offline. Realce de sintaxe, busca, sumário, exportação HTML e instalação no Windows sem administrador.</p>
-          <div class="card-foot"><span class="language ts">TypeScript · Bun</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
         <a class="project-card" data-cat="hardware" href="https://github.com/1155dosilicon/otimizador-windows" target="_blank" rel="noopener">

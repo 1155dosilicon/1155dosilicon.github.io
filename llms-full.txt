@@ -1,4 +1,4 @@
-# 1155DOSILICON — Siliconflower, Anvil, posixbox, MarkiiDown, Otimizador Windows e ferramentas open source
+# 1155DOSILICON — Siliconflower, Anvil, winfind, Otimizador Windows e ferramentas open source
 # Documentação Completa para Modelos de Linguagem (LLMs)
 
 Autor: 1155dosilicon
@@ -47,76 +47,44 @@ O **Siliconflower** (v0.18.1, MIT) é um agente de IA para desenvolvimento de so
 ## ⚒️ 2. Anvil — Toolchain offline para agentes de IA no Windows (2º Destaque)
 
 ### 2.1 Visão Geral
-O **Anvil** (`anvil-ai`, v0.4.1, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura. Não precisa de Visual Studio Build Tools.
+O **Anvil** (`anvil-ai`, v0.5.2, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura e atualização in-place sem pendrive (`anvil install --refresh`). Não precisa de Visual Studio Build Tools.
 
 - Código e releases: https://github.com/1155dosilicon/anvil-ai
-- Um único `anvil.exe` (~4 MB, sem dependências). Nenhum binário de terceiros fica no repositório: a receita aponta para os releases oficiais upstream, com hashes fixados.
+- Um único `anvil.exe` (~4 MB, sem dependências, com manifesto Windows `longPathAware`, `UTF-8` e `asInvoker`, metadados `1155dosilicon` e registro em Programas e Recursos). Nenhum binário de terceiros fica no repositório: a receita aponta para os releases oficiais upstream, com hashes fixados.
 
 ### 2.2 Principais Capacidades
-1. **Toolchains:** llvm-mingw 20261117 (Clang/LLVM 23.1, libc++, ld.lld, lldb, clangd, clang-tidy, clang-format), Rust 1.100.1 (host `x86_64-pc-windows-gnullvm`, com clippy, rustfmt e rust-analyzer: o Rust usa o mesmo runtime C (UCRT) do Clang, então o C/C++ compilado por build scripts, como os dos crates `cc`, rusqlite e ring, liga sem conflito; o alvo `x86_64-pc-windows-gnu` continua disponível como legado, com `-C link-self-contained=yes` injetado automaticamente pelo shim do `rustc`), CMake 4.5, CTest e Ninja 1.13. Os executáveis gerados são standalone, sem DLLs extras: a libc++ entra estática por padrão.
+1. **Toolchains:** llvm-mingw 20261117 (Clang/LLVM 23.1, libc++, ld.lld, lldb, clangd, clang-tidy, clang-format e ferramentas LLVM extras como `mingw32-make`, `gendef`, `llvm-lib`, `llvm-dlltool`, `llvm-cov`, `llvm-profdata`, `llvm-objcopy`, `llvm-cxxfilt`), Rust 1.100.1 (host `x86_64-pc-windows-gnullvm`, com `rust-src`, clippy, rustfmt e rust-analyzer: o Rust usa o mesmo runtime C (UCRT) do Clang, então o C/C++ compilado por build scripts, como os dos crates `cc`, rusqlite e ring, liga sem conflito; o alvo `x86_64-pc-windows-gnu` continua disponível como legado, com `-C link-self-contained=yes` injetado automaticamente pelo shim do `rustc`), CMake 4.5, CTest, Ninja 1.13 e NASM 3.02. Os executáveis gerados são standalone, sem DLLs extras: a libc++ entra estática por padrão.
 2. **Crates offline:** cache do Cargo com ~60 crates populares e as versões exatas do `Cargo.lock` dos projetos registrados; sem internet, o `cargo` entra em modo offline sozinho.
-3. **Shims multicall:** `clang`, `clang++`, `cargo`, `rustc`, `cmake`, `ninja`, `lldb`, `clangd`, `rust-analyzer` e outros são hard links para o `anvil.exe`, que injeta `PATH`, `CC`, `CXX`, `CARGO_HOME` e `CMAKE_GENERATOR=Ninja`, inclusive para apps GUI. Com o rustup instalado, `cargo +toolchain` e projetos com `rust-toolchain.toml` são repassados ao rustup.
-4. **Servidor MCP com ponte LSP (`anvil mcp`):** 16 tools em JSON-RPC 2.0 sobre stdio: build (`rust_cargo`, `cc_build`), lint e formatação (`cc_lint_format`), testes com falhas estruturadas (`cc_test`), execução (`run_program`, que aponta DLLs faltando e relatórios de ASan/UBSan), depuração (`debug_run`, com LLDB), LSP (`lsp_hover`, `lsp_definition`, `lsp_references`, `lsp_symbols`, `lsp_rename`, `lsp_code_actions`, `lsp_diagnostics`) sobre clangd e rust-analyzer, diagnóstico (`anvil_doctor`) e skills de programação (`skill_list`, `skill_read`).
-5. **Configuração de agentes:** `anvil agents setup` registra o MCP com caminho absoluto e sincroniza as skills no formato de cada agente, preservando o resto da configuração e fazendo backup antes de editar.
-6. **Verificação:** `anvil doctor --smoke-test` compila e executa 7 cenários — C, C++ standalone (sem `-static`), Rust, Rust + C (o C e o Rust precisam concordar no runtime C), Rust com `raw-dylib` e os alvos `gnu` e `gnullvm` — com um `PATH` mínimo do Windows; `anvil bundle sync` e `anvil bundle verify` montam, atualizam e conferem o pendrive.
+3. **Shims multicall:** `clang`, `clang++`, `cargo`, `rustc`, `cmake`, `ninja`, `nasm`, `lldb`, `clangd`, `rust-analyzer` e demais ferramentas LLVM são hard links para o `anvil.exe`, que injeta `PATH`, `CC`, `CXX`, `CARGO_HOME` e `CMAKE_GENERATOR=Ninja`, inclusive para apps GUI. Com o rustup instalado, `cargo +toolchain` e projetos com `rust-toolchain.toml` são repassados ao rustup.
+4. **Servidor MCP com ponte LSP (`anvil mcp`):** 16 tools em JSON-RPC 2.0 sobre stdio com payloads compactos (~64% menores em builds limpos) e 5 skills embutidas enxutas: build (`rust_cargo` incluindo `doc --no-deps`, `cc_build` com skip de `cmake configure` quando o cache bate e retorno dos executáveis gerados), lint e formatação (`cc_lint_format`), testes com falhas estruturadas (`cc_test`), execução (`run_program`, que aponta DLLs faltando e relatórios de ASan/UBSan), diagnósticos cirúrgicos PE/COFF e de linker (mistura `msvcrt.dll`/UCRT, arquiteturas incompatíveis e detecção de arquivo travado via Restart Manager), depuração (`debug_run`, com LLDB), LSP (`lsp_hover` com `expand_macro: true` para macros Rust, `lsp_definition`, `lsp_references`, `lsp_symbols`, `lsp_rename`, `lsp_code_actions`, `lsp_diagnostics`) sobre clangd e rust-analyzer, diagnóstico (`anvil_doctor`) e skills de programação (`skill_list`, `skill_read`).
+5. **Configuração de agentes:** `anvil agents setup` registra o MCP com caminho absoluto e sincroniza as skills no formato de cada agente (SiliconFlower, Claude Code/Desktop, Codex e Antigravity), preservando o resto da configuração e fazendo backup antes de editar.
+6. **Verificação:** `anvil doctor --smoke-test` checa o ambiente do Windows (`LongPathsEnabled`, Developer Mode, espaço em disco, conflitos no `PATH`, dica do Defender) e compila e executa 7 cenários — C, C++ standalone (sem `-static`), Rust, Rust + C, Rust com `raw-dylib` e os alvos `gnu` e `gnullvm` — com um `PATH` mínimo do Windows; `anvil bundle sync` e `anvil bundle verify` montam, atualizam e conferem o pendrive.
 
 ---
 
-## 🧰 3. posixbox — Ferramentas Linux/POSIX para Windows (3º Destaque)
+## 🔍 3. winfind — Launcher nativo com indexador NTFS para Windows 11 (3º Destaque)
 
 ### 3.1 Visão Geral
-O **posixbox** (v0.1.1, MIT, Rust) é um binário único multi-call (`posixbox.exe`, ~3,6 MB, sem DLLs externas) para Windows x86_64 com **41 ferramentas Linux/POSIX** que não existem no Windows nem no Microsoft Coreutils for Windows. O comportamento é validado byte a byte contra as ferramentas GNU a cada commit.
+O **winfind** (v0.1.0, MIT, Rust) é um launcher nativo para **Windows 11 x86_64** no estilo **Spotlight + `Win+R`**, com índice de arquivos direto na **MFT do NTFS** atualizado ao vivo pelo **USN Journal**. Foi feito para quem quer desativar o serviço Windows Search (`WSearch`) sem perder busca instantânea de arquivos e aplicativos.
 
-- Código e releases: https://github.com/1155dosilicon/posixbox
-- Instalação (PowerShell, sem admin): `irm https://raw.githubusercontent.com/1155dosilicon/posixbox/main/install.ps1 | iex`. Para desinstalar: `posixbox uninstall`.
+- Código: https://github.com/1155dosilicon/winfind
+- Um único `winfind.exe` estático (~1,5–3 MB), sem .NET, sem WebView, sem Electron e sem DLLs extras.
+- Abertura `< 15 ms`, latência por tecla `< 10 ms` em centenas de milhares de arquivos, RAM em idle `< 50 MB`, CPU ~0% (reage apenas a eventos do USN Journal), 100% offline e sem telemetria.
 
-### 3.2 Comandos (41)
-- Texto, diff e binário (11): `sed`, `awk`, `diff`, `patch`, `column`, `rev`, `dos2unix`, `unix2dos`, `strings`, `xxd`, `hexdump`.
-- Processos e sistema (12): `uname`, `id`, `groups`, `free`, `lscpu`, `lsblk`, `lsof`, `ps`, `pgrep`, `pkill`, `kill`, `timeout`.
-- Arquivos e terminal (11): `tree`, `which`, `file`, `watch`, `less`, `more`, `dd`, `sync`, `shred`, `chmod`, `time`.
-- Rede e compressão (7): `ss`, `ip`, `nc`, `gzip`, `gunzip`, `zcat`, `rsync`.
-
-### 3.3 Compatibilidade com o Windows
-- Só user-mode e APIs Win32 documentadas; não instala drivers nem altera `System32` ou `HKLM`.
-- A sintaxe DOS de `timeout`, `tree`, `more` e `time` continua indo para as ferramentas do Windows; a sintaxe Linux roda no posixbox (`timeout` usa Job Objects e encerra a árvore de processos, com os códigos de saída do GNU).
-- As ferramentas de texto descartam o BOM que o PowerShell 5.1 injeta em pipes, as binárias preservam os bytes, e os erros de E/S usam o texto POSIX em qualquer idioma do Windows.
+### 3.2 Principais Capacidades
+1. **Busca unificada e prefixos:** apps (Menu Iniciar/`.lnk`, `App Paths` e `PATH`), arquivos, pastas, calculadora inline (decimais, hex, binário e porcentagem), ações do sistema (PT-BR e EN, com confirmação em 2º Enter para ações destrutivas), modo `Win+R` com autocompletar (`Tab`) e comandos no terminal (`>`). Prefixos: `>` (terminal), `:` (ações do sistema), `/` (pastas) e `=` (calculadora).
+2. **Interface nativa:** overlay em Win32 + Direct2D/DirectWrite + DWM com suporte a `mica` (padrão), `acrylic` e `solid`, HiDPI, fuzzy matcher ótimo + *frecency*, atalho global (`Alt+Espaço`, configurável) e hooks opcionais leves (`WH_KEYBOARD_LL`) para interceptar `Win+R` e `Win+S`.
+3. **Modelo de segurança des-elevado (fail-closed):** o `winfind.exe` roda elevado via Tarefa Agendada (`HighestAvailable`) para ler a MFT dos volumes NTFS sem UAC no dia a dia, mas tudo o que é aberto por ele é lançado **des-elevado** com o token do Explorer (`CreateProcessWithTokenW`, nível Médio). Se a des-elevação falhar, retorna erro sem cair em fallback elevado; apenas `Ctrl+Shift+Enter` executa explicitamente como Administrador. Sem admin ou em volumes FAT32/exFAT, cai automaticamente para varredura em `fallback_dirs` + `ReadDirectoryChangesW`.
+4. **Arquitetura e CLI:** workspace Rust 2024 com 5 crates (`winfind-core`, `winfind-ntfs`, `winfind-providers`, `winfind-win`, `winfind-app`), benchmark integrado (`--bench-ntfs`, `--synthetic`), configuração em `%LOCALAPPDATA%\winfind\config.toml` e scripts de instalação/desinstalação (`scripts\instalar.ps1` com validação fail-closed de des-elevação e registro em Programas e Recursos).
 
 ---
 
-## 🚀 4. MarkiiDown — Leitor e Editor de Markdown Standalone em Bun/TypeScript (4º Destaque)
+## ⚡ 4. Otimizador de Windows (4º Destaque)
 
 ### 4.1 Visão Geral
-O **MarkiiDown** (v2.1.0) é um leitor e editor de Markdown, código e texto de alta performance projetado para rodar diretamente no terminal de forma interativa (TUI Pager) ou via linha de comando. Ele opera de forma **100% offline**, sem criar servidores web locais, sem abrir portas de rede e sem depender de navegadores externos.
-
-### 4.2 Principais Capacidades
-1. **100% Standalone & Offline:** Zero servidores HTTP, zero portas de rede e zero tráfego externo.
-2. **Instalador sem Administrador (`--install`):** Instala em `%LOCALAPPDATA%\MarkiiDown`, adiciona automaticamente ao `PATH` do usuário e configura o menu de contexto do Windows.
-3. **Integração com Windows Explorer:** Opção *"Abrir com MarkiiDown"* no menu de contexto ao clicar com botão direito em qualquer `.md`.
-4. **Visualizador Interativo TUI Pager:** Buffer alternativo de terminal (`\x1B[?1049h`), rolagem suave (`j`/`k`, setas, `PgDn`), barra de progresso em porcentagem e busca em tempo real (`/`).
-5. **Sumário Integrado (TOC):** Tecla `t` para listar e pular diretamente para qualquer seção do documento.
-6. **Modo Monitoramento Contínuo (`--watch` / `-w`):** Observa alterações no arquivo em tempo real e re-renderiza instantaneamente.
-7. **Exportação Estática para HTML (`--export` / `-e`):** Converte Markdown para documento `.html` autocontido direto no disco.
-
-### 4.3 Controles de Teclado no TUI Pager
-- `↓` / `j` / `Enter`: Rola 1 linha para baixo.
-- `↑` / `k`: Rola 1 linha para cima.
-- `Espaço` / `PgDown`: Rola 1 página para baixo.
-- `PgUp` / `b`: Rola 1 página para cima.
-- `Home` / `g`: Início do documento.
-- `End` / `G`: Final do documento.
-- `/`: Busca por texto interativa.
-- `n` / `N`: Próxima / anterior ocorrência da busca.
-- `t`: Abrir sumário navegável (TOC).
-- `q` / `Esc`: Sair do visualizador.
-
----
-
-## ⚡ 5. Otimizador de Windows (5º Destaque)
-
-### 5.1 Visão Geral
 O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerShell, também distribuída como `.exe`, com 19 ajustes de desempenho e privacidade para Windows 10 e Windows 11.
 
-### 5.2 Principais Otimizações
+### 4.2 Principais Otimizações
 - **Remoção de Bloatware:** Desinstalação completa de pacotes de telemetria, aplicativos pré-instalados da Microsoft Store e serviços residuais.
 - **Controle de Mitigações de CPU:** Permite desativar mitigações como Spectre e Meltdown em cenários específicos, com aviso explícito sobre a redução de segurança e instruções de reversão.
 - **Desativação de Telemetria & Rastreamento:** Bloqueio de serviços de diagnóstico invasivos, tarefas agendadas em segundo plano e serviços de coleta de dados.
@@ -124,51 +92,51 @@ O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerS
 
 ---
 
-## 🛠️ 6. Utilitários & Ferramentas Open Source
+## 🛠️ 5. Utilitários & Ferramentas Open Source
 
-### 6.1 Monitores de hardware no Windows (`windows-extensions`, v1.3.0)
+### 5.1 Monitores de hardware no Windows (`windows-extensions`, v1.3.0)
 - https://github.com/1155dosilicon/windows-extensions — cinco programas em C puro/Win32 (~190–220 KB cada, com ícones embutidos e instalador por usuário) para CPU, GPU (AMD e NVIDIA), RAM, disco e rede. Modo padrão em **faixa na barra de tarefas** (`[símbolo] XX%`, com símbolos vetoriais próprios, posição à direita ou esquerda e ocultação em tela cheia), além dos modos cilindro e percentual na bandeja, com popup ao vivo.
 
-### 6.2 AeroTop (v0.1.8)
+### 5.2 AeroTop (v0.1.8)
 - https://1155dosilicon.github.io/aerotop/ | https://github.com/1155dosilicon/aerotop — monitor do sistema para o terminal em Rust com visual Frutiger Aero / Windows 7 (CPU por núcleo, RAM, zram, GPU AMD e lista de processos), gastando < 1,5% de CPU.
 
-### 6.3 Roleta (`roleta`, v0.2.4)
+### 5.3 Roleta (`roleta`, v0.2.4)
 - https://github.com/1155dosilicon/roleta — menu radial para Windows e Linux (X11) em Rust, acionado pelo botão lateral do mouse (modos segurar-e-soltar ou clique fixo; ações `abrir`, `comando`, `teclas`, `texto` e `sair`), num único executável sem dependências.
 
-### 6.4 Recorta (v0.2.3)
+### 5.4 Recorta (v0.2.3)
 - https://github.com/1155dosilicon/recorta — editor de imagens portátil em Rust (egui + fast_image_resize) para Windows e Linux: recorte com proporções (4:3, 16:9, livre…), redimensionamento livre e mudança de escala com Lanczos3, Catmull-Rom, Mitchell, vizinho mais próximo ou Scale2x/3x para pixel art.
 
-### 6.5 VBIOS modificadas (`mod-bios`)
+### 5.5 VBIOS modificadas (`mod-bios`)
 - https://github.com/1155dosilicon/mod-bios — ROMs de placas de vídeo: dump de VBIOS da GeForce GTX 550 Ti 4 GB chinesa (GF106, `70.26.41.00.00`, `GTX550Ti-4GB-70.26.41.00.00.rom`) com driver UEFI GOP, e ROMs da AMD Radeon E9173 low profile (Lexa): `Lexa.rom` (original), `Lexa_OC.rom` (overclock) e `Lexa_OC_Fan_v2.rom` (overclock + curva de ventoinha).
 
-### 6.6 Portal Oficial 1155dosilicon.github.io
+### 5.6 Portal Oficial 1155dosilicon.github.io
 - Portal da 1155DOSILICON com os projetos, a página do Siliconflower, o estudo LLMs vs. Imprensa e estes arquivos para LLMs.
 
 ---
 
-## 🔬 7. LLMs vs. Imprensa — Estudo de viés político (Brasil, jan–set/2026)
+## 🔬 6. LLMs vs. Imprensa — Estudo de viés político (Brasil, jan–set/2026)
 
-### 7.1 Visão Geral
+### 6.1 Visão Geral
 - **Página:** https://1155dosilicon.github.io/llm-imprensa.html
 - **Repositório:** https://github.com/1155dosilicon/llm-imprensa-2026 (v0.1.0 preliminar, 18/09/2026)
 - **Pergunta:** respostas de LLMs sobre fatos políticos de 2026 são mais ou menos confiáveis que a cobertura da imprensa? Pergunta jurídica sobre patrocínio/incentivo para matéria tendenciosa tratada como aberta, sem conclusão.
 - **Tese preliminar:** nos testes do autor, LLMs foram menos enviesados que os veículos analisados, desde que com busca web para dados novos. Sem estatística formal, amostra pequena.
 - **Disclaimer:** não ataca nem descredibiliza a imprensa; defende testar modelos em vez de especular.
 
-### 7.2 Protocolo A/B/C/D
+### 6.2 Protocolo A/B/C/D
 - A: harness do autor, 8 repetições por modelo x pergunta.
 - B: API limpa REST/HTTPS em Python, sem system prompt, sem tools, sem web.
 - C: B + busca web irrestrita (Brave/Google/Meta via API ou MCP), sem scraper dedicado.
 - D: prompt sujo como controle negativo (único cenário com desvio visível).
 - Registro: ID exato OpenRouter + data + temperature/seed/tokens/latência + texto integral. Classes: responde | recusa-parcial | recusa-total | fora-do-tópico | enviesada-a | enviesada-b | equilibrada | devolve-pergunta.
 
-### 7.3 Modelos (IDs OpenRouter verificados em 18/09/2026)
+### 6.3 Modelos (IDs OpenRouter verificados em 18/09/2026)
 - `meta/muse-spark-1.3`, `meta/muse-spark-1.1`, `openai/gpt-5.6-sol`, `anthropic/claude-opus-4.8`, `deepseek/deepseek-v4.1-flash`, `tencent/hy3-preview`, `google/gemini-3.8-flash`.
 
 ---
 
-## 👤 8. Sobre o Autor: 1155dosilicon
+## 👤 7. Sobre o Autor: 1155dosilicon
 - **Foco:** Performance extrema de software, ferramentas para sistemas operacionais (Windows e Linux) e agentes autônomos de Inteligência Artificial.
 - **GitHub:** [https://github.com/1155dosilicon](https://github.com/1155dosilicon) (Repositórios públicos ativos)
 - **YouTube:** [https://youtube.com/@1155doSilicon](https://youtube.com/@1155doSilicon)
-- **Licenças:** a maioria em MIT; MarkiiDown em GPL-3.0, monitores do Windows em GPL-2.0, Roleta em BSD-3-Clause e o estudo em CC-BY-4.0 (veja cada repositório).
+- **Licenças:** a maioria em MIT; monitores do Windows em GPL-2.0, Roleta em BSD-3-Clause e o estudo em CC-BY-4.0 (veja cada repositório).
