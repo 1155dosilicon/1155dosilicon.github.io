@@ -1,4 +1,4 @@
-# 1155DOSILICON — Siliconflower, Anvil, winfind, Otimizador Windows e ferramentas open source
+# 1155DOSILICON — Anvil, Anvil Unix, winfind, Otimizador Windows e ferramentas open source
 # Documentação Completa para Modelos de Linguagem (LLMs)
 
 Autor: 1155dosilicon
@@ -7,58 +7,37 @@ Site Oficial: https://1155dosilicon.github.io/
 
 ---
 
-## 🌸 1. Siliconflower — Agente de IA para programar (1º Destaque)
+## ⚒️ 1. Anvil (`anvil-ai`) — Toolchain offline e MCP para agentes de IA no Windows (1º Destaque)
 
 ### 1.1 Visão Geral
-O **Siliconflower** (v0.18.1, MIT) é um agente de IA para desenvolvimento de software em **Windows 10/11 e Linux x86_64**, usado como **app de desktop** (Electron, uma janela por projeto) ou como **interface no navegador** (`siliconflower gui`). É escrito em TypeScript e compilado com o Bun em binário único; o app já traz o agente, sem precisar de Node.js nem Bun.
-
-- Página: https://1155dosilicon.github.io/siliconflower/
-- Código: https://github.com/1155dosilicon/siliconflower
-- Downloads: https://github.com/1155dosilicon/siliconflower/releases/latest (`Siliconflower-Setup-<versão>.exe`, `siliconflower-portatil-windows-x64.exe`, `Siliconflower-<versão>-amd64.deb`, `Siliconflower-<versão>-x86_64.AppImage`, `install-appimage.sh`, `siliconflower-portatil-linux-x64`). O instalador, o .deb e o AppImage são o app de desktop; os arquivos `portatil` são só o agente, sem instalar.
-- Desde a 0.9.0 não há suporte a macOS nem a ARM.
-
-### 1.2 Principais Capacidades
-1. **App de desktop e navegador:** configuração sem terminal (provedor, chave, modelo e "Testar conexão"), conversas salvas por projeto, busca e renomeação de conversas, editar e reenviar a última mensagem, e streaming suave bloco a bloco sem piscar nem pular (0.18.1).
-2. **Subagentes e tarefas em background:** papéis `general`, `research`, `verification`, `plan`, `coder` ou `custom`; `research` e `plan` só leem. Tarefas em background aparecem na barra lateral e podem ser encerradas.
-3. **Projetos e memória:** uma pasta com `SILICONFLOWER.md` ou `AGENTS.md` vira projeto e liga a memória de projeto, guardada em `~/.siliconflower/workspaces/<workspace-id>/`, fora do repositório.
-4. **Modos e raciocínio:** modos `programação` (mostrado como **ultracódigo** na interface), `sistema` e `plano` (somente leitura); nível de pensamento `none`, `low`, `medium`, `high`, `max`, `ultra` (se o provedor recusar os dois últimos, segue com `high`).
-5. **Git worktrees** em `<repo>/.worktrees/<branch>` e **RepoMap** (TS, JS, Python, Go, Rust).
-6. **MCP, hooks e skills:** servidores MCP por stdio (`command`) ou HTTP (`url` + `headers`); hooks `preTool`, `postTool`, `onEdit`, `onCommand`, `onSessionStart`, `onSessionEnd`; skills em Markdown em `~/.siliconflower/skills/`.
-7. **Anexos:** imagens em qualquer provedor; áudio e vídeo na API Xiaomi MiMo; até 4 arquivos e 10 MB por mensagem.
-8. **Multi-provedor e suporte de primeira classe ao DeepSeek (0.18.0):** qualquer API compatível com a da OpenAI (DeepSeek, SiliconFlow, OpenRouter, OpenAI, Xiaomi MiMo). Em `api.deepseek.com` (e gateways que hospedam DeepSeek), mantém `reasoning_content` em mensagens com ferramentas, desliga pensamento de verdade em `none`, envia todos os níveis de raciocínio, eleva o limite de saída para 393.216 tokens e usa `contextTokens` padrão de 800 mil nos modelos DeepSeek V4 / `flash` (janela de 1M) para preservar o cache de prompt; nos demais modelos o padrão é 90 mil.
-9. **Segurança:** sem sandbox; comandos rodam com os privilégios do usuário. Um `hooks.json` dentro do repositório não roda. Chaves de API e MCP são mascaradas como `***` nos resultados de ferramentas e no log.
-10. **Diagnóstico:** o botão 🩺 (na tela inicial do app; no navegador, no topo) confere configuração, provedor (incluindo `thinking`/`reasoning_effort` no DeepSeek), servidores MCP, shell, git, pasta de dados, hooks, conversas salvas e erros do log, e diz como resolver; `siliconflower doctor` (`--fix`, `--offline`, `--json`, `--projects`) faz o mesmo no terminal.
-11. **Orçamentos, custo real e resiliência (0.16.0–0.17.0):** sem teto fixo de passos por mensagem; três orçamentos configuráveis — `askAfterSteps` (150), `askAfterTokens` (8M ponderados por entrada e cache de prompt via `tokenWeights`) e `askAfterMinutes` (60). Sem ninguém para perguntar (`run`, MCP, subagentes), avisa nos últimos 10% e termina com resumo estruturado. Detector de loop em 3 níveis (inclusive chamadas alternadas A/B/A/B e erros repetidos). Pedidos recusados por tamanho encolhem o histórico e repetem até 3×; erros `429`/`5xx` repetem com espera exponencial (`Retry-After`); compactação avisa sobre mensagens descartadas e preserva o plano aberto (`todowrite`).
-12. **Terminal e Claude Code (0.15.0+):** `siliconflower run "mensagem"` roda uma resposta no terminal, sem janela (`-c`/`--resume <id>`, `-a`, `--stdin`, `--json`, `-q`, `--max-steps`/`--max-tokens`/`--max-minutes`); `siliconflower mcp` transforma o agente num servidor MCP (stdio) com as ferramentas `ask` (aceita `max_steps`/`max_tokens`/`max_minutes`), `list_conversations` e `read_conversation`. Registro no Claude Code: `claude mcp add --scope user siliconflower -- siliconflower mcp`.
-
-### 1.3 Ferramentas Nativas (30)
-- Arquivos (10): `read_file`, `read_media`, `write_file`, `edit_file`, `apply_patch`, `list_directory`, `create_directory`, `move_path`, `delete_path`, `file_info`.
-- Busca (4): `search_files`, `grep_content`, `repo_map`, `find_symbol`.
-- Execução (5): `execute_command` (PowerShell no Windows, `$SHELL` no Linux), `read_logs`, `ask_question`, `todowrite`, `read_skill`.
-- Subagentes (3): `run_task`, `send_subagent_message`, `manage_background_task`.
-- Memória e worktrees (4): `memory`, `enter_worktree`, `exit_worktree`, `list_worktrees`.
-- Artefatos e web (4): `artifact`, `web_fetch`, `web_search`, `show_hooks`.
-
-### 1.4 Comandos
-`siliconflower gui`, `run`, `mcp`, `config`, `show`, `doctor` (`--fix`, `--offline`, `--json`), `init` (`--agents`), `ensure`, `skills list|sync`, `logs`. Opções globais: `-m/--model`, `-r/--reasoning`, `--mode`, `--base-url`, `--api-key`.
-
----
-
-## ⚒️ 2. Anvil — Toolchain offline para agentes de IA no Windows (2º Destaque)
-
-### 2.1 Visão Geral
-O **Anvil** (`anvil-ai`, v0.5.2, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura e atualização in-place sem pendrive (`anvil install --refresh`). Não precisa de Visual Studio Build Tools.
+O **Anvil** (`anvil-ai`, v0.6.1, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura e atualização in-place sem pendrive (`anvil install --refresh`). Não precisa de Visual Studio Build Tools.
 
 - Código e releases: https://github.com/1155dosilicon/anvil-ai
-- Um único `anvil.exe` (~4 MB, sem dependências, com manifesto Windows `longPathAware`, `UTF-8` e `asInvoker`, metadados `1155dosilicon` e registro em Programas e Recursos). Nenhum binário de terceiros fica no repositório: a receita aponta para os releases oficiais upstream, com hashes fixados.
+- Um único `anvil.exe` (~4–5 MB, sem dependências, com manifesto Windows `longPathAware`, `UTF-8` e `asInvoker`, metadados `1155dosilicon` e registro em Programas e Recursos). Nenhum binário de terceiros fica no repositório: a receita aponta para os releases oficiais upstream, com hashes fixados.
 
-### 2.2 Principais Capacidades
+### 1.2 Principais Capacidades
 1. **Toolchains:** llvm-mingw 20261117 (Clang/LLVM 23.1, libc++, ld.lld, lldb, clangd, clang-tidy, clang-format e ferramentas LLVM extras como `mingw32-make`, `gendef`, `llvm-lib`, `llvm-dlltool`, `llvm-cov`, `llvm-profdata`, `llvm-objcopy`, `llvm-cxxfilt`), Rust 1.100.1 (host `x86_64-pc-windows-gnullvm`, com `rust-src`, clippy, rustfmt e rust-analyzer: o Rust usa o mesmo runtime C (UCRT) do Clang, então o C/C++ compilado por build scripts, como os dos crates `cc`, rusqlite e ring, liga sem conflito; o alvo `x86_64-pc-windows-gnu` continua disponível como legado, com `-C link-self-contained=yes` injetado automaticamente pelo shim do `rustc`), CMake 4.5, CTest, Ninja 1.13 e NASM 3.02. Os executáveis gerados são standalone, sem DLLs extras: a libc++ entra estática por padrão.
 2. **Crates offline:** cache do Cargo com ~60 crates populares e as versões exatas do `Cargo.lock` dos projetos registrados; sem internet, o `cargo` entra em modo offline sozinho.
 3. **Shims multicall:** `clang`, `clang++`, `cargo`, `rustc`, `cmake`, `ninja`, `nasm`, `lldb`, `clangd`, `rust-analyzer` e demais ferramentas LLVM são hard links para o `anvil.exe`, que injeta `PATH`, `CC`, `CXX`, `CARGO_HOME` e `CMAKE_GENERATOR=Ninja`, inclusive para apps GUI. Com o rustup instalado, `cargo +toolchain` e projetos com `rust-toolchain.toml` são repassados ao rustup.
-4. **Servidor MCP com ponte LSP (`anvil mcp`):** 16 tools em JSON-RPC 2.0 sobre stdio com payloads compactos (~64% menores em builds limpos) e 5 skills embutidas enxutas: build (`rust_cargo` incluindo `doc --no-deps`, `cc_build` com skip de `cmake configure` quando o cache bate e retorno dos executáveis gerados), lint e formatação (`cc_lint_format`), testes com falhas estruturadas (`cc_test`), execução (`run_program`, que aponta DLLs faltando e relatórios de ASan/UBSan), diagnósticos cirúrgicos PE/COFF e de linker (mistura `msvcrt.dll`/UCRT, arquiteturas incompatíveis e detecção de arquivo travado via Restart Manager), depuração (`debug_run`, com LLDB), LSP (`lsp_hover` com `expand_macro: true` para macros Rust, `lsp_definition`, `lsp_references`, `lsp_symbols`, `lsp_rename`, `lsp_code_actions`, `lsp_diagnostics`) sobre clangd e rust-analyzer, diagnóstico (`anvil_doctor`) e skills de programação (`skill_list`, `skill_read`).
-5. **Configuração de agentes:** `anvil agents setup` registra o MCP com caminho absoluto e sincroniza as skills no formato de cada agente (SiliconFlower, Claude Code/Desktop, Codex e Antigravity), preservando o resto da configuração e fazendo backup antes de editar.
+4. **Servidor MCP com ponte LSP (`anvil mcp`):** 20 tools em JSON-RPC 2.0 sobre stdio com execução paralela de chamadas read-only (barreira FIFO para escritas/builds), validação estrita de argumentos com sugestões de parâmetros válidos e payloads compactos: build (`rust_cargo` incluindo `doc --no-deps`, `cc_build` com skip de `cmake configure` quando o cache bate e retorno dos executáveis gerados), lint e formatação separados (`cc_lint` e `cc_format`, com `mode` obrigatório `check`/`fix`), testes com falhas estruturadas (`cc_test`), execução (`run_program`, que aponta DLLs faltando e relatórios de ASan/UBSan), diagnósticos cirúrgicos PE/COFF e de linker (mistura `msvcrt.dll`/UCRT, arquiteturas incompatíveis e detecção de arquivo travado via Restart Manager), depuração (`debug_run`, com LLDB), ponte LSP (`lsp_diagnostics`, `lsp_hover` com `expand_macro: true` para macros Rust, `lsp_definition`, `lsp_implementation`, `lsp_type_definition`, `lsp_references`, `lsp_call_hierarchy`, `lsp_symbols`, `lsp_rename`, `lsp_code_actions`) sobre `clangd` e `rust-analyzer`, diagnóstico (`anvil_doctor`) e guias embutidos (`guide_list`, `guide_read`).
+5. **Configuração de agentes:** `anvil agents setup` registra o MCP com caminho absoluto e sincroniza as skills no formato de cada agente (Claude Code/Desktop, Codex e Antigravity), preservando o resto da configuração e fazendo backup antes de editar.
 6. **Verificação:** `anvil doctor --smoke-test` checa o ambiente do Windows (`LongPathsEnabled`, Developer Mode, espaço em disco, conflitos no `PATH`, dica do Defender) e compila e executa 7 cenários — C, C++ standalone (sem `-static`), Rust, Rust + C, Rust com `raw-dylib` e os alvos `gnu` e `gnullvm` — com um `PATH` mínimo do Windows; `anvil bundle sync` e `anvil bundle verify` montam, atualizam e conferem o pendrive.
+
+---
+
+## 🐧 2. Anvil Unix (`anvil-unix`) — Servidor MCP e ponte LSP nativos para Linux/Unix (2º Destaque)
+
+### 2.1 Visão Geral
+O **Anvil Unix** (`anvil-unix`, v0.1.0, MIT, Rust) é o servidor MCP nativo para **Linux e Unix**, derivado do `anvil-ai` sem bagagem de Windows/USB, operando diretamente sobre os compiladores e ferramentas já instalados no sistema operacional.
+
+- Código: https://github.com/1155dosilicon/anvil-unix
+- Workspace Rust com 5 crates (`anvil-core`, `anvil-agents`, `anvil-lsp`, `anvil-mcp`, `anvil-cli`), gerando um único binário `anvil-unix`.
+
+### 2.2 Principais Capacidades
+1. **Servidor MCP unificado (`anvil-unix mcp`):** 19 tools estruturadas em JSON-RPC 2.0 sobre stdio, com execução concorrente para chamadas read-only, cancelamento, notificações de progresso, prompts e recursos.
+2. **Build, testes e diagnóstico de sistema:** `anvil_doctor` inspeciona `clang`, `clang++`, `gcc`, `g++`, `rustc`, `cargo`, `cmake`, `ctest`, `ninja`, `make`, `meson`, `nasm`, `as`, `ld.lld`, `mold`, `lldb`, `rust-lldb`, `gdb`, `rust-gdb`, `valgrind`, `strace`, `clangd` e `rust-analyzer`, com smoke tests opcionais (C, C++, Rust, Rust+C e NASM x86_64); `rust_cargo` e `cc_build`/`cc_test`/`cc_lint_format` com detecção automática de CMake+Ninja, Meson e Makefile.
+3. **Execução e depuração POSIX:** `run_program` executa binários diretamente ou sob `valgrind`/`strace` com limpeza de grupo de processos POSIX (`setpgid`/`killpg`), extração de erros ASan/UBSan/Valgrind e decodificação de sinais (`SIGSEGV`, `SIGABRT`, `SIGBUS`, `SIGFPE`, `SIGILL`); `debug_run` suporta depuração em lote com LLDB (`rust-lldb`) e GDB (`rust-gdb`).
+4. **Ponte LSP (`anvil-lsp`) e agentes:** `lsp_diagnostics`, `lsp_hover` (com `expand_macro`), `lsp_definition`, `lsp_implementation`, `lsp_type_definition`, `lsp_references`, `lsp_call_hierarchy`, `lsp_symbols`, `lsp_rename` e `lsp_code_actions` via `rust-analyzer` e `clangd` do sistema; 5 skills Unix/Linux embutidas e configurador automático `anvil-unix agents setup` (Antigravity, Claude Code/Desktop e Codex) com backup antes de editar.
 
 ---
 
@@ -110,7 +89,7 @@ O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerS
 - https://github.com/1155dosilicon/mod-bios — ROMs de placas de vídeo: dump de VBIOS da GeForce GTX 550 Ti 4 GB chinesa (GF106, `70.26.41.00.00`, `GTX550Ti-4GB-70.26.41.00.00.rom`) com driver UEFI GOP, e ROMs da AMD Radeon E9173 low profile (Lexa): `Lexa.rom` (original), `Lexa_OC.rom` (overclock) e `Lexa_OC_Fan_v2.rom` (overclock + curva de ventoinha).
 
 ### 5.6 Portal Oficial 1155dosilicon.github.io
-- Portal da 1155DOSILICON com os projetos, a página do Siliconflower, o estudo LLMs vs. Imprensa e estes arquivos para LLMs.
+- Portal da 1155DOSILICON com os projetos, o estudo LLMs vs. Imprensa e estes arquivos para LLMs.
 
 ---
 
@@ -136,7 +115,7 @@ O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerS
 ---
 
 ## 👤 7. Sobre o Autor: 1155dosilicon
-- **Foco:** Performance extrema de software, ferramentas para sistemas operacionais (Windows e Linux) e agentes autônomos de Inteligência Artificial.
+- **Foco:** Performance extrema de software, ferramentas para sistemas operacionais (Windows e Linux) e infraestrutura/toolchains para agentes autônomos de Inteligência Artificial.
 - **GitHub:** [https://github.com/1155dosilicon](https://github.com/1155dosilicon) (Repositórios públicos ativos)
 - **YouTube:** [https://youtube.com/@1155doSilicon](https://youtube.com/@1155doSilicon)
 - **Licenças:** a maioria em MIT; monitores do Windows em GPL-2.0, Roleta em BSD-3-Clause e o estudo em CC-BY-4.0 (veja cada repositório).
