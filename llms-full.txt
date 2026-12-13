@@ -1,17 +1,20 @@
-# 1155DOSILICON — Anvil, Anvil Unix, winfind, Otimizador Windows e ferramentas open source
+# 1155DOSILICON — Anvil, Anvil Unix, winfind, winshot, Otimizador Windows e ferramentas open source
 # Documentação Completa para Modelos de Linguagem (LLMs)
 
 Autor: 1155dosilicon
 Repositório Principal: https://github.com/1155dosilicon
 Site Oficial: https://1155dosilicon.github.io/
 
+> **English Summary:** 1155DOSILICON builds local-first, zero-telemetry open-source developer toolchains and native system utilities in Rust, C, and PowerShell for Windows and Linux. Flagship projects include `anvil-ai` (v0.7.1, portable offline Windows C/C++/Rust toolchain + 20-tool MCP/LSP server), `anvil-unix` (v0.1.0, native Linux/Unix 19-tool MCP/LSP server), `winfind` (v0.1.0, NTFS MFT native launcher), and `winshot` (v0.1.0, Win32 screenshot utility).
+
 ---
 
 ## ⚒️ 1. Anvil (`anvil-ai`) — Toolchain offline e MCP para agentes de IA no Windows (1º Destaque)
 
 ### 1.1 Visão Geral
-O **Anvil** (`anvil-ai`, v0.6.1, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura e atualização in-place sem pendrive (`anvil install --refresh`). Não precisa de Visual Studio Build Tools.
+O **Anvil** (`anvil-ai`, v0.7.1, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura e atualização in-place sem pendrive (`anvil install --refresh`). Não precisa de Visual Studio Build Tools. O `uninstall` remove apenas o que o Anvil criou, preservando outros arquivos do diretório e movendo backups de configs para `anvil-backups\<timestamp>\`.
 
+- Página dedicada: https://1155dosilicon.github.io/anvil.html
 - Código e releases: https://github.com/1155dosilicon/anvil-ai
 - Um único `anvil.exe` (~4–5 MB, sem dependências, com manifesto Windows `longPathAware`, `UTF-8` e `asInvoker`, metadados `1155dosilicon` e registro em Programas e Recursos). Nenhum binário de terceiros fica no repositório: a receita aponta para os releases oficiais upstream, com hashes fixados.
 
@@ -19,8 +22,11 @@ O **Anvil** (`anvil-ai`, v0.6.1, MIT, Rust) é um canivete suíço portátil e 1
 1. **Toolchains:** llvm-mingw 20261117 (Clang/LLVM 23.1, libc++, ld.lld, lldb, clangd, clang-tidy, clang-format e ferramentas LLVM extras como `mingw32-make`, `gendef`, `llvm-lib`, `llvm-dlltool`, `llvm-cov`, `llvm-profdata`, `llvm-objcopy`, `llvm-cxxfilt`), Rust 1.100.1 (host `x86_64-pc-windows-gnullvm`, com `rust-src`, clippy, rustfmt e rust-analyzer: o Rust usa o mesmo runtime C (UCRT) do Clang, então o C/C++ compilado por build scripts, como os dos crates `cc`, rusqlite e ring, liga sem conflito; o alvo `x86_64-pc-windows-gnu` continua disponível como legado, com `-C link-self-contained=yes` injetado automaticamente pelo shim do `rustc`), CMake 4.5, CTest, Ninja 1.13 e NASM 3.02. Os executáveis gerados são standalone, sem DLLs extras: a libc++ entra estática por padrão.
 2. **Crates offline:** cache do Cargo com ~60 crates populares e as versões exatas do `Cargo.lock` dos projetos registrados; sem internet, o `cargo` entra em modo offline sozinho.
 3. **Shims multicall:** `clang`, `clang++`, `cargo`, `rustc`, `cmake`, `ninja`, `nasm`, `lldb`, `clangd`, `rust-analyzer` e demais ferramentas LLVM são hard links para o `anvil.exe`, que injeta `PATH`, `CC`, `CXX`, `CARGO_HOME` e `CMAKE_GENERATOR=Ninja`, inclusive para apps GUI. Com o rustup instalado, `cargo +toolchain` e projetos com `rust-toolchain.toml` são repassados ao rustup.
-4. **Servidor MCP com ponte LSP (`anvil mcp`):** 20 tools em JSON-RPC 2.0 sobre stdio com execução paralela de chamadas read-only (barreira FIFO para escritas/builds), validação estrita de argumentos com sugestões de parâmetros válidos e payloads compactos: build (`rust_cargo` incluindo `doc --no-deps`, `cc_build` com skip de `cmake configure` quando o cache bate e retorno dos executáveis gerados), lint e formatação separados (`cc_lint` e `cc_format`, com `mode` obrigatório `check`/`fix`), testes com falhas estruturadas (`cc_test`), execução (`run_program`, que aponta DLLs faltando e relatórios de ASan/UBSan), diagnósticos cirúrgicos PE/COFF e de linker (mistura `msvcrt.dll`/UCRT, arquiteturas incompatíveis e detecção de arquivo travado via Restart Manager), depuração (`debug_run`, com LLDB), ponte LSP (`lsp_diagnostics`, `lsp_hover` com `expand_macro: true` para macros Rust, `lsp_definition`, `lsp_implementation`, `lsp_type_definition`, `lsp_references`, `lsp_call_hierarchy`, `lsp_symbols`, `lsp_rename`, `lsp_code_actions`) sobre `clangd` e `rust-analyzer`, diagnóstico (`anvil_doctor`) e guias embutidos (`guide_list`, `guide_read`).
-5. **Configuração de agentes:** `anvil agents setup` registra o MCP com caminho absoluto e sincroniza as skills no formato de cada agente (Claude Code/Desktop, Codex e Antigravity), preservando o resto da configuração e fazendo backup antes de editar.
+4. **Servidor MCP com ponte LSP (`anvil mcp`):** 20 tools em JSON-RPC 2.0 sobre stdio (`crates/anvil-mcp/src/tools.rs`, `TOOL_COUNT = 20`) com execução paralela de chamadas read-only (barreira FIFO para escritas/builds), validação estrita de schema/argumentos (com sugestões de parâmetros válidos) e payloads compactos:
+   - **Build, testes, lint & execução (7):** `rust_cargo` (inclui `doc --no-deps`, `clippy_fix`, `cached_crates`), `cc_build` (Clang/C++, CMake+Ninja, Makefile, NASM, sanitizers `address`/`undefined`), `cc_test` (CTest com falhas estruturadas), `cc_lint` (`clang-tidy`, `mode` obrigatório `check`/`fix`), `cc_format` (`clang-format`, `mode` obrigatório `check`/`fix`), `run_program` (detecta DLLs faltando e relatórios ASan/UBSan + diagnósticos PE/COFF e arquivo travado via Restart Manager), `debug_run` (LLDB).
+   - **Ponte LSP sobre `clangd` e `rust-analyzer` (10):** `lsp_diagnostics`, `lsp_hover` (suporta `expand_macro: true` em Rust), `lsp_definition`, `lsp_implementation`, `lsp_type_definition`, `lsp_references`, `lsp_call_hierarchy`, `lsp_symbols`, `lsp_rename`, `lsp_code_actions` (edições multi-arquivo transacionais com rollback).
+   - **Diagnóstico & guias (3):** `anvil_doctor` (ambiente Windows + `smoke_test` opcional), `guide_list`, `guide_read`.
+5. **Configuração de agentes:** `anvil agents setup` registra o MCP com caminho absoluto e sincroniza as skills no formato de cada agente (Claude Code/Desktop, Codex, Antigravity, Cursor, VS Code/Copilot, Gemini CLI, Windsurf, OpenCode e Kiro CLI), preservando o resto da configuração e fazendo backup antes de editar.
 6. **Verificação:** `anvil doctor --smoke-test` checa o ambiente do Windows (`LongPathsEnabled`, Developer Mode, espaço em disco, conflitos no `PATH`, dica do Defender) e compila e executa 7 cenários — C, C++ standalone (sem `-static`), Rust, Rust + C, Rust com `raw-dylib` e os alvos `gnu` e `gnullvm` — com um `PATH` mínimo do Windows; `anvil bundle sync` e `anvil bundle verify` montam, atualizam e conferem o pendrive.
 
 ---
@@ -73,22 +79,25 @@ O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerS
 
 ## 🛠️ 5. Utilitários & Ferramentas Open Source
 
-### 5.1 Monitores de hardware no Windows (`windows-extensions`, v1.3.0)
+### 5.1 winshot (`winshot`, v0.1.0)
+- https://github.com/1155dosilicon/winshot — utilitário de captura de tela de uso único em Rust + Win32/DWM/GDI para Windows 10/11 (não fica residente): seleção retangular com overlay (`winshot.exe`), tela virtual inteira (`--tela`) ou janela em primeiro plano sem sombra invisível (`--janela`), com flags `--pasta <DIR>`, `--so-salvar` e `--so-copiar`, além de configuração em `%LOCALAPPDATA%\winshot\config.toml`.
+
+### 5.2 Monitores de hardware no Windows (`windows-extensions`, v1.3.0)
 - https://github.com/1155dosilicon/windows-extensions — cinco programas em C puro/Win32 (~190–220 KB cada, com ícones embutidos e instalador por usuário) para CPU, GPU (AMD e NVIDIA), RAM, disco e rede. Modo padrão em **faixa na barra de tarefas** (`[símbolo] XX%`, com símbolos vetoriais próprios, posição à direita ou esquerda e ocultação em tela cheia), além dos modos cilindro e percentual na bandeja, com popup ao vivo.
 
-### 5.2 AeroTop (v0.1.8)
+### 5.3 AeroTop (v0.1.8)
 - https://1155dosilicon.github.io/aerotop/ | https://github.com/1155dosilicon/aerotop — monitor do sistema para o terminal em Rust com visual Frutiger Aero / Windows 7 (CPU por núcleo, RAM, zram, GPU AMD e lista de processos), gastando < 1,5% de CPU.
 
-### 5.3 Roleta (`roleta`, v0.2.4)
+### 5.4 Roleta (`roleta`, v0.2.4)
 - https://github.com/1155dosilicon/roleta — menu radial para Windows e Linux (X11) em Rust, acionado pelo botão lateral do mouse (modos segurar-e-soltar ou clique fixo; ações `abrir`, `comando`, `teclas`, `texto` e `sair`), num único executável sem dependências.
 
-### 5.4 Recorta (v0.2.3)
+### 5.5 Recorta (v0.2.3)
 - https://github.com/1155dosilicon/recorta — editor de imagens portátil em Rust (egui + fast_image_resize) para Windows e Linux: recorte com proporções (4:3, 16:9, livre…), redimensionamento livre e mudança de escala com Lanczos3, Catmull-Rom, Mitchell, vizinho mais próximo ou Scale2x/3x para pixel art.
 
-### 5.5 VBIOS modificadas (`mod-bios`)
+### 5.6 VBIOS modificadas (`mod-bios`)
 - https://github.com/1155dosilicon/mod-bios — ROMs de placas de vídeo: dump de VBIOS da GeForce GTX 550 Ti 4 GB chinesa (GF106, `70.26.41.00.00`, `GTX550Ti-4GB-70.26.41.00.00.rom`) com driver UEFI GOP, e ROMs da AMD Radeon E9173 low profile (Lexa): `Lexa.rom` (original), `Lexa_OC.rom` (overclock) e `Lexa_OC_Fan_v2.rom` (overclock + curva de ventoinha).
 
-### 5.6 Portal Oficial 1155dosilicon.github.io
+### 5.7 Portal Oficial 1155dosilicon.github.io
 - Portal da 1155DOSILICON com os projetos, o estudo LLMs vs. Imprensa e estes arquivos para LLMs.
 
 ---

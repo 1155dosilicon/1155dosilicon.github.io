@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anvil (anvil-ai) — Toolchain offline e servidor MCP/LSP para agentes de IA no Windows</title>
+  <meta name="description" content="Anvil (anvil-ai v0.7.1): canivete suíço portátil e 100% offline em Rust para agentes de IA no Windows 10/11 x86_64. Instala Clang/LLVM 23, Rust 1.100 (gnullvm/UCRT), CMake 4.5, Ninja 1.13, NASM 3.02 e LLDB do pendrive para o SSD sem admin, com servidor MCP de 20 tools e ponte LSP para clangd e rust-analyzer.">
+  <meta name="description" lang="en" content="Anvil (anvil-ai v0.7.1): portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100 gnullvm/UCRT, CMake 4.5, Ninja 1.13, NASM 3.02, LLDB) and 20-tool JSON-RPC 2.0 MCP server with clangd and rust-analyzer LSP bridge for AI agents on Windows 10/11 x86_64.">
+  <meta name="author" content="1155dosilicon">
+  <meta name="theme-color" content="#151513">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://1155dosilicon.github.io/anvil.html">
+  <link rel="alternate" type="text/plain" href="https://1155dosilicon.github.io/llms.txt" title="Documentação para LLMs">
+  <link rel="sitemap" type="application/xml" href="https://1155dosilicon.github.io/sitemap.xml">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="1155DOSILICON">
+  <meta property="og:title" content="Anvil (anvil-ai) — Toolchain offline e MCP/LSP para agentes de IA">
+  <meta property="og:description" content="Clang/LLVM 23, Rust 1.100, CMake, Ninja, LLDB, ponte LSP e 20 tools MCP num único anvil.exe portátil e sem admin para Windows x86_64.">
+  <meta property="og:url" content="https://1155dosilicon.github.io/anvil.html">
+  <meta property="og:image" content="https://1155dosilicon.github.io/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Anvil (anvil-ai) — Toolchain offline e MCP/LSP para agentes de IA">
+  <meta name="twitter:description" content="Portable offline C/C++/Rust toolchain and 20-tool MCP/LSP server for AI agents on Windows 10/11 x86_64.">
+  <meta name="twitter:image" content="https://1155dosilicon.github.io/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Anvil (anvil-ai)",
+    "url": "https://1155dosilicon.github.io/anvil.html",
+    "codeRepository": "https://github.com/1155dosilicon/anvil-ai",
+    "softwareVersion": "0.7.1",
+    "license": "https://opensource.org/licenses/MIT",
+    "operatingSystem": "Windows 10/11 x86_64",
+    "programmingLanguage": ["Rust", "C", "C++"],
+    "inLanguage": ["pt-BR", "en"],
+    "author": {
+      "@type": "Person",
+      "name": "1155dosilicon",
+      "url": "https://github.com/1155dosilicon"
+    },
+    "description": "Portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100 gnullvm/UCRT, CMake 4.5, Ninja 1.13, NASM 3.02, LLDB) and 20-tool MCP server with clangd/rust-analyzer LSP bridge for AI coding agents on Windows.",
+    "keywords": ["MCP", "LSP", "LLVM", "Clang", "Rust", "UCRT", "CMake", "Ninja", "LLDB", "AI Agents", "Offline Toolchain"]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #151513;
+      --bg-raised: #191916;
+      --surface: #1c1c19;
+      --surface-hover: #21211d;
+      --term: #10100f;
+      --ink: #f1efe8;
+      --ink-2: #c9c6be;
+      --muted: #b0ada4;
+      --muted-2: #8b887f;
+      --green: #b7c8aa;
+      --green-soft: rgba(183, 200, 170, .1);
+      --line: rgba(241, 239, 232, .11);
+      --line-strong: rgba(241, 239, 232, .22);
+      --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      --max: 1180px;
+      --nav-h: 68px;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-color: #3a3a35 var(--bg); }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
+    ::selection { color: #161713; background: var(--green); }
+    a { color: inherit; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    h1, h2, h3, h4, p, dl, dd, pre { margin: 0; }
+    h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+    p, dd { text-wrap: pretty; }
+    code { font-family: var(--mono); }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .skip-link { position: fixed; top: -60px; left: 16px; z-index: 100; padding: 10px 14px; border-radius: 8px; color: #161713; background: var(--green); font-weight: 500; text-decoration: none; }
+    .skip-link:focus { top: 16px; }
+    .shell { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+
+    /* Navegação */
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(21, 21, 19, .9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    .nav { min-height: var(--nav-h); display: flex; align-items: center; gap: 32px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font: 600 14px var(--sans); letter-spacing: .02em; }
+    .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--green); background: var(--green-soft); font: 500 12px var(--mono); transition: border-color .2s; }
+    .brand:hover .brand-mark { border-color: rgba(183, 200, 170, .55); }
+    .brand-name span { color: var(--green); }
+    .nav-links { margin-left: auto; display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font: 500 14px var(--sans); transition: color .2s; }
+    .nav-links a:hover, .nav-links a.is-active { color: var(--ink); }
+    .nav-links a.is-active { text-decoration-line: underline; text-decoration-color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 10px; }
+    .nav-links .nav-cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: rgba(255, 255, 255, .035); transition: border-color .2s, color .2s; }
+    .nav-links .nav-cta:hover { border-color: var(--green); color: var(--green); }
+    .menu-button { display: none; position: relative; width: 42px; height: 42px; margin-left: auto; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: transparent; cursor: pointer; }
+    .menu-button span { position: absolute; left: 12px; right: 12px; height: 1.5px; border-radius: 2px; background: var(--green); transition: transform .25s var(--ease); }
+    .menu-button span:first-child { top: 15.5px; }
+    .menu-button span:last-child { top: 23px; }
+    .menu-button[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .menu-button[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+    /* Hero */
+    .hero { position: relative; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 75% 60% at 85% 20%, rgba(183, 200, 170, .08), transparent 65%); }
+    .hero-inner { padding: clamp(64px, 9vw, 108px) 0 clamp(56px, 8vw, 88px); }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; color: var(--green); font: 400 13px var(--mono); }
+    .eyebrow::before { width: 24px; height: 1px; content: ""; background: currentColor; }
+    h1 { font: 300 clamp(2.8rem, 6.2vw, 5.4rem)/1.02 var(--serif); letter-spacing: -.035em; }
+    .h1-line { display: block; }
+    .h1-term { display: block; margin-top: .18em; color: var(--green); font-family: var(--mono); font-weight: 400; font-size: .56em; line-height: 1.2; letter-spacing: -.01em; }
+    .hero-copy { max-width: 44em; margin: 26px 0 32px; color: var(--ink-2); font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.7; }
+    .hero-copy code { color: var(--ink); font-size: .92em; }
+
+    /* Botões */
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); text-decoration: none; font: 500 14px var(--sans); transition: background-color .2s, border-color .2s, color .2s; }
+    .button.primary { color: #1a1b17; border-color: #e8e5dc; background: #e8e5dc; }
+    .button.primary:hover { border-color: var(--ink); background: var(--ink); }
+    .button.secondary { background: rgba(255, 255, 255, .035); }
+    .button.secondary:hover { border-color: var(--green); color: var(--green); }
+    .arrow { display: inline-block; transition: transform .2s var(--ease); }
+    .button:hover .arrow.out { transform: translate(2px, -2px); }
+
+    /* Barra de status */
+    .status { border-bottom: 1px solid var(--line); background: var(--bg-raised); }
+    .status-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .status-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 20px 24px; border-right: 1px solid var(--line); }
+    .status-item:first-child { padding-left: 0; }
+    .status-item:last-child { border-right: 0; }
+    .status-name { color: var(--muted-2); font: 400 12.5px var(--mono); }
+    .status-value { color: var(--ink); font: 500 clamp(1.25rem, 1.9vw, 1.55rem)/1.1 var(--mono); letter-spacing: -.02em; }
+
+    /* Seções */
+    .section { padding: clamp(68px, 9vw, 108px) 0; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: end; margin-bottom: 42px; }
+    .kicker { margin-bottom: 16px; color: var(--green); font: 400 13px var(--mono); }
+    h2 { max-width: 16em; font: 300 clamp(2rem, 4vw, 3.25rem)/1.08 var(--serif); letter-spacing: -.03em; }
+    .lead { max-width: 38em; color: var(--muted); font-size: 1rem; line-height: 1.75; }
+    .lead code { color: var(--ink-2); font-size: .9em; }
+
+    /* Grid de cards */
+    .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .card-tag { display: inline-block; margin-bottom: 16px; color: var(--green); font: 400 12px var(--mono); }
+    .card h3 { margin-bottom: 12px; font: 400 clamp(1.35rem, 2.1vw, 1.65rem)/1.2 var(--serif); letter-spacing: -.02em; }
+    .card p { color: var(--muted); font-size: .94rem; line-height: 1.7; }
+    .card p + p { margin-top: 10px; }
+    .card code { color: var(--ink-2); font-size: .86em; }
+
+    /* Tabelas */
+    .table-wrap { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow-x: auto; }
+    .table-wrap + .table-wrap { margin-top: 20px; }
+    .table-head { padding: 18px 22px 14px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .table-head h3 { font: 400 1.25rem/1.2 var(--serif); }
+    .table-head span { color: var(--green); font: 400 12.5px var(--mono); }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: 13px 22px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    th { color: var(--muted-2); font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; background: rgba(0, 0, 0, .14); }
+    td { color: var(--ink-2); line-height: 1.6; }
+    td:first-child { white-space: nowrap; color: var(--ink); font-weight: 500; }
+    td code { color: var(--green); font-size: .88em; }
+    td a { color: var(--green); text-underline-offset: 3px; }
+
+    /* Blocos de comando */
+    .term-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .term-card { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--term); }
+    .term-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #191916; }
+    .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3934; }
+    .term-bar span { margin-left: 8px; color: var(--muted-2); font: 400 11.5px var(--mono); }
+    .term-body { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; }
+    .term-step { display: flex; flex-direction: column; gap: 3px; }
+    .term-comment { color: var(--muted-2); font: 400 12.5px/1.5 var(--mono); }
+    .term-step pre { overflow-x: auto; }
+    .term-step code { display: block; color: var(--ink); font: 400 13px/1.6 var(--mono); white-space: pre; }
+    .term-step code::before { content: "> "; color: var(--green); -webkit-user-select: none; user-select: none; }
+
+    .note-box { margin-top: 24px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-raised); color: var(--muted); font-size: .92rem; line-height: 1.7; }
+    .note-box strong { color: var(--ink); font-weight: 500; }
+    .note-box code { color: var(--ink-2); font-size: .88em; }
+    .note-box a { color: var(--green); text-underline-offset: 3px; }
+
+    /* Rodapé */
+    .footer { border-top: 1px solid var(--line); color: var(--muted-2); font: 400 12.5px var(--mono); }
+    .footer-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--green); }
+
+    @media (max-width: 920px) {
+      .section-head, .card-grid, .term-grid { grid-template-columns: 1fr; }
+      .section-head { gap: 20px; }
+      .status-grid { grid-template-columns: repeat(2, 1fr); }
+      .status-item:nth-child(odd) { padding-left: 0; }
+      .status-item:nth-child(even) { border-right: 0; }
+      .status-item:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+    }
+
+    @media (max-width: 700px) {
+      :root { --nav-h: 62px; }
+      .shell { width: min(calc(100% - 28px), var(--max)); }
+      .menu-button { display: block; }
+      .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 10px 14px 18px; border-bottom: 1px solid var(--line); background: var(--bg); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s var(--ease), visibility 0s linear .2s; }
+      .nav-links.open { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s var(--ease); }
+      .nav-links a { padding: 14px 12px; border-radius: 8px; font-size: 15px; }
+      .nav-links .nav-cta { justify-content: space-between; margin-top: 8px; padding: 14px 12px; }
+      .card { padding: 22px; }
+      th, td { padding: 11px 14px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; padding: 26px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <nav class="nav shell" aria-label="Navegação principal">
+      <a class="brand" href="index.html" aria-label="1155DOSILICON — voltar ao portal">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-name">1155DO<span>SILICON</span></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#toolchains">Toolchains</a>
+        <a href="#mcp">MCP (20)</a>
+        <a href="#agentes">Agentes</a>
+        <a href="#uso">Uso rápido</a>
+        <a href="index.html">Portal</a>
+        <a class="nav-cta" href="https://github.com/1155dosilicon/anvil-ai" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-inner shell">
+        <p class="eyebrow">anvil-ai · <span data-gh-release="1155dosilicon/anvil-ai">v0.7.1</span> · licença MIT · Windows 10/11 x86_64</p>
+        <h1>
+          <span class="h1-line">Toolchain offline.</span>
+          <span class="h1-term">MCP + LSP nativos no Windows.</span>
+        </h1>
+        <p class="hero-copy">Canivete suíço portátil e 100% offline em Rust para agentes de IA programarem em C, C++, Rust e Assembly sem Visual Studio Build Tools e sem administrador. Um único <code>anvil.exe</code> (~4–5 MB) instala os toolchains do pendrive para o SSD, cria shims multicall, configura os agentes e expõe 20 tools MCP + ponte LSP.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/1155dosilicon/anvil-ai/releases/latest" target="_blank" rel="noopener">Baixar release <span class="arrow out" aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/1155dosilicon/anvil-ai" target="_blank" rel="noopener">Ver código-fonte <span class="arrow out" aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="index.html">← Voltar ao portal</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="status">
+      <div class="status-grid shell">
+        <div class="status-item"><span class="status-name">versão atual</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-ai">v0.7.1</strong></div>
+        <div class="status-item"><span class="status-name">servidor mcp</span><strong class="status-value">20 tools</strong></div>
+        <div class="status-item"><span class="status-name">agentes suportados</span><strong class="status-value">9+</strong></div>
+        <div class="status-item"><span class="status-name">smoke-tests</span><strong class="status-value">7 cenários</strong></div>
+      </div>
+    </div>
+
+    <section class="section shell" id="toolchains">
+      <header class="section-head">
+        <div>
+          <p class="kicker"># stack nativa</p>
+          <h2>Toolchains unificados e shims sem admin.</h2>
+        </div>
+        <p class="lead">C, C++ e Rust compartilham a mesma biblioteca C (<code>UCRT</code>) no Windows. Executáveis e DLLs saem standalone por padrão, sem depender de <code>libc++.dll</code> ou Visual Studio Build Tools.</p>
+      </header>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="card-tag">C / C++ · llvm-mingw 20261117</span>
+          <h3>Clang/LLVM 23.1 (UCRT x64)</h3>
+          <p>Inclui <code>clang</code>, <code>clang++</code>, <code>ld.lld</code>, <code>lldb</code>, <code>clangd</code>, <code>clang-tidy</code>, <code>clang-format</code>, <code>mingw32-make</code>, <code>llvm-cov</code>, <code>llvm-profdata</code>, <code>llvm-objcopy</code>, <code>llvm-lib</code>, <code>llvm-dlltool</code> e <code>gendef</code>.</p>
+          <p><code>clang++</code> liga <code>libc++</code>/<code>libunwind</code> estaticamente por padrão e grava o checksum PE (<code>-Wl,-Xlink=-release</code>), com <code>_WIN32_WINNT=0x0A00</code>.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Rust 1.100.1 · gnullvm + gnu</span>
+          <h3>Rust com mesma UCRT do Clang</h3>
+          <p>Host e alvo padrão <code>x86_64-pc-windows-gnullvm</code> com <code>rust-src</code>, <code>clippy</code>, <code>rustfmt</code> e <code>rust-analyzer</code>. Crates com código nativo (<code>cc</code>, <code>cxx</code>, <code>rusqlite</code>, <code>ring</code>) dividem CRT e heap com o Rust sem conflito.</p>
+          <p>Alvo legado <code>x86_64-pc-windows-gnu</code> continua disponível, e projetos com <code>rustup</code> / <code>rust-toolchain.toml</code> são repassados ao <code>rustup</code>.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Build &amp; Crates Offline</span>
+          <h3>CMake 4.5, Ninja 1.13 e NASM 3.02</h3>
+          <p>Suporte completo a CMake + CTest + Ninja, Makefiles e montagem direta NASM <code>win64</code>. Projetos antigos com <code>cmake_minimum_required(&lt; 3.5)</code> configuram automaticamente.</p>
+          <p>Cache do Cargo com ~60 crates populares (<code>serde</code>, <code>tokio</code>, <code>windows-sys</code>, <code>egui</code>, <code>axum</code>...) e versões exatas do <code>Cargo.lock</code> dos projetos registrados com <code>--crates-project</code>.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Pendrive → SSD · Shims NTFS</span>
+          <h3>Instalação streaming com SHA-256</h3>
+          <p>Pacotes <code>.tar.zst</code> lidos em uma passada sequencial do USB para <code>%LOCALAPPDATA%\anvil</code> (ou <code>ANVIL_HOME</code> / <code>--dest</code>) sem privilégios de administrador.</p>
+          <p>Hard links NTFS em <code>ANVIL_HOME\bin\</code> injetam ambiente inclusive em apps GUI via <code>HKCU\Environment</code> e isolam processos filhos em Windows Job Objects.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="mcp">
+      <header class="section-head">
+        <div>
+          <p class="kicker"># anvil mcp</p>
+          <h2>20 tools MCP e ponte LSP embutida.</h2>
+        </div>
+        <p class="lead">JSON-RPC 2.0 sobre <code>stdio</code> com execução paralela de até 8 chamadas read-only, barreira FIFO para escritas/builds, validação estrita de schema e coordenadas <strong>1-based</strong> com caminhos absolutos. <a href="https://github.com/1155dosilicon/anvil-ai/blob/main/crates/anvil-mcp/src/tools.rs" target="_blank" rel="noopener">Ver schema completo ↗</a></p>
+      </header>
+
+      <div class="table-wrap">
+        <div class="table-head">
+          <h3>Build, testes, lint, execução &amp; depuração</h3>
+          <span>7 tools</span>
+        </div>
+        <table>
+          <thead><tr><th>Tool</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td><code>rust_cargo</code></td><td><code>check</code>, <code>build</code>, <code>test</code>, <code>clippy</code>, <code>clippy_fix</code>, <code>doc --no-deps</code>, <code>fmt_check</code>, <code>fmt</code> e <code>cached_crates</code> com erros priorizados e falhas estruturadas.</td></tr>
+            <tr><td><code>cc_build</code></td><td>Compila via CMake + Ninja (emite <code>compile_commands.json</code>), <code>Makefile</code> ou <code>files</code> direto com Clang/NASM, sanitizers (<code>address</code>, <code>undefined</code>) e diagnósticos de linker.</td></tr>
+            <tr><td><code>cc_test</code></td><td>Compila o projeto CMake (reaproveitando cache) e executa CTest (<code>--output-on-failure</code>) com falhas estruturadas em <code>tests</code>.</td></tr>
+            <tr><td><code>cc_lint</code></td><td>Roda <code>clang-tidy</code> com <code>mode</code> obrigatório (<code>check</code> ou <code>fix</code>); usa perfil padrão do Anvil se não houver <code>.clang-tidy</code>.</td></tr>
+            <tr><td><code>cc_format</code></td><td>Roda <code>clang-format</code> com <code>mode</code> obrigatório (<code>check</code> para reportar ou <code>fix</code> para reescrever arquivos).</td></tr>
+            <tr><td><code>run_program</code></td><td>Executa binário com argumentos, <code>stdin</code>, <code>env</code> e timeout via Job Object; decodifica crashes Windows, DLLs faltando e relatórios ASan/UBSan.</td></tr>
+            <tr><td><code>debug_run</code></td><td>Depuração em lote via LLDB com breakpoints (<code>arquivo:linha</code> ou função, <code>ignore N</code>, <code>if expr</code>), <code>backtrace</code> e variáveis locais.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-head">
+          <h3>Ponte LSP (clangd &amp; rust-analyzer)</h3>
+          <span>10 tools</span>
+        </div>
+        <table>
+          <thead><tr><th>Tool</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td><code>lsp_diagnostics</code></td><td>Diagnósticos 1-based em tempo real para um arquivo ou lote (<code>files</code>) sem precisar compilar o projeto inteiro.</td></tr>
+            <tr><td><code>lsp_hover</code></td><td>Tipo, assinatura e documentação em <code>(file, line, col | symbol)</code>; com <code>expand_macro: true</code>, expande macros Rust.</td></tr>
+            <tr><td><code>lsp_definition</code></td><td>Ir para a definição do símbolo com snippets da linha de código.</td></tr>
+            <tr><td><code>lsp_implementation</code></td><td>Localiza implementações concretas de traits ou métodos virtuais.</td></tr>
+            <tr><td><code>lsp_type_definition</code></td><td>Salta para a definição do tipo de uma variável ou expressão.</td></tr>
+            <tr><td><code>lsp_references</code></td><td>Lista todas as referências de um símbolo no projeto com snippets.</td></tr>
+            <tr><td><code>lsp_call_hierarchy</code></td><td>Chamadores (<code>incoming</code>), chamados (<code>outgoing</code>) ou ambos (<code>both</code>).</td></tr>
+            <tr><td><code>lsp_symbols</code></td><td>Lista símbolos do arquivo (<code>file</code>) ou busca no workspace (<code>query</code>), priorizando código do projeto.</td></tr>
+            <tr><td><code>lsp_rename</code></td><td>Rename semântico multi-arquivo transacional (valida antes de gravar, faz rollback em erro; <code>apply: false</code> faz preview).</td></tr>
+            <tr><td><code>lsp_code_actions</code></td><td>Lista quick fixes/refatorações (assists do <code>rust-analyzer</code> e fix-its do <code>clangd</code>) e aplica de forma transacional.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-head">
+          <h3>Diagnóstico &amp; guias embutidos</h3>
+          <span>3 tools</span>
+        </div>
+        <table>
+          <thead><tr><th>Tool</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td><code>anvil_doctor</code></td><td>Verifica toolchains, configurações do Windows (LongPaths, Developer Mode, espaço, conflitos no PATH) e agentes; opcionalmente roda 7 smoke-tests.</td></tr>
+            <tr><td><code>guide_list</code></td><td>Lista os 5 guias técnicos embutidos no binário.</td></tr>
+            <tr><td><code>guide_read</code></td><td>Lê os guias (<code>anvil-toolkit</code>, <code>rust-systems</code>, <code>c-modern</code>, <code>cpp-modern</code>, <code>cmake-ninja-debug</code>) ou guias locais em <code>ANVIL_HOME\skills\</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section shell" id="agentes">
+      <header class="section-head">
+        <div>
+          <p class="kicker"># anvil agents setup</p>
+          <h2>Auto-configuração segura de agentes.</h2>
+        </div>
+        <p class="lead">Registra o servidor <code>anvil mcp</code> com caminho absoluto e instala as 5 skills no formato nativo de cada cliente, preservando comentários, chaves e outros MCPs.</p>
+      </header>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Agente</th><th>Config MCP</th><th>Skills</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code / Desktop</td><td><code>~/.claude.json</code> e <code>%APPDATA%\Claude\claude_desktop_config.json</code> (incl. MSIX)</td><td><code>~/.claude/skills/&lt;nome&gt;/SKILL.md</code></td></tr>
+            <tr><td>Codex (CLI + GUI)</td><td><code>~/.codex/config.toml</code> (<code>[mcp_servers.anvil]</code> via <code>toml_edit</code>)</td><td><code>~/.codex/skills/&lt;nome&gt;/SKILL.md</code></td></tr>
+            <tr><td>Antigravity (CLI + GUI)</td><td><code>~/.gemini/config/mcp_config.json</code></td><td><code>~/.gemini/config/skills/&lt;nome&gt;/SKILL.md</code></td></tr>
+            <tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code></td><td><code>~/.cursor/skills/&lt;nome&gt;/SKILL.md</code></td></tr>
+            <tr><td>VS Code / GitHub Copilot</td><td><code>%APPDATA%\Code\User\mcp.json</code> e <code>~/.copilot/mcp-config.json</code></td><td><code>~/.copilot/skills/&lt;nome&gt;/SKILL.md</code></td></tr>
+            <tr><td>Gemini CLI</td><td><code>~/.gemini/settings.json</code></td><td><code>~/.gemini/skills/&lt;nome&gt;/SKILL.md</code></td></tr>
+            <tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code></td><td><code>~/.codeium/windsurf/skills/&lt;nome&gt;/SKILL.md</code></td></tr>
+            <tr><td>OpenCode</td><td><code>~/.config/opencode/opencode.json</code> (<code>mcp.servers</code>)</td><td><code>~/.config/opencode/skills/&lt;nome&gt;/SKILL.md</code></td></tr>
+            <tr><td>Kiro CLI / IDE</td><td><code>~/.kiro/settings/mcp.json</code> (ou <code>$KIRO_HOME</code>)</td><td><code>~/.kiro/skills/&lt;nome&gt;/SKILL.md</code></td></tr>
+            <tr><td>Outros clientes MCP</td><td><code>anvil agents print-config --format json|toml|vscode|opencode</code></td><td><code>guide_list</code> / <code>guide_read</code> ou <code>AGENTS.md</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box">
+        <strong>Segurança nas reescritas:</strong> toda alteração gera backup automático em <code>ANVIL_HOME\backups\</code> (preservados em <code>anvil-backups\&lt;timestamp&gt;\</code> caso você rode <code>anvil uninstall</code>). O Anvil nunca sobrescreve um servidor chamado <code>anvil</code> que aponte para outro programa e preserva skills criadas por você.
+      </div>
+    </section>
+
+    <section class="section shell" id="uso">
+      <header class="section-head">
+        <div>
+          <p class="kicker"># fluxo completo</p>
+          <h2>Do pendrive ao código em minutos.</h2>
+        </div>
+        <p class="lead">Monte o pendrive uma vez em uma máquina com internet e leve tudo para qualquer PC Windows 10/11 x64 offline. Para Linux/Unix nativo, veja o irmão <a href="https://github.com/1155dosilicon/anvil-unix" target="_blank" rel="noopener">anvil-unix ↗</a>.</p>
+      </header>
+
+      <div class="term-grid">
+        <div class="term-card" aria-label="Comandos para preparar o pendrive com internet">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>1. preparar pendrive (com internet)</span></div>
+          <div class="term-body">
+            <div class="term-step">
+              <p class="term-comment"># compila o binário release</p>
+              <pre><code>cargo build --release --bin anvil</code></pre>
+            </div>
+            <div class="term-step">
+              <p class="term-comment"># inicializa a raiz do pendrive USB</p>
+              <pre><code>.\target\release\anvil.exe bundle init-usb --usb E:\anvil --win-exe .\target\release\anvil.exe</code></pre>
+            </div>
+            <div class="term-step">
+              <p class="term-comment"># baixa toolchains e gera .tar.zst com SHA-256</p>
+              <pre><code>.\target\release\anvil.exe bundle sync --usb E:\anvil</code></pre>
+            </div>
+            <div class="term-step">
+              <p class="term-comment"># valida hashes e integridade do pendrive</p>
+              <pre><code>.\target\release\anvil.exe bundle verify --usb E:\anvil --json</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="term-card" aria-label="Comandos para instalar e usar offline no PC destino">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>2. instalar e rodar (100% offline, sem admin)</span></div>
+          <div class="term-body">
+            <div class="term-step">
+              <p class="term-comment"># extrai do pendrive para o SSD verificando SHA-256</p>
+              <pre><code>anvil install --yes</code></pre>
+            </div>
+            <div class="term-step">
+              <p class="term-comment"># checa ambiente Windows e valida 7 smoke-tests</p>
+              <pre><code>anvil doctor --smoke-test</code></pre>
+            </div>
+            <div class="term-step">
+              <p class="term-comment"># configura MCP + skills nos agentes detectados</p>
+              <pre><code>anvil agents setup --yes</code></pre>
+            </div>
+            <div class="term-step">
+              <p class="term-comment"># inicia o servidor MCP (20 tools) + ponte LSP</p>
+              <pre><code>anvil mcp</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner shell">
+      <span>Anvil (anvil-ai) · licença MIT · por 1155DOSILICON</span>
+      <nav class="footer-links" aria-label="Links do site">
+        <a href="index.html">Portal</a>
+        <a href="https://github.com/1155dosilicon/anvil-ai" target="_blank" rel="noopener">GitHub</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="llms-full.txt">llms-full.txt</a>
+        <a href="#top">↑ topo</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const menuButton = document.querySelector('.menu-button');
+      const navLinks = document.getElementById('nav-links');
+      const setMenu = open => {
+        navLinks.classList.toggle('open', open);
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      };
+      menuButton.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+      navLinks.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+      document.addEventListener('click', event => {
+        if (navLinks.classList.contains('open') && !event.target.closest('.nav')) setMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); menuButton.focus(); }
+      });
+
+      fetch('https://api.github.com/repos/1155dosilicon/anvil-ai/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(rel => {
+          const m = String(rel.tag_name || '').match(/^v?(\d+(?:\.\d+)+)/);
+          if (!m) return;
+          document.querySelectorAll('[data-gh-release="1155dosilicon/anvil-ai"]').forEach(el => { el.textContent = 'v' + m[1]; });
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

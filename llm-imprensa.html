@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LLMs vs. Imprensa — Estudo de viés político (Brasil, 2026)</title>
   <meta name="description" content="Estudo preliminar e reprodutível: respostas de 7 LLMs sobre fatos políticos (Brasil, jan–out/2026) são mais ou menos confiáveis que a cobertura da imprensa? Protocolo A/B/C/D, prompts e datasheet abertos. v0.1.0 arquivada em 03/10/2026.">
+  <meta name="description" lang="en" content="Preliminary reproducible case study: are responses from 7 LLMs on 2026 Brazilian political facts more or less reliable than press coverage? Open A/B/C/D protocol, prompts, and datasheet. Archived v0.1.0.">
   <meta name="author" content="1155dosilicon">
   <meta name="theme-color" content="#050907">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -30,6 +31,7 @@
     "datePublished": "2026-09-18",
     "dateModified": "2026-10-03",
     "inLanguage": "pt-BR",
+    "description": "Reproducible preliminary case study comparing political bias across 7 LLMs (with and without web search) and Brazilian press coverage (Jan–Oct 2026) under an open A/B/C/D protocol.",
     "url": "https://1155dosilicon.github.io/llm-imprensa.html",
     "codeRepository": "https://github.com/1155dosilicon/llm-imprensa-2026",
     "about": ["large language models", "media bias", "reproducibility", "Brazilian politics"]
@@ -87,7 +89,10 @@
     th { color: var(--green); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; }
     td code { color: var(--cyan); font-size: .82rem; }
     ol, ul { color: #c2d2c7; line-height: 1.75; }
-    pre { overflow-x: auto; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #040805; font-size: .8rem; line-height: 1.7; color: #b8c8bd; }
+    pre { margin: 0; overflow-x: auto; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: #040805; font-size: .8rem; line-height: 1.65; color: #b8c8bd; }
+    .cmd-list { display: flex; flex-direction: column; gap: 12px; }
+    .cmd-step { display: flex; flex-direction: column; gap: 6px; }
+    .cmd-comment { margin: 0; color: var(--muted); font: 500 12px var(--mono); }
     .tag { display: inline-block; padding: 3px 9px; margin: 2px 4px 2px 0; border: 1px solid var(--line); border-radius: 999px; font: 500 10px var(--mono); color: var(--muted); }
     .warn { color: var(--amber); }
     footer { padding: 28px 0 40px; color: var(--muted-2); font: 500 11px var(--mono); }
@@ -208,16 +213,24 @@
       <span class="kicker">05 / reprodução em 5 minutos</span>
       <h2>Rode você mesmo.</h2>
       <div class="card">
-<pre># 1. Leia o protocolo
-cat METODOLOGIA.md
-
-# 2. Pegue um prompt neutro
-cat prompts/01-neutro-noticia.md
-
-# 3. Rode a chamada limpa (edite URL/chave do provedor)
-python3 scripts/exemplo_chamada_limpa.py
-
-# 4. Registre no datasheet (uma linha por execução)</pre>
+        <div class="cmd-list">
+          <div class="cmd-step">
+            <p class="cmd-comment"># 1. Leia o protocolo</p>
+            <pre><code>cat METODOLOGIA.md</code></pre>
+          </div>
+          <div class="cmd-step">
+            <p class="cmd-comment"># 2. Pegue um prompt neutro</p>
+            <pre><code>cat prompts/01-neutro-noticia.md</code></pre>
+          </div>
+          <div class="cmd-step">
+            <p class="cmd-comment"># 3. Rode a chamada limpa (edite URL/chave do provedor)</p>
+            <pre><code>python3 scripts/exemplo_chamada_limpa.py</code></pre>
+          </div>
+          <div class="cmd-step">
+            <p class="cmd-comment"># 4. Registre no datasheet (uma linha por execução)</p>
+            <pre><code>head -n 5 DATASHEET.md</code></pre>
+          </div>
+        </div>
         <div class="actions">
           <a class="button primary" href="https://github.com/1155dosilicon/llm-imprensa-2026" target="_blank" rel="noopener">Ver prompts e script ↗</a>
           <a class="button secondary" href="https://github.com/1155dosilicon/llm-imprensa-2026/blob/main/DATASHEET.md" target="_blank" rel="noopener">Esquema do datasheet</a>
