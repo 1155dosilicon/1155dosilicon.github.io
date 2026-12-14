@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anvil (anvil-ai) — Toolchain offline e servidor MCP/LSP para agentes de IA no Windows</title>
-  <meta name="description" content="Anvil (anvil-ai v0.7.1): canivete suíço portátil e 100% offline em Rust para agentes de IA no Windows 10/11 x86_64. Instala Clang/LLVM 23, Rust 1.100 (gnullvm/UCRT), CMake 4.5, Ninja 1.13, NASM 3.02 e LLDB do pendrive para o SSD sem admin, com servidor MCP de 20 tools e ponte LSP para clangd e rust-analyzer.">
-  <meta name="description" lang="en" content="Anvil (anvil-ai v0.7.1): portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100 gnullvm/UCRT, CMake 4.5, Ninja 1.13, NASM 3.02, LLDB) and 20-tool JSON-RPC 2.0 MCP server with clangd and rust-analyzer LSP bridge for AI agents on Windows 10/11 x86_64.">
+  <meta name="description" content="Anvil (anvil-ai v0.7.2): canivete suíço portátil e 100% offline em Rust para agentes de IA no Windows 10/11 x86_64. Instala Clang/LLVM 23, Rust 1.100 (gnullvm/UCRT), CMake 4.5, Ninja 1.13, NASM 3.02 e LLDB do pendrive para o SSD sem admin, com servidor MCP de 20 tools e ponte LSP para clangd e rust-analyzer.">
+  <meta name="description" lang="en" content="Anvil (anvil-ai v0.7.2): portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100 gnullvm/UCRT, CMake 4.5, Ninja 1.13, NASM 3.02, LLDB) and 20-tool JSON-RPC 2.0 MCP server with clangd and rust-analyzer LSP bridge for AI agents on Windows 10/11 x86_64.">
   <meta name="author" content="1155dosilicon">
   <meta name="theme-color" content="#151513">
   <meta name="color-scheme" content="dark">
@@ -31,7 +31,7 @@
     "name": "Anvil (anvil-ai)",
     "url": "https://1155dosilicon.github.io/anvil.html",
     "codeRepository": "https://github.com/1155dosilicon/anvil-ai",
-    "softwareVersion": "0.7.1",
+    "softwareVersion": "0.7.2",
     "license": "https://opensource.org/licenses/MIT",
     "operatingSystem": "Windows 10/11 x86_64",
     "programmingLanguage": ["Rust", "C", "C++"],
@@ -247,7 +247,7 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-inner shell">
-        <p class="eyebrow">anvil-ai · <span data-gh-release="1155dosilicon/anvil-ai">v0.7.1</span> · licença MIT · Windows 10/11 x86_64</p>
+        <p class="eyebrow">anvil-ai · <span data-gh-release="1155dosilicon/anvil-ai">v0.7.2</span> · licença MIT · Windows 10/11 x86_64</p>
         <h1>
           <span class="h1-line">Toolchain offline.</span>
           <span class="h1-term">MCP + LSP nativos no Windows.</span>
@@ -263,7 +263,7 @@
 
     <div class="status">
       <div class="status-grid shell">
-        <div class="status-item"><span class="status-name">versão atual</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-ai">v0.7.1</strong></div>
+        <div class="status-item"><span class="status-name">versão atual</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-ai">v0.7.2</strong></div>
         <div class="status-item"><span class="status-name">servidor mcp</span><strong class="status-value">20 tools</strong></div>
         <div class="status-item"><span class="status-name">agentes suportados</span><strong class="status-value">9+</strong></div>
         <div class="status-item"><span class="status-name">smoke-tests</span><strong class="status-value">7 cenários</strong></div>
@@ -330,8 +330,8 @@
             <tr><td><code>rust_cargo</code></td><td><code>check</code>, <code>build</code>, <code>test</code>, <code>clippy</code>, <code>clippy_fix</code>, <code>doc --no-deps</code>, <code>fmt_check</code>, <code>fmt</code> e <code>cached_crates</code> com erros priorizados e falhas estruturadas.</td></tr>
             <tr><td><code>cc_build</code></td><td>Compila via CMake + Ninja (emite <code>compile_commands.json</code>), <code>Makefile</code> ou <code>files</code> direto com Clang/NASM, sanitizers (<code>address</code>, <code>undefined</code>) e diagnósticos de linker.</td></tr>
             <tr><td><code>cc_test</code></td><td>Compila o projeto CMake (reaproveitando cache) e executa CTest (<code>--output-on-failure</code>) com falhas estruturadas em <code>tests</code>.</td></tr>
-            <tr><td><code>cc_lint</code></td><td>Roda <code>clang-tidy</code> com <code>mode</code> obrigatório (<code>check</code> ou <code>fix</code>); usa perfil padrão do Anvil se não houver <code>.clang-tidy</code>.</td></tr>
-            <tr><td><code>cc_format</code></td><td>Roda <code>clang-format</code> com <code>mode</code> obrigatório (<code>check</code> para reportar ou <code>fix</code> para reescrever arquivos).</td></tr>
+            <tr><td><code>cc_lint</code></td><td>Roda <code>clang-tidy</code> com <code>mode</code> obrigatório (<code>check</code> ou <code>fix</code>); usa perfil padrão do Anvil se não houver <code>.clang-tidy</code> e devolve diagnósticos compactos sem notas duplicadas.</td></tr>
+            <tr><td><code>cc_format</code></td><td>Roda <code>clang-format</code> com <code>mode</code> obrigatório (<code>check</code> agrupa violações por arquivo em modo compacto; <code>fix</code> reescreve arquivos).</td></tr>
             <tr><td><code>run_program</code></td><td>Executa binário com argumentos, <code>stdin</code>, <code>env</code> e timeout via Job Object; decodifica crashes Windows, DLLs faltando e relatórios ASan/UBSan.</td></tr>
             <tr><td><code>debug_run</code></td><td>Depuração em lote via LLDB com breakpoints (<code>arquivo:linha</code> ou função, <code>ignore N</code>, <code>if expr</code>), <code>backtrace</code> e variáveis locais.</td></tr>
           </tbody>
@@ -370,7 +370,7 @@
           <tbody>
             <tr><td><code>anvil_doctor</code></td><td>Verifica toolchains, configurações do Windows (LongPaths, Developer Mode, espaço, conflitos no PATH) e agentes; opcionalmente roda 7 smoke-tests.</td></tr>
             <tr><td><code>guide_list</code></td><td>Lista os 5 guias técnicos embutidos no binário.</td></tr>
-            <tr><td><code>guide_read</code></td><td>Lê os guias (<code>anvil-toolkit</code>, <code>rust-systems</code>, <code>c-modern</code>, <code>cpp-modern</code>, <code>cmake-ninja-debug</code>) ou guias locais em <code>ANVIL_HOME\skills\</code>.</td></tr>
+            <tr><td><code>guide_read</code></td><td>Lê os guias embutidos (<code>anvil-toolkit</code>, <code>rust-systems</code>, <code>c-modern</code>, <code>cpp-modern</code>, <code>cmake-ninja-debug</code>, equivalentes às skills sincronizadas) ou guias locais em <code>ANVIL_HOME\skills\</code>.</td></tr>
           </tbody>
         </table>
       </div>
