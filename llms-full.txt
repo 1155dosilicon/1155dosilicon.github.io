@@ -1,21 +1,33 @@
-# 1155DOSILICON — Anvil, Anvil Unix, winfind, WinTask, winshot, Otimizador Windows e ferramentas open source
+# 1155DOSILICON — Siliconflower, Anvil Win/Unix/Zig, winfind, WinTask, winshot, Otimizador Windows e ferramentas open source
 # Documentação Completa para Modelos de Linguagem (LLMs)
 
 Autor: 1155dosilicon
 Repositório Principal: https://github.com/1155dosilicon
 Site Oficial: https://1155dosilicon.github.io/
 
-> **English Summary:** 1155DOSILICON builds local-first, zero-telemetry open-source developer toolchains and native system utilities in Rust, C, and PowerShell for Windows and Linux. Flagship projects include `anvil-ai` (v0.7.2, portable offline Windows C/C++/Rust toolchain + 20-tool MCP/LSP server), `anvil-unix` (v0.1.0, native Linux/Unix 19-tool MCP/LSP server), `winfind` (v0.1.0, NTFS MFT native launcher), `wintask` (v0.1.0, native dark-mode Win32 task manager), and `winshot` (v0.1.0, Win32 screenshot utility).
+> **English Summary:** 1155DOSILICON builds local-first, zero-telemetry open-source developer toolchains, AI coding agents, and native system utilities in Rust, Zig, TypeScript/Bun, C, and PowerShell for Windows and Linux. Flagship projects include `siliconflower` (v0.25.3, full-screen Rust TUI AI coding agent for Linux with 34 native tools, LSP, subagents, MCP client/server, and Alibaba Cloud models), `anvil-win` (v0.7.2, portable offline Windows C/C++/Rust toolchain + 20-tool MCP/LSP server), `anvil-unix` (v0.1.2, native Linux/Unix 19-tool MCP/LSP server), `anvil-zig` (Zig 0.17.1 CLI/MCP server with 89 verified migration cards), `winfind` (v0.1.1, NTFS MFT native launcher), `wintask` (v0.1.0, native dark-mode Win32 task manager), and `winshot` (v0.1.0, Win32 screenshot utility).
 
 ---
 
-## ⚒️ 1. Anvil (`anvil-ai`) — Toolchain offline e MCP para agentes de IA no Windows (1º Destaque)
+## 🌸 0. Siliconflower — Agente de IA no terminal para Linux (Destaque)
+
+### 0.1 Visão Geral
+O **Siliconflower** (v0.25.3, MIT, Rust + TypeScript/Bun) é um agente de IA de linha de comando para **Linux x86_64**, empacotado em um único binário (sem precisar de Node.js ou Rust instalados). Combina tela cheia em Rust que não pisca com 34 ferramentas nativas, LSP, subagentes, cliente/servidor MCP e suporte aos modelos da **Alibaba Cloud** (Qwen, DeepSeek e GLM via Qwen Cloud, Token Plan ou API do Model Studio).
+
+- Subsite interativo: https://1155dosilicon.github.io/siliconflower/
+- Código e releases: https://github.com/1155dosilicon/siliconflower
+- 34 ferramentas nativas: arquivos (`read_file`, `read_media`, `write_file`, `edit_file`, `apply_patch`, `list_directory`, `create_directory`, `move_path`, `delete_path`, `file_info`), busca (`search_files`, `grep_content`, `repo_map`, `find_symbol`), execução (`execute_command`, `read_logs`, `ask_question`, `todowrite`, `read_skill`), subagentes (`run_task`, `send_subagent_message`, `manage_background_task`), memória e worktrees (`memory`, `enter_worktree`, `exit_worktree`, `list_worktrees`), artefatos/web (`artifact`, `web_fetch`, `web_search`, `show_hooks`) e MCP sob demanda (`mcp_list_resources`, `mcp_read_resource`, `mcp_describe_tool`, `mcp_activate_tool`).
+- Modos (`PROG`, `SISTEMA`, `PLANO`), níveis de raciocínio, `/diff`, `/undo`, `/cost`, `/doctor`, permissões `allow`/`ask`/`deny`, hooks, skills e integração MCP com Claude Code (`siliconflower mcp`).
+
+---
+
+## ⚒️ 1. Anvil (`anvil-win`) — Toolchain offline e MCP para agentes de IA no Windows (1º Destaque)
 
 ### 1.1 Visão Geral
-O **Anvil** (`anvil-ai`, v0.7.2, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura e atualização in-place sem pendrive (`anvil install --refresh`). Não precisa de Visual Studio Build Tools. O `uninstall` remove apenas o que o Anvil criou, preservando outros arquivos do diretório e movendo backups de configs para `anvil-backups\<timestamp>\`.
+O **Anvil** (`anvil-win`, v0.7.2, MIT, Rust) é um canivete suíço portátil e 100% offline para agentes de IA no **Windows 10/11 x86_64**. Ele leva num pendrive os toolchains de C, C++ e Rust compactados em `.tar.zst` e os instala no SSD do PC sem administrador (`%LOCALAPPDATA%\anvil`, `ANVIL_HOME` ou `--dest`), com verificação SHA-256 durante a leitura e atualização in-place sem pendrive (`anvil install --refresh`). Não precisa de Visual Studio Build Tools. O `uninstall` remove apenas o que o Anvil criou, preservando outros arquivos do diretório e movendo backups de configs para `anvil-backups\<timestamp>\`.
 
 - Página dedicada: https://1155dosilicon.github.io/anvil.html
-- Código e releases: https://github.com/1155dosilicon/anvil-ai
+- Código e releases: https://github.com/1155dosilicon/anvil-win
 - Um único `anvil.exe` (~4–5 MB, sem dependências, com manifesto Windows `longPathAware`, `UTF-8` e `asInvoker`, metadados `1155dosilicon` e registro em Programas e Recursos). Nenhum binário de terceiros fica no repositório: a receita aponta para os releases oficiais upstream, com hashes fixados.
 
 ### 1.2 Principais Capacidades
@@ -34,7 +46,7 @@ O **Anvil** (`anvil-ai`, v0.7.2, MIT, Rust) é um canivete suíço portátil e 1
 ## 🐧 2. Anvil Unix (`anvil-unix`) — Servidor MCP e ponte LSP nativos para Linux/Unix (2º Destaque)
 
 ### 2.1 Visão Geral
-O **Anvil Unix** (`anvil-unix`, v0.1.0, MIT, Rust) é o servidor MCP nativo para **Linux e Unix**, derivado do `anvil-ai` sem bagagem de Windows/USB, operando diretamente sobre os compiladores e ferramentas já instalados no sistema operacional.
+O **Anvil Unix** (`anvil-unix`, v0.1.2, MIT, Rust) é o servidor MCP nativo para **Linux e Unix**, derivado do `anvil-win` sem bagagem de Windows/USB, operando diretamente sobre os compiladores e ferramentas já instalados no sistema operacional.
 
 - Código: https://github.com/1155dosilicon/anvil-unix
 - Workspace Rust com 5 crates (`anvil-core`, `anvil-agents`, `anvil-lsp`, `anvil-mcp`, `anvil-cli`), gerando um único binário `anvil-unix`.
@@ -43,14 +55,22 @@ O **Anvil Unix** (`anvil-unix`, v0.1.0, MIT, Rust) é o servidor MCP nativo para
 1. **Servidor MCP unificado (`anvil-unix mcp`):** 19 tools estruturadas em JSON-RPC 2.0 sobre stdio, com execução concorrente para chamadas read-only, cancelamento, notificações de progresso, prompts e recursos.
 2. **Build, testes e diagnóstico de sistema:** `anvil_doctor` inspeciona `clang`, `clang++`, `gcc`, `g++`, `rustc`, `cargo`, `cmake`, `ctest`, `ninja`, `make`, `meson`, `nasm`, `as`, `ld.lld`, `mold`, `lldb`, `rust-lldb`, `gdb`, `rust-gdb`, `valgrind`, `strace`, `clangd` e `rust-analyzer`, com smoke tests opcionais (C, C++, Rust, Rust+C e NASM x86_64); `rust_cargo` e `cc_build`/`cc_test`/`cc_lint_format` com detecção automática de CMake+Ninja, Meson e Makefile.
 3. **Execução e depuração POSIX:** `run_program` executa binários diretamente ou sob `valgrind`/`strace` com limpeza de grupo de processos POSIX (`setpgid`/`killpg`), extração de erros ASan/UBSan/Valgrind e decodificação de sinais (`SIGSEGV`, `SIGABRT`, `SIGBUS`, `SIGFPE`, `SIGILL`); `debug_run` suporta depuração em lote com LLDB (`rust-lldb`) e GDB (`rust-gdb`).
-4. **Ponte LSP (`anvil-lsp`) e agentes:** `lsp_diagnostics`, `lsp_hover` (com `expand_macro`), `lsp_definition`, `lsp_implementation`, `lsp_type_definition`, `lsp_references`, `lsp_call_hierarchy`, `lsp_symbols`, `lsp_rename` e `lsp_code_actions` via `rust-analyzer` e `clangd` do sistema; 5 skills Unix/Linux embutidas e configurador automático `anvil-unix agents setup` (Antigravity, Claude Code/Desktop e Codex) com backup antes de editar.
+4. **Ponte LSP (`anvil-lsp`) e agentes:** `lsp_diagnostics`, `lsp_hover` (com `expand_macro`), `lsp_definition`, `lsp_implementation`, `lsp_type_definition`, `lsp_references`, `lsp_call_hierarchy`, `lsp_symbols`, `lsp_rename` e `lsp_code_actions` via `rust-analyzer` e `clangd` do sistema; 5 skills Unix/Linux embutidas e configurador automático `anvil-unix agents setup` (Antigravity, Claude Code/Desktop, Codex e Siliconflower) com backup antes de editar.
+
+---
+
+## ⚡ 2.1 anvil-zig — Ferramenta CLI e servidor MCP para Zig 0.17.1 no Linux
+
+- **Código:** https://github.com/1155dosilicon/anvil-zig (Rust + Zig, GPL-3.0-or-later)
+- Compila, testa, executa, formata, varre código legado sem compilar (`scan`), consulta `std`/ZLS/`langref`/notas oficiais (0.15.1–0.17.0) e entrega **89 fichas de migração verificadas** para o Zig 0.17.1.
+- Inclui atualização segura da toolchain Zig (`update --apply` com SHA-256) e encerramento da árvore inteira de processos em timeout ou limite de saída.
 
 ---
 
 ## 🔍 3. winfind — Launcher nativo com indexador NTFS para Windows 11 (3º Destaque)
 
 ### 3.1 Visão Geral
-O **winfind** (v0.1.0, MIT, Rust) é um launcher nativo para **Windows 11 x86_64** no estilo **Spotlight + `Win+R`**, com índice de arquivos direto na **MFT do NTFS** atualizado ao vivo pelo **USN Journal**. Foi feito para quem quer desativar o serviço Windows Search (`WSearch`) sem perder busca instantânea de arquivos e aplicativos.
+O **winfind** (v0.1.1, MIT, Rust) é um launcher nativo para **Windows 11 x86_64** no estilo **Spotlight + `Win+R`**, com índice de arquivos direto na **MFT do NTFS** atualizado ao vivo pelo **USN Journal**. Foi feito para quem quer desativar o serviço Windows Search (`WSearch`) sem perder busca instantânea de arquivos e aplicativos.
 
 - Código: https://github.com/1155dosilicon/winfind
 - Um único `winfind.exe` estático (~1,5–3 MB), sem .NET, sem WebView, sem Electron e sem DLLs extras.
@@ -91,7 +111,7 @@ O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerS
 ### 5.4 AeroTop (v0.1.8)
 - https://1155dosilicon.github.io/aerotop/ | https://github.com/1155dosilicon/aerotop — monitor do sistema para o terminal em Rust com visual Frutiger Aero / Windows 7 (CPU por núcleo, RAM, zram, GPU AMD e lista de processos), gastando < 1,5% de CPU.
 
-### 5.5 Roleta (`roleta`, v0.2.4)
+### 5.5 Roleta (`roleta`, v0.2.5)
 - https://github.com/1155dosilicon/roleta — menu radial para Windows e Linux (X11) em Rust, acionado pelo botão lateral do mouse (modos segurar-e-soltar ou clique fixo; ações `abrir`, `comando`, `teclas`, `texto` e `sair`), num único executável sem dependências.
 
 ### 5.6 Recorta (v0.2.3)

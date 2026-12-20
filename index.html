@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1155DOSILICON — Ferramentas para agentes de IA e utilitários open source</title>
-  <meta name="description" content="Projetos open source da 1155DOSILICON: Anvil (toolchain offline e servidor MCP/LSP para agentes de IA no Windows), Anvil Unix (MCP/LSP nativo para Linux/Unix), winfind (launcher nativo com indexador NTFS), WinTask (gerenciador de tarefas dark mode para Windows), winshot (captura de tela), monitores de sistema, AeroTop, Roleta, Recorta, Otimizador Windows e estudos sobre LLMs.">
-  <meta name="description" lang="en" content="1155DOSILICON open-source software: Anvil (offline USB-to-SSD C/C++/Rust toolchain and 20-tool MCP/LSP server for AI agents on Windows), Anvil Unix (native Linux/Unix MCP/LSP server), winfind (NTFS MFT native launcher), WinTask (native dark-mode Win32 task manager), winshot (Win32 screenshot utility), Windows taskbar hardware monitors, AeroTop, Roleta, Recorta, and Windows Optimizer.">
+  <meta name="description" content="Projetos open source da 1155DOSILICON: Siliconflower (agente de IA no terminal em Rust para Alibaba Cloud), Anvil Win (toolchain offline e servidor MCP/LSP para Windows), Anvil Unix (MCP/LSP nativo para Linux/Unix), Anvil Zig (CLI/MCP para Zig 0.17.1), winfind, WinTask, winshot, monitores de sistema, AeroTop, Roleta, Recorta e Otimizador Windows.">
+  <meta name="description" lang="en" content="1155DOSILICON open-source software: Siliconflower (Rust TUI AI coding agent for Linux), Anvil Win (offline USB-to-SSD C/C++/Rust toolchain and 20-tool MCP/LSP server for Windows), Anvil Unix (native Linux/Unix MCP/LSP server), Anvil Zig (Zig 0.17.1 CLI/MCP server with 89 verified migration cards), winfind, WinTask, winshot, Windows taskbar hardware monitors, AeroTop, Roleta, Recorta, and Windows Optimizer.">
   <meta name="author" content="1155dosilicon">
   <meta name="theme-color" content="#151513">
   <meta name="color-scheme" content="dark">
@@ -36,7 +36,7 @@
         "url": "https://1155dosilicon.github.io/",
         "image": "https://1155dosilicon.github.io/og-cover.jpg",
         "sameAs": ["https://github.com/1155dosilicon", "https://youtube.com/@1155doSilicon"],
-        "knowsAbout": ["AI Agents", "Model Context Protocol", "Language Server Protocol", "LLVM", "Clang", "Rust", "C", "Win32", "PowerShell", "Windows", "Linux"]
+        "knowsAbout": ["AI Agents", "Model Context Protocol", "Language Server Protocol", "LLVM", "Clang", "Rust", "Zig", "TypeScript", "C", "Win32", "PowerShell", "Windows", "Linux"]
       },
       {
         "@type": "WebSite",
@@ -53,19 +53,31 @@
           {
             "@type": "SoftwareSourceCode",
             "position": 1,
-            "name": "Anvil (anvil-ai)",
-            "softwareVersion": "0.7.2",
+            "name": "Siliconflower",
+            "softwareVersion": "0.25.3",
             "license": "https://opensource.org/licenses/MIT",
-            "operatingSystem": "Windows 10/11 x86_64",
-            "programmingLanguage": ["Rust", "C", "C++"],
-            "codeRepository": "https://github.com/1155dosilicon/anvil-ai",
-            "description": "Portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100, CMake, Ninja, NASM, LLDB) and 20-tool MCP server with clangd/rust-analyzer LSP bridge for AI agents on Windows."
+            "operatingSystem": "Linux x86_64",
+            "programmingLanguage": ["Rust", "TypeScript"],
+            "codeRepository": "https://github.com/1155dosilicon/siliconflower",
+            "url": "https://1155dosilicon.github.io/siliconflower/",
+            "description": "CLI AI coding agent for Linux x86_64 with flicker-free Rust TUI, 34 native tools, LSP feedback, subagents, MCP client/server, and Alibaba Cloud models (Qwen, DeepSeek, GLM)."
           },
           {
             "@type": "SoftwareSourceCode",
             "position": 2,
+            "name": "Anvil (anvil-win)",
+            "softwareVersion": "0.7.2",
+            "license": "https://opensource.org/licenses/MIT",
+            "operatingSystem": "Windows 10/11 x86_64",
+            "programmingLanguage": ["Rust", "C", "C++"],
+            "codeRepository": "https://github.com/1155dosilicon/anvil-win",
+            "description": "Portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100, CMake, Ninja, NASM, LLDB) and 20-tool MCP server with clangd/rust-analyzer LSP bridge for AI agents on Windows."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "position": 3,
             "name": "Anvil Unix (anvil-unix)",
-            "softwareVersion": "0.1.0",
+            "softwareVersion": "0.1.2",
             "license": "https://opensource.org/licenses/MIT",
             "operatingSystem": "Linux, Unix",
             "programmingLanguage": "Rust",
@@ -74,9 +86,19 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "position": 3,
+            "position": 4,
+            "name": "anvil-zig",
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "operatingSystem": "Linux",
+            "programmingLanguage": ["Rust", "Zig"],
+            "codeRepository": "https://github.com/1155dosilicon/anvil-zig",
+            "description": "CLI tool and stdio MCP server for Zig 0.17.1 development on Linux with precise diagnostics, ZLS integration, legacy code scan, and 89 verified migration cards."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "position": 5,
             "name": "winfind",
-            "softwareVersion": "0.1.0",
+            "softwareVersion": "0.1.1",
             "license": "https://opensource.org/licenses/MIT",
             "operatingSystem": "Windows 11 x86_64",
             "programmingLanguage": "Rust",
@@ -85,7 +107,7 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "position": 4,
+            "position": 6,
             "name": "WinTask (wintask)",
             "softwareVersion": "0.1.0",
             "operatingSystem": "Windows 10/11 x86_64",
@@ -95,7 +117,7 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "position": 5,
+            "position": 7,
             "name": "winshot",
             "softwareVersion": "0.1.0",
             "operatingSystem": "Windows 10/11",
@@ -105,7 +127,7 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "position": 6,
+            "position": 8,
             "name": "windows-extensions",
             "softwareVersion": "1.3.0",
             "operatingSystem": "Windows 10/11",
@@ -115,7 +137,7 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "position": 7,
+            "position": 9,
             "name": "AeroTop",
             "softwareVersion": "0.1.8",
             "operatingSystem": "Linux",
@@ -126,9 +148,9 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "position": 8,
+            "position": 10,
             "name": "Roleta",
-            "softwareVersion": "0.2.4",
+            "softwareVersion": "0.2.5",
             "operatingSystem": "Windows, Linux (X11)",
             "programmingLanguage": "Rust",
             "codeRepository": "https://github.com/1155dosilicon/roleta",
@@ -136,7 +158,7 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "position": 9,
+            "position": 11,
             "name": "Recorta",
             "softwareVersion": "0.2.3",
             "operatingSystem": "Windows, Linux",
@@ -146,7 +168,7 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "position": 10,
+            "position": 12,
             "name": "otimizador-windows",
             "softwareVersion": "3.4.1",
             "operatingSystem": "Windows 10/11",
@@ -156,7 +178,7 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "position": 11,
+            "position": 13,
             "name": "mod-bios",
             "operatingSystem": "Hardware / VBIOS",
             "codeRepository": "https://github.com/1155dosilicon/mod-bios",
@@ -345,6 +367,14 @@
     .language.bin::before { background: var(--muted-2); }
     .language.rs::before { background: #dea584; }
     .language.c::before { background: #a8b9cc; }
+    .language.zig::before { background: #f7a41d; }
+    .language.sf::before { background: #e07b5a; }
+    .project-card.is-sf { border-color: rgba(224, 123, 90, .32); background: linear-gradient(145deg, rgba(224, 123, 90, .09), var(--surface) 60%); }
+    .project-card.is-sf .card-state { color: #e07b5a; }
+    .project-card.is-sf .card-foot .arrow { color: #e07b5a; }
+    @media (hover: hover) {
+      .project-card.is-sf:hover { border-color: rgba(224, 123, 90, .65); background: linear-gradient(145deg, rgba(224, 123, 90, .14), var(--surface-hover) 62%); }
+    }
     .card-foot .arrow { color: var(--green); font: 16px var(--mono); }
     @media (hover: hover) {
       .project-card:hover { border-color: var(--line-strong); background-color: var(--surface-hover); }
@@ -430,6 +460,7 @@
       </a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
       <div class="nav-links" id="nav-links">
+        <a href="siliconflower/">Siliconflower</a>
         <a href="#anvil">Anvil</a>
         <a href="#projetos">Projetos</a>
         <a href="llm-imprensa.html">Estudo</a>
@@ -459,10 +490,10 @@
 
     <div class="status">
       <div class="status-grid shell">
-        <a class="status-item" href="https://github.com/1155dosilicon/anvil-ai/releases" target="_blank" rel="noopener"><span class="status-name">anvil-ai</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-ai">v0.7.2</strong><span class="arrow out" aria-hidden="true">↗</span></a>
-        <a class="status-item" href="https://github.com/1155dosilicon/windows-extensions/releases" target="_blank" rel="noopener"><span class="status-name">windows-extensions</span><strong class="status-value" data-gh-release="1155dosilicon/windows-extensions">v1.3.0</strong><span class="arrow out" aria-hidden="true">↗</span></a>
-        <a class="status-item" href="https://github.com/1155dosilicon/otimizador-windows/releases" target="_blank" rel="noopener"><span class="status-name">otimizador-windows</span><strong class="status-value" data-gh-release="1155dosilicon/otimizador-windows">v3.4.1</strong><span class="arrow out" aria-hidden="true">↗</span></a>
-        <a class="status-item" href="https://github.com/1155dosilicon?tab=repositories" target="_blank" rel="noopener"><span class="status-name">repositórios públicos</span><strong class="status-value" data-gh-repos="1155dosilicon">14</strong><span class="arrow out" aria-hidden="true">↗</span></a>
+        <a class="status-item" href="siliconflower/"><span class="status-name">siliconflower</span><strong class="status-value" data-gh-release="1155dosilicon/siliconflower">v0.25.3</strong><span class="arrow right" aria-hidden="true">→</span></a>
+        <a class="status-item" href="https://github.com/1155dosilicon/anvil-win/releases" target="_blank" rel="noopener"><span class="status-name">anvil-win</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-win">v0.7.2</strong><span class="arrow out" aria-hidden="true">↗</span></a>
+        <a class="status-item" href="https://github.com/1155dosilicon/anvil-unix/releases" target="_blank" rel="noopener"><span class="status-name">anvil-unix</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-unix">v0.1.2</strong><span class="arrow out" aria-hidden="true">↗</span></a>
+        <a class="status-item" href="https://github.com/1155dosilicon?tab=repositories" target="_blank" rel="noopener"><span class="status-name">repositórios públicos</span><strong class="status-value" data-gh-repos="1155dosilicon">16</strong><span class="arrow out" aria-hidden="true">↗</span></a>
       </div>
     </div>
 
@@ -477,7 +508,7 @@
 
       <article class="featured">
         <div class="featured-copy">
-          <p class="featured-meta"><b>anvil-ai</b> <span data-gh-release="1155dosilicon/anvil-ai">v0.7.2</span> · licença MIT</p>
+          <p class="featured-meta"><b>anvil-win</b> <span data-gh-release="1155dosilicon/anvil-win">v0.7.2</span> · licença MIT</p>
           <h3>Compiladores, LSP e MCP,<br>num único binário.</h3>
           <dl class="facts">
             <div><dt>toolchains</dt><dd>Clang/LLVM 23 (<code>llvm-mingw</code>), Rust 1.100 (<code>gnullvm</code>/UCRT), CMake 4.5, Ninja 1.13, NASM 3.02 e LLDB, sem Visual Studio Build Tools</dd></div>
@@ -485,7 +516,7 @@
             <div><dt>mcp (20)</dt><dd>build, testes, <code>cc_lint</code>, <code>cc_format</code>, execução, depuração com LLDB, diagnósticos PE/COFF e guias (<code>guide_list</code>/<code>guide_read</code>)</dd></div>
             <div><dt>ponte lsp</dt><dd><code>clangd</code> e <code>rust-analyzer</code> com <code>expand_macro</code>, definições, implementações, call hierarchy, referências, rename e code actions</dd></div>
             <div><dt>agentes</dt><dd><code>anvil agents setup</code> configura MCP e skills para Claude Code/Desktop, Codex, Antigravity, Cursor, VS Code/Copilot, Gemini CLI, Windsurf, OpenCode e Kiro CLI</dd></div>
-            <div><dt>linux / unix</dt><dd>versão nativa sobre os compiladores do sistema, sem bagagem Windows/USB, em <a href="https://github.com/1155dosilicon/anvil-unix" target="_blank" rel="noopener">anvil-unix</a></dd></div>
+            <div><dt>linux / zig</dt><dd>versões nativas sobre os compiladores do sistema em <a href="https://github.com/1155dosilicon/anvil-unix" target="_blank" rel="noopener">anvil-unix</a> e para Zig 0.17.1 em <a href="https://github.com/1155dosilicon/anvil-zig" target="_blank" rel="noopener">anvil-zig</a></dd></div>
           </dl>
           <details class="mcp-tools">
             <summary>Lista das 20 tools MCP + schema</summary>
@@ -493,13 +524,13 @@
               <p><strong>Build, testes, lint &amp; execução (7):</strong> <code>rust_cargo</code>, <code>cc_build</code>, <code>cc_test</code>, <code>cc_lint</code>, <code>cc_format</code>, <code>run_program</code>, <code>debug_run</code></p>
               <p><strong>Ponte LSP — clangd &amp; rust-analyzer (10):</strong> <code>lsp_diagnostics</code>, <code>lsp_hover</code>, <code>lsp_definition</code>, <code>lsp_implementation</code>, <code>lsp_type_definition</code>, <code>lsp_references</code>, <code>lsp_call_hierarchy</code>, <code>lsp_symbols</code>, <code>lsp_rename</code>, <code>lsp_code_actions</code></p>
               <p><strong>Diagnóstico &amp; guias (3):</strong> <code>anvil_doctor</code>, <code>guide_list</code>, <code>guide_read</code></p>
-              <p>Schema completo em <a href="https://github.com/1155dosilicon/anvil-ai/blob/main/crates/anvil-mcp/src/tools.rs" target="_blank" rel="noopener">crates/anvil-mcp/src/tools.rs ↗</a></p>
+              <p>Schema completo em <a href="https://github.com/1155dosilicon/anvil-win/blob/main/crates/anvil-mcp/src/tools.rs" target="_blank" rel="noopener">crates/anvil-mcp/src/tools.rs ↗</a></p>
             </div>
           </details>
           <div class="actions" style="margin-top: 24px;">
             <a class="button primary" href="anvil.html">Página do Anvil <span class="arrow right" aria-hidden="true">→</span></a>
-            <a class="button secondary" href="https://github.com/1155dosilicon/anvil-ai" target="_blank" rel="noopener">Ver no GitHub <span class="arrow out" aria-hidden="true">↗</span></a>
-            <a class="button secondary" href="https://github.com/1155dosilicon/anvil-ai/releases/latest" target="_blank" rel="noopener">Baixar release <span class="arrow out" aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://github.com/1155dosilicon/anvil-win" target="_blank" rel="noopener">Ver no GitHub <span class="arrow out" aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://github.com/1155dosilicon/anvil-win/releases/latest" target="_blank" rel="noopener">Baixar release <span class="arrow out" aria-hidden="true">↗</span></a>
           </div>
         </div>
 
@@ -526,7 +557,7 @@
             </div>
           </div>
           <div class="get">
-            <a href="https://github.com/1155dosilicon/anvil-ai/releases/latest" target="_blank" rel="noopener"><span>Windows (offline)</span><code>anvil-ai · .exe</code></a>
+            <a href="https://github.com/1155dosilicon/anvil-win/releases/latest" target="_blank" rel="noopener"><span>Windows (offline)</span><code>anvil-win · .exe</code></a>
             <a href="https://github.com/1155dosilicon/anvil-unix" target="_blank" rel="noopener"><span>Linux / Unix</span><code>anvil-unix · cargo</code></a>
           </div>
         </div>
@@ -550,15 +581,29 @@
       </div>
 
       <div class="project-grid" id="project-grid" role="tabpanel" aria-live="polite">
+        <a class="project-card is-sf" data-cat="dev" href="siliconflower/">
+          <div class="card-top"><span class="card-slug">siliconflower</span><span class="card-state" data-gh-release="1155dosilicon/siliconflower">v0.25.3</span></div>
+          <h3>Siliconflower</h3>
+          <p>Agente de IA no terminal para Linux (x86_64) com tela cheia em Rust que não pisca, 34 ferramentas nativas, LSP, subagentes, MCP cliente/servidor e modelos Alibaba Cloud (Qwen, DeepSeek e GLM).</p>
+          <div class="card-foot"><span class="language sf">Rust · TypeScript · Subsite</span><span class="arrow right" aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="project-card" data-cat="dev" href="https://github.com/1155dosilicon/anvil-zig" target="_blank" rel="noopener">
+          <div class="card-top"><span class="card-slug">anvil-zig</span><span class="card-state">Zig 0.17.1</span></div>
+          <h3>anvil-zig</h3>
+          <p>Ferramenta CLI e servidor MCP stdio para desenvolvimento Zig 0.17.1 no Linux: diagnósticos precisos, integração ZLS em memória, varredura de código legado sem compilar e 89 fichas de migração verificadas.</p>
+          <div class="card-foot"><span class="language zig">Rust · Zig · MCP</span><span class="arrow out" aria-hidden="true">↗</span></div>
+        </a>
+
         <a class="project-card" data-cat="dev" href="https://github.com/1155dosilicon/anvil-unix" target="_blank" rel="noopener">
-          <div class="card-top"><span class="card-slug">anvil-unix</span><span class="card-state" data-gh-release="1155dosilicon/anvil-unix">v0.1.0</span></div>
+          <div class="card-top"><span class="card-slug">anvil-unix</span><span class="card-state" data-gh-release="1155dosilicon/anvil-unix">v0.1.2</span></div>
           <h3>Anvil Unix</h3>
           <p>Servidor MCP (19 tools), ponte LSP (<code>clangd</code> e <code>rust-analyzer</code>), diagnóstico de toolchains do sistema e configurador de agentes nativo para Linux/Unix, com suporte a <code>valgrind</code>, <code>strace</code>, LLDB e GDB.</p>
           <div class="card-foot"><span class="language rs">Rust · MCP</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
         <a class="project-card" data-cat="apps" href="https://github.com/1155dosilicon/winfind" target="_blank" rel="noopener">
-          <div class="card-top"><span class="card-slug">winfind</span><span class="card-state" data-gh-release="1155dosilicon/winfind">v0.1.0</span></div>
+          <div class="card-top"><span class="card-slug">winfind</span><span class="card-state" data-gh-release="1155dosilicon/winfind">v0.1.1</span></div>
           <h3>winfind</h3>
           <p>Launcher nativo para Windows 11 estilo Spotlight + <code>Win+R</code> com índice direto na MFT do NTFS (USN Journal ao vivo), calculadora, ações do sistema e abertura des-elevada. Um único <code>winfind.exe</code> em Direct2D, sem Windows Search.</p>
           <div class="card-foot"><span class="language rs">Rust · Win32</span><span class="arrow out" aria-hidden="true">↗</span></div>
@@ -593,7 +638,7 @@
         </a>
 
         <a class="project-card" data-cat="apps" href="https://github.com/1155dosilicon/roleta" target="_blank" rel="noopener">
-          <div class="card-top"><span class="card-slug">roleta</span><span class="card-state" data-gh-release="1155dosilicon/roleta">v0.2.4</span></div>
+          <div class="card-top"><span class="card-slug">roleta</span><span class="card-state" data-gh-release="1155dosilicon/roleta">v0.2.5</span></div>
           <h3>Roleta</h3>
           <p>Menu radial para Windows e Linux (X11) acionado pelo botão lateral do mouse: abre programas, atalhos, comandos e textos num único executável.</p>
           <div class="card-foot"><span class="language rs">Rust</span><span class="arrow out" aria-hidden="true">↗</span></div>

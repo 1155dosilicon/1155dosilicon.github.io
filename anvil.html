@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anvil (anvil-ai) — Toolchain offline e servidor MCP/LSP para agentes de IA no Windows</title>
-  <meta name="description" content="Anvil (anvil-ai v0.7.2): canivete suíço portátil e 100% offline em Rust para agentes de IA no Windows 10/11 x86_64. Instala Clang/LLVM 23, Rust 1.100 (gnullvm/UCRT), CMake 4.5, Ninja 1.13, NASM 3.02 e LLDB do pendrive para o SSD sem admin, com servidor MCP de 20 tools e ponte LSP para clangd e rust-analyzer.">
-  <meta name="description" lang="en" content="Anvil (anvil-ai v0.7.2): portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100 gnullvm/UCRT, CMake 4.5, Ninja 1.13, NASM 3.02, LLDB) and 20-tool JSON-RPC 2.0 MCP server with clangd and rust-analyzer LSP bridge for AI agents on Windows 10/11 x86_64.">
+  <title>Anvil (anvil-win) — Toolchain offline e servidor MCP/LSP para agentes de IA no Windows</title>
+  <meta name="description" content="Anvil (anvil-win v0.7.2): canivete suíço portátil e 100% offline em Rust para agentes de IA no Windows 10/11 x86_64. Instala Clang/LLVM 23, Rust 1.100 (gnullvm/UCRT), CMake 4.5, Ninja 1.13, NASM 3.02 e LLDB do pendrive para o SSD sem admin, com servidor MCP de 20 tools e ponte LSP para clangd e rust-analyzer.">
+  <meta name="description" lang="en" content="Anvil (anvil-win v0.7.2): portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100 gnullvm/UCRT, CMake 4.5, Ninja 1.13, NASM 3.02, LLDB) and 20-tool JSON-RPC 2.0 MCP server with clangd and rust-analyzer LSP bridge for AI agents on Windows 10/11 x86_64.">
   <meta name="author" content="1155dosilicon">
   <meta name="theme-color" content="#151513">
   <meta name="color-scheme" content="dark">
@@ -16,21 +16,21 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="1155DOSILICON">
-  <meta property="og:title" content="Anvil (anvil-ai) — Toolchain offline e MCP/LSP para agentes de IA">
+  <meta property="og:title" content="Anvil (anvil-win) — Toolchain offline e MCP/LSP para agentes de IA">
   <meta property="og:description" content="Clang/LLVM 23, Rust 1.100, CMake, Ninja, LLDB, ponte LSP e 20 tools MCP num único anvil.exe portátil e sem admin para Windows x86_64.">
   <meta property="og:url" content="https://1155dosilicon.github.io/anvil.html">
   <meta property="og:image" content="https://1155dosilicon.github.io/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Anvil (anvil-ai) — Toolchain offline e MCP/LSP para agentes de IA">
+  <meta name="twitter:title" content="Anvil (anvil-win) — Toolchain offline e MCP/LSP para agentes de IA">
   <meta name="twitter:description" content="Portable offline C/C++/Rust toolchain and 20-tool MCP/LSP server for AI agents on Windows 10/11 x86_64.">
   <meta name="twitter:image" content="https://1155dosilicon.github.io/og-cover.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
-    "name": "Anvil (anvil-ai)",
+    "name": "Anvil (anvil-win)",
     "url": "https://1155dosilicon.github.io/anvil.html",
-    "codeRepository": "https://github.com/1155dosilicon/anvil-ai",
+    "codeRepository": "https://github.com/1155dosilicon/anvil-win",
     "softwareVersion": "0.7.2",
     "license": "https://opensource.org/licenses/MIT",
     "operatingSystem": "Windows 10/11 x86_64",
@@ -239,7 +239,7 @@
         <a href="#agentes">Agentes</a>
         <a href="#uso">Uso rápido</a>
         <a href="index.html">Portal</a>
-        <a class="nav-cta" href="https://github.com/1155dosilicon/anvil-ai" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="https://github.com/1155dosilicon/anvil-win" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
@@ -247,15 +247,15 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-inner shell">
-        <p class="eyebrow">anvil-ai · <span data-gh-release="1155dosilicon/anvil-ai">v0.7.2</span> · licença MIT · Windows 10/11 x86_64</p>
+        <p class="eyebrow">anvil-win · <span data-gh-release="1155dosilicon/anvil-win">v0.7.2</span> · licença MIT · Windows 10/11 x86_64</p>
         <h1>
           <span class="h1-line">Toolchain offline.</span>
           <span class="h1-term">MCP + LSP nativos no Windows.</span>
         </h1>
         <p class="hero-copy">Canivete suíço portátil e 100% offline em Rust para agentes de IA programarem em C, C++, Rust e Assembly sem Visual Studio Build Tools e sem administrador. Um único <code>anvil.exe</code> (~4–5 MB) instala os toolchains do pendrive para o SSD, cria shims multicall, configura os agentes e expõe 20 tools MCP + ponte LSP.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/1155dosilicon/anvil-ai/releases/latest" target="_blank" rel="noopener">Baixar release <span class="arrow out" aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="https://github.com/1155dosilicon/anvil-ai" target="_blank" rel="noopener">Ver código-fonte <span class="arrow out" aria-hidden="true">↗</span></a>
+          <a class="button primary" href="https://github.com/1155dosilicon/anvil-win/releases/latest" target="_blank" rel="noopener">Baixar release <span class="arrow out" aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/1155dosilicon/anvil-win" target="_blank" rel="noopener">Ver código-fonte <span class="arrow out" aria-hidden="true">↗</span></a>
           <a class="button secondary" href="index.html">← Voltar ao portal</a>
         </div>
       </div>
@@ -263,7 +263,7 @@
 
     <div class="status">
       <div class="status-grid shell">
-        <div class="status-item"><span class="status-name">versão atual</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-ai">v0.7.2</strong></div>
+        <div class="status-item"><span class="status-name">versão atual</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-win">v0.7.2</strong></div>
         <div class="status-item"><span class="status-name">servidor mcp</span><strong class="status-value">20 tools</strong></div>
         <div class="status-item"><span class="status-name">agentes suportados</span><strong class="status-value">9+</strong></div>
         <div class="status-item"><span class="status-name">smoke-tests</span><strong class="status-value">7 cenários</strong></div>
@@ -316,7 +316,7 @@
           <p class="kicker"># anvil mcp</p>
           <h2>20 tools MCP e ponte LSP embutida.</h2>
         </div>
-        <p class="lead">JSON-RPC 2.0 sobre <code>stdio</code> com execução paralela de até 8 chamadas read-only, barreira FIFO para escritas/builds, validação estrita de schema e coordenadas <strong>1-based</strong> com caminhos absolutos. <a href="https://github.com/1155dosilicon/anvil-ai/blob/main/crates/anvil-mcp/src/tools.rs" target="_blank" rel="noopener">Ver schema completo ↗</a></p>
+        <p class="lead">JSON-RPC 2.0 sobre <code>stdio</code> com execução paralela de até 8 chamadas read-only, barreira FIFO para escritas/builds, validação estrita de schema e coordenadas <strong>1-based</strong> com caminhos absolutos. <a href="https://github.com/1155dosilicon/anvil-win/blob/main/crates/anvil-mcp/src/tools.rs" target="_blank" rel="noopener">Ver schema completo ↗</a></p>
       </header>
 
       <div class="table-wrap">
@@ -467,10 +467,10 @@
 
   <footer class="footer">
     <div class="footer-inner shell">
-      <span>Anvil (anvil-ai) · licença MIT · por 1155DOSILICON</span>
+      <span>Anvil (anvil-win) · licença MIT · por 1155DOSILICON</span>
       <nav class="footer-links" aria-label="Links do site">
         <a href="index.html">Portal</a>
-        <a href="https://github.com/1155dosilicon/anvil-ai" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/1155dosilicon/anvil-win" target="_blank" rel="noopener">GitHub</a>
         <a href="llms.txt">llms.txt</a>
         <a href="llms-full.txt">llms-full.txt</a>
         <a href="#top">↑ topo</a>
@@ -496,12 +496,12 @@
         if (event.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); menuButton.focus(); }
       });
 
-      fetch('https://api.github.com/repos/1155dosilicon/anvil-ai/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      fetch('https://api.github.com/repos/1155dosilicon/anvil-win/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
         .then(r => r.ok ? r.json() : Promise.reject(r.status))
         .then(rel => {
           const m = String(rel.tag_name || '').match(/^v?(\d+(?:\.\d+)+)/);
           if (!m) return;
-          document.querySelectorAll('[data-gh-release="1155dosilicon/anvil-ai"]').forEach(el => { el.textContent = 'v' + m[1]; });
+          document.querySelectorAll('[data-gh-release="1155dosilicon/anvil-win"]').forEach(el => { el.textContent = 'v' + m[1]; });
         })
         .catch(() => {});
     })();
