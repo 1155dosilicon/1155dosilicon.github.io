@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1155DOSILICON — Ferramentas para agentes de IA e utilitários open source</title>
-  <meta name="description" content="Projetos open source da 1155DOSILICON: Siliconflower (agente de IA no terminal em Rust para Alibaba Cloud), Anvil Win (toolchain offline e servidor MCP/LSP para Windows), Anvil Unix (MCP/LSP nativo para Linux/Unix), Anvil Zig (CLI/MCP para Zig 0.17.1), winfind, WinTask, winshot, monitores de sistema, AeroTop, Roleta, Recorta e Otimizador Windows.">
-  <meta name="description" lang="en" content="1155DOSILICON open-source software: Siliconflower (Rust TUI AI coding agent for Linux), Anvil Win (offline USB-to-SSD C/C++/Rust toolchain and 20-tool MCP/LSP server for Windows), Anvil Unix (native Linux/Unix MCP/LSP server), Anvil Zig (Zig 0.17.1 CLI/MCP server with 89 verified migration cards), winfind, WinTask, winshot, Windows taskbar hardware monitors, AeroTop, Roleta, Recorta, and Windows Optimizer.">
+  <meta name="description" content="Projetos open source da 1155DOSILICON: Siliconflower (agente de IA no terminal em Rust para Alibaba Cloud), Anvil Win (toolchain offline e servidor MCP/LSP para Windows), Anvil Unix (MCP/LSP nativo para Linux/Unix), Anvil Zig (CLI/MCP para Zig 0.17.1), winfind, WinTask, winshot, monitores de sistema, AeroTop, Roleta, Recorta, Otimizador Windows e o jogo Abyss Deck.">
+  <meta name="description" lang="en" content="1155DOSILICON open-source software: Siliconflower (Rust TUI AI coding agent for Linux), Anvil Win (offline USB-to-SSD C/C++/Rust toolchain and 20-tool MCP/LSP server for Windows), Anvil Unix (native Linux/Unix MCP/LSP server), Anvil Zig (Zig 0.17.1 CLI/MCP server with 89 verified migration cards), winfind, WinTask, winshot, Windows taskbar hardware monitors, AeroTop, Roleta, Recorta, Windows Optimizer, and the Abyss Deck game.">
   <meta name="author" content="1155dosilicon">
   <meta name="theme-color" content="#151513">
   <meta name="color-scheme" content="dark">
@@ -54,7 +54,7 @@
             "@type": "SoftwareSourceCode",
             "position": 1,
             "name": "Siliconflower",
-            "softwareVersion": "0.25.3",
+            "softwareVersion": "0.25.4",
             "license": "https://opensource.org/licenses/MIT",
             "operatingSystem": "Linux x86_64",
             "programmingLanguage": ["Rust", "TypeScript"],
@@ -183,6 +183,17 @@
             "operatingSystem": "Hardware / VBIOS",
             "codeRepository": "https://github.com/1155dosilicon/mod-bios",
             "description": "GPU VBIOS ROMs including GTX 550 Ti 4 GB UEFI GOP dump and AMD Radeon E9173 original, overclock, and fan-curve ROMs."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "position": 14,
+            "name": "Abyss Deck",
+            "softwareVersion": "1.0.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "operatingSystem": "Windows, Linux",
+            "programmingLanguage": "JavaScript",
+            "codeRepository": "https://github.com/1155dosilicon/abyss-deck",
+            "description": "Offline anime-style dark-fantasy roguelike deckbuilder RPG for Windows and Linux with three heroes, posture breaks, handcrafted stages 0-9, and an endless mode."
           }
         ]
       }
@@ -368,6 +379,7 @@
     .language.rs::before { background: #dea584; }
     .language.c::before { background: #a8b9cc; }
     .language.zig::before { background: #f7a41d; }
+    .language.js::before { background: #f1e05a; }
     .language.sf::before { background: #e07b5a; }
     .project-card.is-sf { border-color: rgba(224, 123, 90, .32); background: linear-gradient(145deg, rgba(224, 123, 90, .09), var(--surface) 60%); }
     .project-card.is-sf .card-state { color: #e07b5a; }
@@ -490,10 +502,10 @@
 
     <div class="status">
       <div class="status-grid shell">
-        <a class="status-item" href="siliconflower/"><span class="status-name">siliconflower</span><strong class="status-value" data-gh-release="1155dosilicon/siliconflower">v0.25.3</strong><span class="arrow right" aria-hidden="true">→</span></a>
+        <a class="status-item" href="siliconflower/"><span class="status-name">siliconflower</span><strong class="status-value" data-gh-release="1155dosilicon/siliconflower">v0.25.4</strong><span class="arrow right" aria-hidden="true">→</span></a>
         <a class="status-item" href="https://github.com/1155dosilicon/anvil-win/releases" target="_blank" rel="noopener"><span class="status-name">anvil-win</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-win">v0.7.2</strong><span class="arrow out" aria-hidden="true">↗</span></a>
         <a class="status-item" href="https://github.com/1155dosilicon/anvil-unix/releases" target="_blank" rel="noopener"><span class="status-name">anvil-unix</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-unix">v0.1.2</strong><span class="arrow out" aria-hidden="true">↗</span></a>
-        <a class="status-item" href="https://github.com/1155dosilicon?tab=repositories" target="_blank" rel="noopener"><span class="status-name">repositórios públicos</span><strong class="status-value" data-gh-repos="1155dosilicon">16</strong><span class="arrow out" aria-hidden="true">↗</span></a>
+        <a class="status-item" href="https://github.com/1155dosilicon?tab=repositories" target="_blank" rel="noopener"><span class="status-name">repositórios públicos</span><strong class="status-value" data-gh-repos="1155dosilicon">17</strong><span class="arrow out" aria-hidden="true">↗</span></a>
       </div>
     </div>
 
@@ -582,7 +594,7 @@
 
       <div class="project-grid" id="project-grid" role="tabpanel" aria-live="polite">
         <a class="project-card is-sf" data-cat="dev" href="siliconflower/">
-          <div class="card-top"><span class="card-slug">siliconflower</span><span class="card-state" data-gh-release="1155dosilicon/siliconflower">v0.25.3</span></div>
+          <div class="card-top"><span class="card-slug">siliconflower</span><span class="card-state" data-gh-release="1155dosilicon/siliconflower">v0.25.4</span></div>
           <h3>Siliconflower</h3>
           <p>Agente de IA no terminal para Linux (x86_64) com tela cheia em Rust que não pisca, 34 ferramentas nativas, LSP, subagentes, MCP cliente/servidor e modelos Alibaba Cloud (Qwen, DeepSeek e GLM).</p>
           <div class="card-foot"><span class="language sf">Rust · TypeScript · Subsite</span><span class="arrow right" aria-hidden="true">→</span></div>
@@ -649,6 +661,13 @@
           <h3>Recorta</h3>
           <p>Editor de imagens portátil para Windows e Linux: recorta com proporções (4:3, 16:9, livre…), redimensiona livre e muda a escala com Lanczos ou pixel art (Scale2x/3x).</p>
           <div class="card-foot"><span class="language rs">Rust</span><span class="arrow out" aria-hidden="true">↗</span></div>
+        </a>
+
+        <a class="project-card" data-cat="apps" href="https://github.com/1155dosilicon/abyss-deck" target="_blank" rel="noopener">
+          <div class="card-top"><span class="card-slug">abyss-deck</span><span class="card-state" data-gh-release="1155dosilicon/abyss-deck">v1.0.0</span></div>
+          <h3>Abyss Deck</h3>
+          <p>Jogo de cartas roguelike dark-fantasy em estilo anime para Windows e Linux, 100% offline: 3 heróis, quebra de postura, chefes com segunda fase, fases de 0 a ∞ e editor de fases em JSON.</p>
+          <div class="card-foot"><span class="language js">JavaScript · Electron</span><span class="arrow out" aria-hidden="true">↗</span></div>
         </a>
 
         <a class="project-card" data-cat="hardware" href="https://github.com/1155dosilicon/otimizador-windows" target="_blank" rel="noopener">

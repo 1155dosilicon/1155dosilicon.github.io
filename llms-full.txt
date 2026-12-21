@@ -5,14 +5,14 @@ Autor: 1155dosilicon
 Repositório Principal: https://github.com/1155dosilicon
 Site Oficial: https://1155dosilicon.github.io/
 
-> **English Summary:** 1155DOSILICON builds local-first, zero-telemetry open-source developer toolchains, AI coding agents, and native system utilities in Rust, Zig, TypeScript/Bun, C, and PowerShell for Windows and Linux. Flagship projects include `siliconflower` (v0.25.3, full-screen Rust TUI AI coding agent for Linux with 34 native tools, LSP, subagents, MCP client/server, and Alibaba Cloud models), `anvil-win` (v0.7.2, portable offline Windows C/C++/Rust toolchain + 20-tool MCP/LSP server), `anvil-unix` (v0.1.2, native Linux/Unix 19-tool MCP/LSP server), `anvil-zig` (Zig 0.17.1 CLI/MCP server with 89 verified migration cards), `winfind` (v0.1.1, NTFS MFT native launcher), `wintask` (v0.1.0, native dark-mode Win32 task manager), and `winshot` (v0.1.0, Win32 screenshot utility).
+> **English Summary:** 1155DOSILICON builds local-first, zero-telemetry open-source developer toolchains, AI coding agents, and native system utilities in Rust, Zig, TypeScript/Bun, C, and PowerShell for Windows and Linux. Flagship projects include `siliconflower` (v0.25.4, full-screen Rust TUI AI coding agent for Linux with 34 native tools, LSP, subagents, MCP client/server, and Alibaba Cloud models), `anvil-win` (v0.7.2, portable offline Windows C/C++/Rust toolchain + 20-tool MCP/LSP server), `anvil-unix` (v0.1.2, native Linux/Unix 19-tool MCP/LSP server), `anvil-zig` (Zig 0.17.1 CLI/MCP server with 89 verified migration cards), `winfind` (v0.1.1, NTFS MFT native launcher), `wintask` (v0.1.0, native dark-mode Win32 task manager), `winshot` (v0.1.0, Win32 screenshot utility), and `abyss-deck` (v1.0.0, offline roguelike deckbuilder game).
 
 ---
 
 ## 🌸 0. Siliconflower — Agente de IA no terminal para Linux (Destaque)
 
 ### 0.1 Visão Geral
-O **Siliconflower** (v0.25.3, MIT, Rust + TypeScript/Bun) é um agente de IA de linha de comando para **Linux x86_64**, empacotado em um único binário (sem precisar de Node.js ou Rust instalados). Combina tela cheia em Rust que não pisca com 34 ferramentas nativas, LSP, subagentes, cliente/servidor MCP e suporte aos modelos da **Alibaba Cloud** (Qwen, DeepSeek e GLM via Qwen Cloud, Token Plan ou API do Model Studio).
+O **Siliconflower** (v0.25.4, MIT, Rust + TypeScript/Bun) é um agente de IA de linha de comando para **Linux x86_64**, empacotado em um único binário (sem precisar de Node.js ou Rust instalados). Combina tela cheia em Rust que não pisca com 34 ferramentas nativas, LSP, subagentes, cliente/servidor MCP e suporte aos modelos da **Alibaba Cloud** (Qwen, DeepSeek e GLM via Qwen Cloud, Token Plan ou API do Model Studio).
 
 - Subsite interativo: https://1155dosilicon.github.io/siliconflower/
 - Código e releases: https://github.com/1155dosilicon/siliconflower
@@ -120,7 +120,10 @@ O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerS
 ### 5.7 VBIOS modificadas (`mod-bios`)
 - https://github.com/1155dosilicon/mod-bios — ROMs de placas de vídeo: dump de VBIOS da GeForce GTX 550 Ti 4 GB chinesa (GF106, `70.26.41.00.00`, `GTX550Ti-4GB-70.26.41.00.00.rom`) com driver UEFI GOP, e ROMs da AMD Radeon E9173 low profile (Lexa): `Lexa.rom` (original), `Lexa_OC.rom` (overclock) e `Lexa_OC_Fan_v2.rom` (overclock + curva de ventoinha).
 
-### 5.8 Portal Oficial 1155dosilicon.github.io
+### 5.8 Abyss Deck (`abyss-deck`, v1.0.0)
+- https://github.com/1155dosilicon/abyss-deck — jogo de cartas roguelike (deckbuilder RPG) dark-fantasy em estilo anime para Windows e Linux, 100% offline (MIT, ES Modules + WebGL, empacotado com Electron). Combate por turnos com quebra de postura (`BREAK!`), 3 heróis (Kael, Lyra e Bram) com Limit Break próprio, mais de 50 cartas, 20 relíquias, 6 poções, 3 dificuldades, chefes com segunda fase, fases 0 a 9 artesanais, modo infinito a partir da 10 e editor de fases em JSON. Binários: AppImage e `.tar.gz` (Linux), `.exe` portátil e `.zip` (Windows).
+
+### 5.9 Portal Oficial 1155dosilicon.github.io
 - Portal da 1155DOSILICON com os projetos, o estudo LLMs vs. Imprensa e estes arquivos para LLMs.
 
 ---
