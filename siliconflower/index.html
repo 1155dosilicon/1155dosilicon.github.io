@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Siliconflower — Agente de IA no terminal em Rust · 1155DOSILICON</title>
-  <meta name="description" content="Siliconflower (v0.25.4): agente de IA de linha de comando para Linux x86_64 com tela cheia em Rust que não pisca, 34 ferramentas nativas, LSP, subagentes, cliente/servidor MCP e modelos da Alibaba Cloud (Qwen, DeepSeek e GLM).">
-  <meta name="description" lang="en" content="Siliconflower (v0.25.4): CLI AI coding agent for Linux x86_64 featuring a flicker-free Rust TUI, 34 native parallel tools, LSP diagnostics, subagents, MCP client/server, and Alibaba Cloud models (Qwen, DeepSeek, GLM).">
+  <meta name="description" content="Siliconflower (v0.26.0): agente de IA de linha de comando para Linux e Windows (x86_64) com tela cheia em Rust que não pisca, 34 ferramentas nativas, LSP, subagentes, cliente/servidor MCP e modelos da Alibaba Cloud (Qwen, DeepSeek e GLM).">
+  <meta name="description" lang="en" content="Siliconflower (v0.26.0): CLI AI coding agent for Linux and Windows x86_64 featuring a flicker-free Rust TUI, 34 native parallel tools, LSP diagnostics, subagents, MCP client/server, and Alibaba Cloud models (Qwen, DeepSeek, GLM).">
   <meta name="author" content="1155dosilicon">
-  <meta name="theme-color" content="#151513">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="color-scheme" content="light">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://1155dosilicon.github.io/siliconflower/">
   <meta property="og:locale" content="pt_BR">
@@ -29,8 +29,8 @@
     "@type": "SoftwareApplication",
     "name": "Siliconflower",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Linux x86_64",
-    "softwareVersion": "0.25.4",
+    "operatingSystem": "Linux x86_64, Windows x86_64",
+    "softwareVersion": "0.26.0",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://1155dosilicon.github.io/siliconflower/",
     "codeRepository": "https://github.com/1155dosilicon/siliconflower",
@@ -42,50 +42,49 @@
       "name": "1155dosilicon",
       "url": "https://1155dosilicon.github.io/"
     },
-    "description": "Agente de IA na linha de comando para Linux x86_64 com tela cheia em Rust, 34 ferramentas nativas, LSP, subagentes, MCP cliente/servidor e modelos Alibaba Cloud (Qwen, DeepSeek e GLM)."
+    "description": "Agente de IA na linha de comando para Linux e Windows (x86_64) com tela cheia em Rust, 34 ferramentas nativas, LSP, subagentes, MCP cliente/servidor e modelos Alibaba Cloud (Qwen, DeepSeek e GLM)."
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@300;400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #151513;
-      --bg-deep: #0e0e0c;
-      --bg-raised: #191916;
-      --surface: #1b1b18;
-      --surface-hover: #22211d;
-      --term: #0b0b0a;
-      --ink: #f1efe8;
-      --ink-2: #cfc9be;
-      --muted: #b0ada4;
-      --muted-2: #87847b;
-      /* Paleta do site principal + identidade Siliconflower (coral do logo real + rosa flor + verde diff) */
-      --green: #b7c8aa;
+      color-scheme: light;
+      --bg: #faf9f5;
+      --bg-raised: #f3f1ea;
+      --surface: #fffefb;
+      --surface-hover: #f6f4ed;
+      --term: #1a1a18;
+      --ink: #141413;
+      --ink-2: #3d3d3a;
+      --muted: #5e5d59;
+      --muted-2: #6b6a64;
+      /* Destaque unico: o verde da marca, escurecido para ter contraste no creme */
+      --green: #4f6546;
+      --coral: var(--green);
+      --coral-bright: var(--green);
+      --blossom: var(--green);
       --green-diff: #7ee09b;
       --red-diff: #f07b7e;
-      --coral: #e07b5a;
-      --coral-bright: #f09574;
-      --blossom: #e879a9;
-      --gold: #eab975;
-      --coral-soft: rgba(224, 123, 90, .12);
-      --blossom-soft: rgba(232, 121, 169, .1);
-      --green-soft: rgba(183, 200, 170, .1);
-      --line: rgba(241, 239, 232, .11);
-      --line-strong: rgba(241, 239, 232, .22);
-      --line-coral: rgba(224, 123, 90, .38);
-      --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
-      --sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "IBM Plex Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
-      --pixel: "Silkscreen", var(--mono);
-      --max: 1180px;
+      --gold: #80540a;
+      --coral-soft: var(--green-soft);
+      --blossom-soft: var(--green-soft);
+      --line-coral: rgba(79, 101, 70, .38);
+      --bg-deep: #f3f1ea;
+      --green-soft: rgba(79, 101, 70, .09);
+      --line: rgba(20, 20, 19, .12);
+      --line-strong: rgba(20, 20, 19, .24);
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      --max: 1120px;
       --nav-h: 68px;
       --ease: cubic-bezier(.2, .7, .2, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-color: #3e3834 var(--bg); }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-color: #c9c6bb var(--bg); }
     body {
       margin: 0;
       color: var(--ink);
@@ -95,7 +94,7 @@
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
-    ::selection { color: #151210; background: var(--coral-bright); }
+    ::selection { color: #fff; background: #4f6546; }
     a { color: inherit; }
     a, button { -webkit-tap-highlight-color: transparent; }
     img { display: block; max-width: 100%; }
@@ -103,40 +102,15 @@
     h1, h2, h3 { font-weight: 400; text-wrap: balance; }
     code, kbd { font-family: var(--mono); }
     :focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
-    .skip-link { position: fixed; top: -60px; left: 16px; z-index: 120; padding: 10px 14px; border-radius: 8px; color: #151210; background: var(--coral); font-weight: 500; text-decoration: none; }
+    .skip-link { position: fixed; top: -60px; left: 16px; z-index: 120; padding: 10px 14px; border-radius: 8px; color: #fff; background: var(--green); font-weight: 500; text-decoration: none; }
     .skip-link:focus { top: 16px; }
     .shell { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
-
-    /* Barra de progresso de leitura */
-    .scroll-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      width: 100%;
-      transform-origin: 0 50%;
-      transform: scaleX(0);
-      background: linear-gradient(90deg, var(--coral), var(--blossom), var(--green));
-      z-index: 60;
-      pointer-events: none;
-    }
-
-    /* Grain sutil */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      pointer-events: none;
-      opacity: .028;
-      background-image: radial-gradient(rgba(241, 239, 232, .8) .5px, transparent .5px);
-      background-size: 18px 18px;
-    }
 
     /* Navegação */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       border-bottom: 1px solid var(--line);
-      background: rgba(21, 21, 19, .86);
+      background: rgba(250, 249, 245, .94);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
     }
@@ -152,7 +126,7 @@
       font: 500 12px var(--mono);
       transition: transform .25s var(--ease), border-color .2s;
     }
-    .brand:hover .brand-mark { transform: rotate(-6deg); border-color: var(--coral); }
+    .brand:hover .brand-mark { border-color: var(--coral); }
     .brand-name span { color: var(--green); }
     .brand-sep { color: var(--muted-2); font: 400 13px var(--mono); }
     .brand-sub { color: var(--coral); font: 500 13px var(--mono); }
@@ -160,30 +134,16 @@
     .nav-links a { color: var(--muted); text-decoration: none; font: 500 13.5px var(--sans); transition: color .2s; }
     .nav-links a:hover, .nav-links a.is-active { color: var(--ink); }
     .nav-links a.is-active { text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 9px; }
-    .fx-toggle {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 11px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
-      font: 400 11.5px var(--mono);
-      cursor: pointer;
-      transition: border-color .2s, color .2s, background-color .2s;
-    }
-    .fx-toggle i { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 8px var(--coral); transition: opacity .2s, box-shadow .2s; }
-    .fx-toggle[aria-pressed="false"] i { background: var(--muted-2); box-shadow: none; }
-    .fx-toggle:hover { border-color: var(--line-coral); color: var(--ink); }
     .nav-links .nav-cta {
       display: inline-flex; align-items: center; gap: 7px;
       padding: 8px 13px;
       border: 1px solid var(--line-coral);
       border-radius: 8px;
       color: var(--ink);
-      background: rgba(224, 123, 90, .09);
+      background: transparent;
       transition: border-color .2s, background-color .2s, color .2s;
     }
-    .nav-links .nav-cta:hover { border-color: var(--coral); background: rgba(224, 123, 90, .18); color: #fff; }
+    .nav-links .nav-cta:hover { border-color: var(--coral); background: var(--green-soft); color: var(--green); }
     .menu-button { display: none; position: relative; width: 42px; height: 42px; margin-left: auto; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: transparent; cursor: pointer; }
     .menu-button span { position: absolute; left: 12px; right: 12px; height: 1.5px; border-radius: 2px; background: var(--coral); transition: transform .25s var(--ease); }
     .menu-button span:first-child { top: 15.5px; }
@@ -191,35 +151,7 @@
     .menu-button[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
     .menu-button[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
-    /* Hero com canvas de pétalas de silício e grade de circuito */
-    .hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      min-height: clamp(610px, calc(100svh - var(--nav-h) - 82px), 840px);
-      display: grid;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(640px 460px at 78% 42%, rgba(224, 123, 90, .16), transparent 68%),
-        radial-gradient(500px 380px at 66% 72%, rgba(232, 121, 169, .1), transparent 72%),
-        radial-gradient(560px 420px at 14% 20%, rgba(183, 200, 170, .06), transparent 70%),
-        linear-gradient(180deg, #121210 0%, var(--bg) 100%);
-    }
-    .hero-grid-bg {
-      position: absolute; inset: 0; z-index: -2;
-      background-image:
-        linear-gradient(rgba(224, 123, 90, .055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(224, 123, 90, .055) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 80% 75% at 62% 46%, #000 18%, transparent 78%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 62% 46%, #000 18%, transparent 78%);
-    }
-    #petal-canvas {
-      position: absolute; inset: 0; z-index: -1;
-      width: 100%; height: 100%;
-      pointer-events: none;
-    }
+    .hero { border-bottom: 1px solid var(--line); }
     .hero-layout {
       display: grid;
       grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
@@ -227,69 +159,16 @@
       align-items: center;
       padding: clamp(64px, 9vw, 96px) 0;
     }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 6px 12px;
-      margin-bottom: 24px;
-      border: 1px solid var(--line-coral);
-      border-radius: 999px;
-      background: rgba(224, 123, 90, .08);
-      color: var(--coral-bright);
-      font: 400 12.5px var(--mono);
-    }
-    .eyebrow .pulse {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--blossom);
-      box-shadow: 0 0 10px var(--blossom);
-      animation: pulse-dot 2.2s ease-in-out infinite;
-    }
-    @keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: .65; } }
-
-    .pixel-banner {
-      display: block;
-      margin: 0 0 18px;
-      font: 700 clamp(2rem, 5.2vw, 4.15rem)/1.02 var(--pixel);
-      letter-spacing: .015em;
-      color: var(--coral);
-      text-shadow:
-        2px 2px 0 #151513,
-        4px 4px 0 rgba(224, 123, 90, .42),
-        0 0 36px rgba(224, 123, 90, .28);
-      position: relative;
-    }
-    .pixel-banner span {
-      background: linear-gradient(100deg, #f3a483 0%, var(--coral) 45%, #e879a9 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: none;
-      filter: drop-shadow(3px 3px 0 rgba(224, 123, 90, .28)) drop-shadow(0 0 26px rgba(224, 123, 90, .2));
-    }
+    .eyebrow { margin-bottom: 20px; color: var(--green); font: 500 14px var(--sans); }
+    .product-name { margin: 0 0 14px; font: 400 clamp(2.8rem, 6.2vw, 5rem)/1.05 var(--serif); letter-spacing: -.022em; }
     .hero h1.subtitle {
-      font: 300 clamp(1.7rem, 3.2vw, 2.7rem)/1.14 var(--serif);
+      font: 400 clamp(1.7rem, 3.2vw, 2.7rem)/1.14 var(--serif);
       letter-spacing: -.025em;
       color: var(--ink);
       margin-bottom: 18px;
     }
-    .type-line {
-      min-height: 1.7em;
-      display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
-      margin-bottom: 22px;
-      color: var(--green);
-      font: 400 clamp(.9rem, 1.2vw, 1.02rem)/1.5 var(--mono);
-    }
-    .type-line .prompt { color: var(--coral); margin-right: 4px; }
-    .caret {
-      display: inline-block; width: .55em; height: 1.05em;
-      background: var(--coral-bright);
-      vertical-align: -2px;
-      animation: blink 1s steps(1) infinite;
-    }
     @keyframes blink { 50% { opacity: 0; } }
     .hero-copy { max-width: 36em; color: var(--ink-2); font-size: 1.02rem; line-height: 1.72; margin-bottom: 30px; }
-    .hero-hint { margin-top: 20px; color: var(--muted-2); font: 400 12px var(--mono); display: flex; align-items: center; gap: 8px; }
-    .hero-hint kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: 11px; }
-
     /* Emblema SVG animado da Flor de Silício */
     .emblem-wrap {
       position: relative;
@@ -301,22 +180,7 @@
       margin-inline: auto;
       user-select: none;
     }
-    .emblem-aura {
-      position: absolute; inset: 8%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(224, 123, 90, .28) 0%, rgba(232, 121, 169, .14) 40%, transparent 72%);
-      filter: blur(22px);
-      animation: aura-breathe 6s ease-in-out infinite;
-    }
-    @keyframes aura-breathe { 0%, 100% { transform: scale(.96); opacity: .75; } 50% { transform: scale(1.06); opacity: 1; } }
-    .emblem-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 20px 50px rgba(0, 0, 0, .45)); }
-    .ring-slow { transform-origin: 200px 200px; animation: spin 46s linear infinite; }
-    .ring-rev { transform-origin: 200px 200px; animation: spin 32s linear infinite reverse; }
-    .flower-breathe { transform-origin: 200px 200px; animation: flower-float 7s ease-in-out infinite; }
-    .die-pulse { animation: die-glow 3.4s ease-in-out infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes flower-float { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(4deg) scale(1.028); } }
-    @keyframes die-glow { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+    .emblem-svg { width: 100%; height: 100%; }
 
     .emblem-chip-label {
       position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%);
@@ -324,8 +188,7 @@
       padding: 6px 12px;
       border: 1px solid var(--line-strong);
       border-radius: 999px;
-      background: rgba(14, 14, 12, .85);
-      backdrop-filter: blur(10px);
+      background: var(--surface);
       color: var(--muted);
       font: 400 11.5px var(--mono);
       white-space: nowrap;
@@ -347,13 +210,12 @@
       transition: transform .18s var(--ease), background-color .2s, border-color .2s, color .2s, box-shadow .2s;
     }
     .button.primary {
-      color: #16100e;
-      border-color: var(--coral-bright);
-      background: linear-gradient(135deg, #f3a483, var(--coral));
-      box-shadow: 0 8px 28px rgba(224, 123, 90, .24);
+      color: #faf9f5;
+      border-color: #141413;
+      background: #141413;
     }
-    .button.primary:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(224, 123, 90, .36); }
-    .button.secondary { background: rgba(255, 255, 255, .035); }
+    .button.primary:hover { border-color: #3d3d3a; background: #3d3d3a; }
+    .button.secondary { background: transparent; }
     .button.secondary:hover { border-color: var(--coral); color: var(--coral-bright); }
     .arrow { display: inline-block; transition: transform .2s var(--ease); }
     .button:hover .arrow.out { transform: translate(2px, -2px); }
@@ -382,14 +244,19 @@
     .section { padding: clamp(72px, 10vw, 118px) 0; }
     .section + .section { border-top: 1px solid var(--line); }
     .section-head { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .72fr); gap: 48px; align-items: end; margin-bottom: 44px; }
-    .kicker { margin-bottom: 14px; color: var(--coral-bright); font: 400 13px var(--mono); display: flex; align-items: center; gap: 10px; }
-    .kicker::before { content: ""; width: 18px; height: 1px; background: currentColor; }
-    h2 { font: 300 clamp(2.1rem, 4.1vw, 3.45rem)/1.07 var(--serif); letter-spacing: -.03em; }
+    .kicker { margin-bottom: 14px; color: var(--green); font: 500 14px var(--sans); }
+    h2 { font: 400 clamp(2.1rem, 4.1vw, 3.45rem)/1.07 var(--serif); letter-spacing: -.018em; }
     .lead { color: var(--muted); font-size: .98rem; line-height: 1.72; }
 
-    /* Revelação ao rolar */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-    .reveal.in { opacity: 1; transform: none; }
+
+    .sim-shell, .install-card {
+      color-scheme: dark;
+      --ink: #f1efe8; --ink-2: #cfc9be; --muted: #b0ada4; --muted-2: #9a978d; --green: #b7c8aa;
+      --green-soft: rgba(183, 200, 170, .12); --line: rgba(241, 239, 232, .13); --line-strong: rgba(241, 239, 232, .24);
+      color: var(--ink);
+    }
+    .sim-shell { --coral: #e07b5a; --coral-bright: #f09574; --coral-soft: rgba(224, 123, 90, .12); --line-coral: rgba(224, 123, 90, .38); }
+    .install-card { --coral: #b7c8aa; --coral-bright: #b7c8aa; --coral-soft: rgba(183, 200, 170, .12); --line-coral: rgba(183, 200, 170, .4); }
 
     /* Simulador de Terminal */
     .sim-shell {
@@ -397,7 +264,7 @@
       border-radius: 16px;
       overflow: hidden;
       background: var(--term);
-      box-shadow: 0 32px 80px rgba(0, 0, 0, .48), 0 0 0 1px rgba(224, 123, 90, .08);
+      
     }
     .sim-top {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
@@ -432,11 +299,10 @@
       position: relative;
     }
     .sim-mini-logo {
-      font: 700 1.25rem/1 var(--pixel);
+      font: 700 1.25rem/1 var(--mono);
       color: var(--coral);
       margin-bottom: 6px;
       letter-spacing: .04em;
-      text-shadow: 2px 2px 0 rgba(224, 123, 90, .25);
     }
     .sim-sub { color: var(--muted-2); font-size: 12px; margin-bottom: 16px; }
     .sim-line { opacity: 0; transform: translateY(4px); transition: opacity .26s ease, transform .26s ease; white-space: pre-wrap; word-break: break-word; }
@@ -495,7 +361,7 @@
     }
     .sim-status .replay:hover { border-color: var(--coral); color: var(--coral-bright); }
 
-    /* Showcase da captura real com efeito tilt 3D */
+    /* Captura real do programa */
     .preview-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
@@ -503,24 +369,8 @@
       align-items: center;
       margin-top: 40px;
     }
-    .tilt-stage { perspective: 1200px; }
-    .tilt-card {
-      position: relative;
-      border: 1px solid var(--line-coral);
-      border-radius: 14px;
-      overflow: hidden;
-      background: #0a0a09;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, .52), 0 0 40px rgba(224, 123, 90, .09);
-      transform-style: preserve-3d;
-      transition: transform .18s ease-out;
-    }
-    .tilt-card img { width: 100%; height: auto; display: block; }
-    .tilt-sheen {
-      position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(240, 149, 116, .16), transparent 60%);
-      opacity: 0; transition: opacity .25s ease;
-    }
-    .tilt-card:hover .tilt-sheen { opacity: 1; }
+    .shot-card { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: #0a0a09; }
+    .shot-card img { width: 100%; height: auto; display: block; }
     .preview-notes { display: flex; flex-direction: column; gap: 16px; }
     .preview-note {
       padding: 18px 20px;
@@ -532,7 +382,7 @@
     .preview-note span { color: var(--muted); font-size: .9rem; line-height: 1.55; }
     .preview-note code { color: var(--coral-bright); font-size: .84em; }
 
-    /* Cards com efeito spotlight no cursor */
+    /* Cards */
     .spot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .spot-card {
       position: relative;
@@ -542,26 +392,6 @@
       background: var(--surface);
       overflow: hidden;
       transition: border-color .22s, transform .22s var(--ease);
-    }
-    .spot-card::before {
-      content: "";
-      position: absolute; inset: 0;
-      background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), rgba(224, 123, 90, .14), transparent 65%);
-      opacity: 0;
-      transition: opacity .25s ease;
-      pointer-events: none;
-    }
-    .spot-card:hover { border-color: var(--line-coral); transform: translateY(-2px); }
-    .spot-card:hover::before { opacity: 1; }
-    .spot-icon {
-      display: inline-grid; place-items: center;
-      width: 36px; height: 36px;
-      margin-bottom: 14px;
-      border: 1px solid var(--line-coral);
-      border-radius: 9px;
-      background: var(--coral-soft);
-      color: var(--coral-bright);
-      font: 500 15px var(--mono);
     }
     .spot-card h3 { font: 500 1.05rem/1.3 var(--sans); margin-bottom: 8px; color: var(--ink); }
     .spot-card p { color: var(--muted); font-size: .9rem; line-height: 1.6; }
@@ -577,7 +407,7 @@
       padding: 26px;
       border: 1px solid var(--line);
       border-radius: 16px;
-      background: linear-gradient(160deg, #1d1c19, #161613 72%);
+      background: var(--bg-raised);
     }
     .pg-label { color: var(--muted-2); font: 400 12px var(--mono); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
     .pg-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
@@ -595,12 +425,12 @@
     .pg-pill[aria-pressed="true"] { border-color: var(--coral); background: var(--coral-soft); color: var(--coral-bright); }
     .pg-pill[data-mode="SISTEMA"][aria-pressed="true"] { border-color: var(--blossom); background: var(--blossom-soft); color: var(--blossom); }
     .pg-pill[data-mode="PLANO"][aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); color: var(--green); }
-    .pg-desc { min-height: 92px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: rgba(0, 0, 0, .24); }
+    .pg-desc { min-height: 92px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
     .pg-desc strong { display: block; margin-bottom: 6px; font: 500 14.5px var(--mono); color: var(--ink); }
     .pg-desc p { color: var(--muted); font-size: .92rem; line-height: 1.6; }
     .meter-bars { display: flex; align-items: flex-end; gap: 6px; height: 42px; margin-top: 14px; }
-    .meter-bars i { flex: 1; border-radius: 3px 3px 0 0; background: #2a2926; transition: background-color .25s, box-shadow .25s; }
-    .meter-bars i.on { background: linear-gradient(180deg, var(--blossom), var(--coral)); box-shadow: 0 0 12px rgba(224, 123, 90, .35); }
+    .meter-bars i { flex: 1; border-radius: 3px 3px 0 0; background: #dcd9ce; transition: background-color .25s; }
+    .meter-bars i.on { background: var(--green); }
     .meter-bars i:nth-child(1) { height: 22%; }
     .meter-bars i:nth-child(2) { height: 34%; }
     .meter-bars i:nth-child(3) { height: 48%; }
@@ -637,14 +467,7 @@
       overflow: hidden;
       transition: border-color .2s, background-color .2s;
     }
-    .tool-chip::before {
-      content: "";
-      position: absolute; inset: 0;
-      background: radial-gradient(180px circle at var(--x, 50%) var(--y, 50%), rgba(232, 121, 169, .14), transparent 70%);
-      opacity: 0; transition: opacity .22s; pointer-events: none;
-    }
-    .tool-chip:hover { border-color: rgba(232, 121, 169, .45); background: var(--surface-hover); }
-    .tool-chip:hover::before { opacity: 1; }
+    .tool-chip:hover { border-color: var(--line-strong); background: var(--surface-hover); }
     .tool-chip code { color: var(--ink); font: 500 12.8px var(--mono); }
     .tool-chip small { color: var(--muted-2); font: 400 11.2px var(--mono); }
     .tool-chip[hidden] { display: none; }
@@ -654,12 +477,10 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: clamp(22px, 4vw, 38px);
-      background: radial-gradient(circle at 50% 0%, rgba(224, 123, 90, .09), transparent 62%), var(--bg-deep);
+      background: var(--bg-raised);
       overflow-x: auto;
     }
     .arch-svg { width: 100%; min-width: 720px; height: auto; display: block; }
-    .flow-dash { stroke-dasharray: 6 8; animation: dash-move 1.8s linear infinite; }
-    @keyframes dash-move { to { stroke-dashoffset: -28; } }
 
     /* Instalação com abas e botão copiar */
     .install-card {
@@ -672,7 +493,7 @@
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       padding: 12px 16px;
       border-bottom: 1px solid var(--line);
-      background: #171714;
+      background: #232320;
     }
     .install-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .itab {
@@ -690,7 +511,7 @@
       padding: 6px 12px;
       border: 1px solid var(--line-strong);
       border-radius: 7px;
-      background: rgba(255, 255, 255, .04);
+      background: rgba(255, 255, 255, .06);
       color: var(--ink);
       font: 400 12px var(--mono);
       cursor: pointer;
@@ -723,8 +544,8 @@
       border: 1px solid var(--line-strong);
       border-bottom-width: 2px;
       border-radius: 6px;
-      background: #141412;
-      color: var(--coral-bright);
+      background: var(--bg-raised);
+      color: var(--ink);
       font: 500 11.5px var(--mono);
       white-space: nowrap;
     }
@@ -733,9 +554,9 @@
     .caution-strip {
       margin-top: 26px;
       padding: 16px 20px;
-      border: 1px dashed rgba(234, 185, 117, .42);
+      border: 1px dashed rgba(128, 84, 10, .4);
       border-radius: 12px;
-      background: rgba(234, 185, 117, .05);
+      background: rgba(128, 84, 10, .05);
       color: var(--ink-2);
       font-size: .9rem;
       line-height: 1.6;
@@ -746,21 +567,12 @@
     .cta-box {
       position: relative; isolation: isolate; overflow: hidden;
       padding: clamp(38px, 6vw, 68px);
-      border: 1px solid var(--line-coral);
+      border: 1px solid var(--line);
       border-radius: 18px;
-      background:
-        radial-gradient(520px 300px at 86% 20%, rgba(224, 123, 90, .18), transparent 70%),
-        radial-gradient(400px 260px at 14% 90%, rgba(232, 121, 169, .12), transparent 70%),
-        linear-gradient(135deg, #211d1a, #171714 78%);
+      background: var(--bg-raised);
     }
     .cta-box h2 { max-width: 15em; margin-bottom: 14px; }
     .cta-box p { max-width: 38em; color: var(--muted); margin-bottom: 28px; line-height: 1.72; }
-    .cta-ghost {
-      position: absolute; right: 28px; bottom: -16px; z-index: -1;
-      font: 700 clamp(5rem, 11vw, 9rem)/1 var(--pixel);
-      color: rgba(224, 123, 90, .06);
-      pointer-events: none; user-select: none;
-    }
 
     /* Rodapé */
     .footer { border-top: 1px solid var(--line); color: var(--muted-2); font: 400 12.5px var(--mono); }
@@ -793,25 +605,20 @@
       }
       .nav-links.open { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s var(--ease); }
       .nav-links a { padding: 13px 12px; border-radius: 8px; font-size: 15px; }
-      .fx-toggle { align-self: flex-start; margin: 6px 12px; }
       .nav-links .nav-cta { justify-content: space-between; margin-top: 8px; padding: 13px 12px; }
       .spot-grid, .kbd-grid { grid-template-columns: 1fr; }
       .status-item { padding: 16px 14px; }
       .status-item:nth-child(odd) { padding-left: 0; }
-      .pixel-banner { font-size: clamp(1.55rem, 8.2vw, 2.3rem); }
-      .cta-ghost { display: none; }
       .actions .button { flex: 1 1 auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
       .sim-line { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
   <header class="topbar">
@@ -828,7 +635,6 @@
         <a href="#recursos">Recursos</a>
         <a href="#ferramentas">34 Tools</a>
         <a href="#instalar">Instalar</a>
-        <button class="fx-toggle" id="fx-toggle" type="button" aria-pressed="true" title="Ligar ou pausar partículas"><i></i><span>efeitos</span></button>
         <a class="nav-cta" href="https://github.com/1155dosilicon/siliconflower" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
@@ -836,49 +642,44 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <canvas id="petal-canvas" aria-hidden="true"></canvas>
       <div class="hero-layout shell">
         <div>
-          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> <span data-gh-release="1155dosilicon/siliconflower">v0.25.4</span> · Linux x86_64 · licença MIT</p>
-          <p class="pixel-banner" aria-label="SILICONFLOWER"><span>SILICONFLOWER</span></p>
+          <p class="eyebrow"><span data-gh-release="1155dosilicon/siliconflower">v0.26.0</span> · Linux e Windows x86_64 · licença MIT</p>
+          <p class="product-name">Siliconflower</p>
           <h1 class="subtitle">Um agente de IA no seu terminal.<br>Rápido, local e em um único binário.</h1>
-          <p class="type-line" aria-live="off"><span class="prompt">$</span><span id="typewriter">Tela cheia em Rust que não pisca</span><span class="caret" aria-hidden="true"></span></p>
           <p class="hero-copy">Combina uma interface TUI nativa em Rust com motor de raciocínio, <strong>34 ferramentas paralelas</strong>, diagnósticos automáticos de LSP, subagentes em background, cliente e servidor MCP e os modelos da <strong>Alibaba Cloud</strong> (Qwen, DeepSeek e GLM).</p>
           <div class="actions">
             <a class="button primary" href="#instalar">Instalar agora <span class="arrow down" aria-hidden="true">↓</span></a>
             <a class="button secondary" href="https://github.com/1155dosilicon/siliconflower/releases/latest" target="_blank" rel="noopener">Baixar release <span class="arrow out" aria-hidden="true">↗</span></a>
             <a class="button secondary" href="../">← Voltar ao portal</a>
           </div>
-          <p class="hero-hint">dica: clique nesta área para soltar pétalas de silício · <kbd>Shift+Tab</kbd> troca modo no app</p>
         </div>
 
         <div class="emblem-wrap" aria-hidden="true">
-          <div class="emblem-aura"></div>
           <svg class="emblem-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="petalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f3a483" stop-opacity=".95"/>
-                <stop offset="55%" stop-color="#e07b5a" stop-opacity=".75"/>
-                <stop offset="100%" stop-color="#e879a9" stop-opacity=".42"/>
+                <stop offset="0%" stop-color="#8da381" stop-opacity=".95"/>
+                <stop offset="55%" stop-color="#6d8562" stop-opacity=".75"/>
+                <stop offset="100%" stop-color="#a9b99f" stop-opacity=".42"/>
               </linearGradient>
               <linearGradient id="petalAlt" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#e879a9" stop-opacity=".85"/>
-                <stop offset="60%" stop-color="#e07b5a" stop-opacity=".45"/>
-                <stop offset="100%" stop-color="#b7c8aa" stop-opacity=".35"/>
+                <stop offset="0%" stop-color="#a9b99f" stop-opacity=".85"/>
+                <stop offset="60%" stop-color="#6d8562" stop-opacity=".45"/>
+                <stop offset="100%" stop-color="#4f6546" stop-opacity=".35"/>
               </linearGradient>
               <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#fff0e8"/>
-                <stop offset="45%" stop-color="#e07b5a"/>
-                <stop offset="100%" stop-color="#5c2824"/>
+                <stop offset="0%" stop-color="#e4ecdf"/>
+                <stop offset="45%" stop-color="#6d8562"/>
+                <stop offset="100%" stop-color="#2f3f29"/>
               </radialGradient>
             </defs>
 
             <!-- Anéis externos de silício -->
             <g class="ring-slow" fill="none">
-              <circle cx="200" cy="200" r="176" stroke="rgba(224,123,90,.24)" stroke-width="1" stroke-dasharray="6 10"/>
-              <circle cx="200" cy="200" r="154" stroke="rgba(241,239,232,.09)" stroke-width="1"/>
-              <g fill="#e07b5a" opacity=".65">
+              <circle cx="200" cy="200" r="176" stroke="rgba(79,101,70,.24)" stroke-width="1" stroke-dasharray="6 10"/>
+              <circle cx="200" cy="200" r="154" stroke="rgba(20,20,19,.09)" stroke-width="1"/>
+              <g fill="#6d8562" opacity=".65">
                 <circle cx="200" cy="24" r="3"/>
                 <circle cx="376" cy="200" r="3"/>
                 <circle cx="200" cy="376" r="3"/>
@@ -886,73 +687,73 @@
               </g>
             </g>
             <g class="ring-rev" fill="none">
-              <circle cx="200" cy="200" r="136" stroke="rgba(232,121,169,.22)" stroke-width="1" stroke-dasharray="2 8"/>
-              <polygon points="200,56 324,128 324,272 200,344 76,272 76,128" stroke="rgba(183,200,170,.16)" stroke-width="1"/>
+              <circle cx="200" cy="200" r="136" stroke="rgba(79,101,70,.22)" stroke-width="1" stroke-dasharray="2 8"/>
+              <polygon points="200,56 324,128 324,272 200,344 76,272 76,128" stroke="rgba(79,101,70,.16)" stroke-width="1"/>
             </g>
 
             <!-- Flor de silício (8 pétalas geométricas com trilhas PCB) -->
             <g class="flower-breathe">
               <!-- Camada de pétalas traseira (45°) -->
               <g transform="rotate(22.5 200 200)">
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(232,121,169,.5)" stroke-width="1"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(232,121,169,.5)" stroke-width="1" transform="rotate(45 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(232,121,169,.5)" stroke-width="1" transform="rotate(90 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(232,121,169,.5)" stroke-width="1" transform="rotate(135 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(232,121,169,.5)" stroke-width="1" transform="rotate(180 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(232,121,169,.5)" stroke-width="1" transform="rotate(225 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(232,121,169,.5)" stroke-width="1" transform="rotate(270 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(232,121,169,.5)" stroke-width="1" transform="rotate(315 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(45 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(90 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(135 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(180 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(225 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(270 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(315 200 200)"/>
               </g>
 
               <!-- Camada principal com trilhas de circuito -->
               <g id="main-petals">
                 <g transform="rotate(0 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#f09574" stroke-width="1.4"/>
-                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#f5d0c0" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
-                  <circle cx="200" cy="80" r="3" fill="#b7c8aa"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#4f6546" stroke-width="1.4"/>
+                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#4f6546" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
+                  <circle cx="200" cy="80" r="3" fill="#4f6546"/>
                 </g>
                 <g transform="rotate(45 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#e07b5a" stroke-width="1.2"/>
-                  <path d="M200 172 L200 94" stroke="#f5d0c0" stroke-opacity=".45" stroke-width="1" fill="none"/>
-                  <circle cx="200" cy="90" r="2.6" fill="#e879a9"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#6d8562" stroke-width="1.2"/>
+                  <path d="M200 172 L200 94" stroke="#4f6546" stroke-opacity=".45" stroke-width="1" fill="none"/>
+                  <circle cx="200" cy="90" r="2.6" fill="#a9b99f"/>
                 </g>
                 <g transform="rotate(90 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#f09574" stroke-width="1.4"/>
-                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#f5d0c0" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
-                  <circle cx="200" cy="80" r="3" fill="#b7c8aa"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#4f6546" stroke-width="1.4"/>
+                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#4f6546" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
+                  <circle cx="200" cy="80" r="3" fill="#4f6546"/>
                 </g>
                 <g transform="rotate(135 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#e07b5a" stroke-width="1.2"/>
-                  <path d="M200 172 L200 94" stroke="#f5d0c0" stroke-opacity=".45" stroke-width="1" fill="none"/>
-                  <circle cx="200" cy="90" r="2.6" fill="#e879a9"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#6d8562" stroke-width="1.2"/>
+                  <path d="M200 172 L200 94" stroke="#4f6546" stroke-opacity=".45" stroke-width="1" fill="none"/>
+                  <circle cx="200" cy="90" r="2.6" fill="#a9b99f"/>
                 </g>
                 <g transform="rotate(180 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#f09574" stroke-width="1.4"/>
-                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#f5d0c0" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
-                  <circle cx="200" cy="80" r="3" fill="#b7c8aa"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#4f6546" stroke-width="1.4"/>
+                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#4f6546" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
+                  <circle cx="200" cy="80" r="3" fill="#4f6546"/>
                 </g>
                 <g transform="rotate(225 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#e07b5a" stroke-width="1.2"/>
-                  <path d="M200 172 L200 94" stroke="#f5d0c0" stroke-opacity=".45" stroke-width="1" fill="none"/>
-                  <circle cx="200" cy="90" r="2.6" fill="#e879a9"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#6d8562" stroke-width="1.2"/>
+                  <path d="M200 172 L200 94" stroke="#4f6546" stroke-opacity=".45" stroke-width="1" fill="none"/>
+                  <circle cx="200" cy="90" r="2.6" fill="#a9b99f"/>
                 </g>
                 <g transform="rotate(270 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#f09574" stroke-width="1.4"/>
-                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#f5d0c0" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
-                  <circle cx="200" cy="80" r="3" fill="#b7c8aa"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#4f6546" stroke-width="1.4"/>
+                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#4f6546" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
+                  <circle cx="200" cy="80" r="3" fill="#4f6546"/>
                 </g>
                 <g transform="rotate(315 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#e07b5a" stroke-width="1.2"/>
-                  <path d="M200 172 L200 94" stroke="#f5d0c0" stroke-opacity=".45" stroke-width="1" fill="none"/>
-                  <circle cx="200" cy="90" r="2.6" fill="#e879a9"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#6d8562" stroke-width="1.2"/>
+                  <path d="M200 172 L200 94" stroke="#4f6546" stroke-opacity=".45" stroke-width="1" fill="none"/>
+                  <circle cx="200" cy="90" r="2.6" fill="#a9b99f"/>
                 </g>
               </g>
 
               <!-- Núcleo: die de silício -->
-              <rect x="164" y="164" width="72" height="72" rx="14" fill="#171412" stroke="#f09574" stroke-width="1.8"/>
+              <rect x="164" y="164" width="72" height="72" rx="14" fill="#171412" stroke="#4f6546" stroke-width="1.8"/>
               <rect x="174" y="174" width="52" height="52" rx="9" fill="url(#coreGrad)" class="die-pulse"/>
               <rect x="184" y="184" width="32" height="32" rx="5" fill="#151513" stroke="rgba(255,240,232,.55)" stroke-width="1"/>
-              <text x="200" y="205" text-anchor="middle" fill="#f3a483" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">&gt;_</text>
+              <text x="200" y="205" text-anchor="middle" fill="#dbe6d4" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">&gt;_</text>
             </g>
           </svg>
           <div class="emblem-chip-label"><b>qwen4-max</b> · deepseek · glm</div>
@@ -962,17 +763,17 @@
 
     <div class="status">
       <div class="status-grid shell">
-        <div class="status-item is-coral">
+        <div class="status-item">
           <span class="status-name">versão atual</span>
-          <strong class="status-value" data-gh-release="1155dosilicon/siliconflower">v0.25.4</strong>
+          <strong class="status-value" data-gh-release="1155dosilicon/siliconflower">v0.26.0</strong>
           <span class="status-sub">upgrade atômico SHA-256</span>
         </div>
-        <div class="status-item is-blossom">
+        <div class="status-item">
           <span class="status-name">ferramentas nativas</span>
           <strong class="status-value">34 tools</strong>
           <span class="status-sub">leitura em paralelo</span>
         </div>
-        <div class="status-item is-green">
+        <div class="status-item">
           <span class="status-name">provedores</span>
           <strong class="status-value">Alibaba Cloud</strong>
           <span class="status-sub">Qwen · DeepSeek · GLM</span>
@@ -987,15 +788,15 @@
 
     <!-- Simulador interativo + captura real -->
     <section class="section shell" id="terminal">
-      <header class="section-head reveal">
+      <header class="section-head">
         <div>
-          <p class="kicker">tela cheia em rust</p>
+          <p class="kicker">Tela cheia em rust</p>
           <h2>Veja o agente trabalhando no terminal.</h2>
         </div>
         <p class="lead">Redimensiona sem deixar resto, rola e copia com o mouse, cola imagem do clipboard e renderiza Markdown, código e diffs coloridos em tempo real. Clique nas abas abaixo para simular fluxos reais.</p>
       </header>
 
-      <div class="sim-shell reveal">
+      <div class="sim-shell">
         <div class="sim-top">
           <div class="sim-dots" aria-hidden="true"><i></i><i></i><i></i><span>siliconflower · ~/projeto</span></div>
           <div class="sim-tabs" role="tablist" aria-label="Cenários de simulação">
@@ -1016,11 +817,10 @@
         </div>
       </div>
 
-      <div class="preview-grid reveal">
-        <div class="tilt-stage">
-          <figure class="tilt-card" id="tilt-card">
+      <div class="preview-grid">
+        <div>
+          <figure class="shot-card">
             <img src="preview.png" alt="Captura real do Siliconflower no terminal mostrando logo em coral, diff colorido de src/preco.ts, resposta com código e tabela, e barra de status">
-            <div class="tilt-sheen" aria-hidden="true"></div>
           </figure>
         </div>
         <div class="preview-notes">
@@ -1042,42 +842,36 @@
 
     <!-- Recursos principais -->
     <section class="section shell" id="recursos">
-      <header class="section-head reveal">
+      <header class="section-head">
         <div>
-          <p class="kicker">por dentro do motor</p>
+          <p class="kicker">Por dentro do motor</p>
           <h2>Projetado para código real, não para demo.</h2>
         </div>
-        <p class="lead">Cada recurso nasceu do uso diário em projetos Rust, C e TypeScript no Linux — com foco em velocidade, segurança de edição e interoperabilidade.</p>
+        <p class="lead">Cada recurso nasceu do uso diário em projetos Rust, C e TypeScript, com foco em velocidade, segurança de edição e interoperabilidade.</p>
       </header>
 
-      <div class="spot-grid reveal" data-spotlight-group>
+      <div class="spot-grid">
         <article class="spot-card">
-          <div class="spot-icon">≈</div>
           <h3>Feito para Alibaba Cloud</h3>
           <p>Suporte nativo a Qwen, DeepSeek e GLM via Qwen Cloud, Token Plan ou API do Model Studio, com raciocínio, cache, imagem e vídeo. Troque na hora com <code>/model</code>.</p>
         </article>
         <article class="spot-card">
-          <div class="spot-icon">⇄</div>
           <h3>Cliente &amp; servidor MCP</h3>
           <p>Consome servidores MCP (stdio, HTTP e SSE, incluindo <code>.mcp.json</code>) e vira servidor com <code>siliconflower mcp</code> para colaborar com Claude Code e outros agentes.</p>
         </article>
         <article class="spot-card">
-          <div class="spot-icon">◈</div>
           <h3>Subagentes &amp; background</h3>
           <p>Delega pesquisa, planejamento, verificação e código em paralelo com <code>run_task</code> e recebe notificação assim que cada tarefa termina.</p>
         </article>
         <article class="spot-card">
-          <div class="spot-icon">⛨</div>
           <h3>Permissões &amp; rollback</h3>
           <p>Regras granulares <code>allow</code> / <code>ask</code> / <code>deny</code> por ferramenta, comando, caminho e MCP. Errou? <code>/diff</code> inspeciona e <code>/undo</code> desfaz o último turno.</p>
         </article>
         <article class="spot-card">
-          <div class="spot-icon">∞</div>
           <h3>Conversas longas sem perder fio</h3>
           <p>O histórico é resumido perto do limite de contexto com <code>/compact</code>, e você pode corrigir o rumo do agente digitando enquanto ele responde.</p>
         </article>
         <article class="spot-card">
-          <div class="spot-icon">¤</div>
           <h3>Custo transparente</h3>
           <p><code>/cost</code> acompanha tokens e custo estimado em dinheiro usando os preços que você configurar em <code>~/.siliconflower/config.json</code>.</p>
         </article>
@@ -1086,15 +880,15 @@
 
     <!-- Modos & Raciocínio interativo -->
     <section class="section shell" id="modos">
-      <header class="section-head reveal">
+      <header class="section-head">
         <div>
-          <p class="kicker">comportamento sob medida</p>
+          <p class="kicker">Comportamento sob medida</p>
           <h2>Três modos. Raciocínio ajustável na hora.</h2>
         </div>
         <p class="lead">Alterne rapidamente com <code>Shift+Tab</code> entre programar, administrar o sistema ou apenas planejar — e calibre o nível de raciocínio com <code>Ctrl+T</code>.</p>
       </header>
 
-      <div class="playground reveal">
+      <div class="playground">
         <div class="pg-box">
           <div class="pg-label"><span>modo de operação</span><span>atalho: Shift+Tab</span></div>
           <div class="pg-pills" role="group" aria-label="Escolher modo">
@@ -1126,63 +920,63 @@
       </div>
     </section>
 
-    <!-- Arquitetura animada -->
+    <!-- Arquitetura -->
     <section class="section shell" id="arquitetura">
-      <header class="section-head reveal">
+      <header class="section-head">
         <div>
-          <p class="kicker">arquitetura</p>
+          <p class="kicker">Arquitetura</p>
           <h2>Um fluxo enxuto entre Rust, motor e nuvem.</h2>
         </div>
-        <p class="lead">Na distribuição final tudo é empacotado num único executável Linux x86_64 — sem depender de Node.js, Bun ou toolchain Rust na máquina de destino.</p>
+        <p class="lead">Na distribuição final tudo é empacotado num único executável, para Linux ou Windows x86_64, sem depender de Node.js, Bun ou toolchain Rust na máquina de destino.</p>
       </header>
 
-      <div class="arch-wrap reveal">
+      <div class="arch-wrap">
         <svg class="arch-svg" viewBox="0 0 920 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxo de arquitetura do Siliconflower">
           <defs>
             <linearGradient id="boxLine" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#e07b5a"/>
-              <stop offset="100%" stop-color="#e879a9"/>
+              <stop offset="0%" stop-color="#4f6546"/>
+              <stop offset="100%" stop-color="#4f6546"/>
             </linearGradient>
           </defs>
           <!-- Conexões animadas -->
           <g fill="none" stroke-width="1.8">
-            <path d="M210 130 L310 130" stroke="#e07b5a" class="flow-dash"/>
-            <path d="M530 104 L640 62" stroke="#e879a9" class="flow-dash"/>
-            <path d="M530 130 L640 130" stroke="#b7c8aa" class="flow-dash"/>
-            <path d="M530 156 L640 198" stroke="#f0c078" class="flow-dash"/>
+            <path d="M210 130 L310 130" stroke="#4f6546"/>
+            <path d="M530 104 L640 62" stroke="#4f6546"/>
+            <path d="M530 130 L640 130" stroke="#4f6546"/>
+            <path d="M530 156 L640 198" stroke="#4f6546"/>
           </g>
           <!-- Nó 1: TUI Rust -->
           <g>
-            <rect x="20" y="76" width="190" height="108" rx="14" fill="#1b1a17" stroke="url(#boxLine)" stroke-width="1.5"/>
-            <text x="115" y="108" text-anchor="middle" fill="#e07b5a" font-family="IBM Plex Mono, monospace" font-size="11.5">TELA NATIVA</text>
-            <text x="115" y="132" text-anchor="middle" fill="#f1efe8" font-family="IBM Plex Sans, sans-serif" font-size="16" font-weight="600">Rust TUI</text>
-            <text x="115" y="156" text-anchor="middle" fill="#b0ada4" font-family="IBM Plex Mono, monospace" font-size="11">mouse · diff · imagem</text>
+            <rect x="20" y="76" width="190" height="108" rx="14" fill="#fffefb" stroke="url(#boxLine)" stroke-width="1.5"/>
+            <text x="115" y="108" text-anchor="middle" fill="#4f6546" font-family="JetBrains Mono, monospace" font-size="11.5">TELA NATIVA</text>
+            <text x="115" y="132" text-anchor="middle" fill="#141413" font-family="Inter, sans-serif" font-size="16" font-weight="600">Rust TUI</text>
+            <text x="115" y="156" text-anchor="middle" fill="#5e5d59" font-family="JetBrains Mono, monospace" font-size="11">mouse · diff · imagem</text>
           </g>
           <!-- Nó 2: Motor -->
           <g>
-            <rect x="310" y="64" width="220" height="132" rx="14" fill="#1f1c19" stroke="#f09574" stroke-width="1.8"/>
-            <text x="420" y="96" text-anchor="middle" fill="#f09574" font-family="IBM Plex Mono, monospace" font-size="11.5">ORQUESTRADOR</text>
-            <text x="420" y="122" text-anchor="middle" fill="#f1efe8" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600">Motor Siliconflower</text>
-            <text x="420" y="146" text-anchor="middle" fill="#b0ada4" font-family="IBM Plex Mono, monospace" font-size="11">hooks · permissões · undo</text>
-            <text x="420" y="168" text-anchor="middle" fill="#87847b" font-family="IBM Plex Mono, monospace" font-size="10.5">~/.siliconflower/ (0600)</text>
+            <rect x="310" y="64" width="220" height="132" rx="14" fill="#fffefb" stroke="#4f6546" stroke-width="1.8"/>
+            <text x="420" y="96" text-anchor="middle" fill="#4f6546" font-family="JetBrains Mono, monospace" font-size="11.5">ORQUESTRADOR</text>
+            <text x="420" y="122" text-anchor="middle" fill="#141413" font-family="Inter, sans-serif" font-size="17" font-weight="600">Motor Siliconflower</text>
+            <text x="420" y="146" text-anchor="middle" fill="#5e5d59" font-family="JetBrains Mono, monospace" font-size="11">hooks · permissões · undo</text>
+            <text x="420" y="168" text-anchor="middle" fill="#6b6a64" font-family="JetBrains Mono, monospace" font-size="10.5">~/.siliconflower/ (0600)</text>
           </g>
           <!-- Nó 3A: Alibaba Cloud -->
           <g>
-            <rect x="640" y="24" width="256" height="72" rx="12" fill="#1b181b" stroke="rgba(232,121,169,.55)" stroke-width="1.4"/>
-            <text x="768" y="54" text-anchor="middle" fill="#e879a9" font-family="IBM Plex Sans, sans-serif" font-size="14.5" font-weight="600">Alibaba Cloud API</text>
-            <text x="768" y="76" text-anchor="middle" fill="#b0ada4" font-family="IBM Plex Mono, monospace" font-size="11">Qwen · DeepSeek · GLM</text>
+            <rect x="640" y="24" width="256" height="72" rx="12" fill="#fffefb" stroke="rgba(79,101,70,.5)" stroke-width="1.4"/>
+            <text x="768" y="54" text-anchor="middle" fill="#4f6546" font-family="Inter, sans-serif" font-size="14.5" font-weight="600">Alibaba Cloud API</text>
+            <text x="768" y="76" text-anchor="middle" fill="#5e5d59" font-family="JetBrains Mono, monospace" font-size="11">Qwen · DeepSeek · GLM</text>
           </g>
           <!-- Nó 3B: 34 Tools + LSP -->
           <g>
-            <rect x="640" y="106" width="256" height="60" rx="12" fill="#191b18" stroke="rgba(183,200,170,.5)" stroke-width="1.4"/>
-            <text x="768" y="132" text-anchor="middle" fill="#b7c8aa" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">34 Tools + LSP + Worktrees</text>
-            <text x="768" y="151" text-anchor="middle" fill="#b0ada4" font-family="IBM Plex Mono, monospace" font-size="10.5">TS · Rust · C/C++ · Python · Go</text>
+            <rect x="640" y="106" width="256" height="60" rx="12" fill="#fffefb" stroke="rgba(79,101,70,.5)" stroke-width="1.4"/>
+            <text x="768" y="132" text-anchor="middle" fill="#4f6546" font-family="Inter, sans-serif" font-size="14" font-weight="600">34 Tools + LSP + Worktrees</text>
+            <text x="768" y="151" text-anchor="middle" fill="#5e5d59" font-family="JetBrains Mono, monospace" font-size="10.5">TS · Rust · C/C++ · Python · Go</text>
           </g>
           <!-- Nó 3C: Subagentes & MCP -->
           <g>
-            <rect x="640" y="176" width="256" height="64" rx="12" fill="#1d1b16" stroke="rgba(234,185,117,.5)" stroke-width="1.4"/>
-            <text x="768" y="203" text-anchor="middle" fill="#eab975" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Subagentes &amp; MCP</text>
-            <text x="768" y="223" text-anchor="middle" fill="#b0ada4" font-family="IBM Plex Mono, monospace" font-size="10.5">stdio · HTTP · SSE · Claude Code</text>
+            <rect x="640" y="176" width="256" height="64" rx="12" fill="#fffefb" stroke="rgba(79,101,70,.5)" stroke-width="1.4"/>
+            <text x="768" y="203" text-anchor="middle" fill="#4f6546" font-family="Inter, sans-serif" font-size="14" font-weight="600">Subagentes &amp; MCP</text>
+            <text x="768" y="223" text-anchor="middle" fill="#5e5d59" font-family="JetBrains Mono, monospace" font-size="10.5">stdio · HTTP · SSE · Claude Code</text>
           </g>
         </svg>
       </div>
@@ -1190,15 +984,15 @@
 
     <!-- Explorador das 34 ferramentas -->
     <section class="section shell" id="ferramentas">
-      <header class="section-head reveal">
+      <header class="section-head">
         <div>
-          <p class="kicker">arsenal nativo</p>
+          <p class="kicker">Arsenal nativo</p>
           <h2>Explore as 34 ferramentas integradas.</h2>
         </div>
         <p class="lead">Chamadas somente-leitura rodam em paralelo automaticamente. Filtre por categoria abaixo para ver tudo o que o agente sabe executar.</p>
       </header>
 
-      <div class="tool-filters reveal" role="tablist" aria-label="Filtrar ferramentas por categoria">
+      <div class="tool-filters" role="tablist" aria-label="Filtrar ferramentas por categoria">
         <button class="tfilter" type="button" role="tab" data-tcat="todas" aria-selected="true">todas<span></span></button>
         <button class="tfilter" type="button" role="tab" data-tcat="arquivos" aria-selected="false">arquivos<span></span></button>
         <button class="tfilter" type="button" role="tab" data-tcat="busca" aria-selected="false">busca<span></span></button>
@@ -1209,7 +1003,7 @@
         <button class="tfilter" type="button" role="tab" data-tcat="mcp" aria-selected="false">mcp sob demanda<span></span></button>
       </div>
 
-      <div class="tools-grid reveal" id="tools-grid" data-spotlight-group>
+      <div class="tools-grid" id="tools-grid">
         <!-- Arquivos (10) -->
         <div class="tool-chip" data-tcat="arquivos"><code>read_file</code><small>lê arquivo de texto</small></div>
         <div class="tool-chip" data-tcat="arquivos"><code>read_media</code><small>imagem e vídeo</small></div>
@@ -1256,18 +1050,19 @@
 
     <!-- Instalação -->
     <section class="section shell" id="instalar">
-      <header class="section-head reveal">
+      <header class="section-head">
         <div>
-          <p class="kicker">instalação rápida</p>
+          <p class="kicker">Instalação rápida</p>
           <h2>No seu terminal em menos de um minuto.</h2>
         </div>
-        <p class="lead">Baixe o binário Linux x86_64 pronto com verificação SHA-256 ou compile a partir do código-fonte com Bun e Rust.</p>
+        <p class="lead">Baixe o binário pronto para Linux ou Windows (x86_64), com verificação SHA-256, ou compile a partir do código-fonte com Bun e Rust.</p>
       </header>
 
-      <div class="install-card reveal">
+      <div class="install-card">
         <div class="install-bar">
           <div class="install-tabs" role="tablist" aria-label="Método de instalação">
             <button class="itab" type="button" role="tab" data-install="bin" aria-selected="true">Binário Linux x64</button>
+            <button class="itab" type="button" role="tab" data-install="win" aria-selected="false">Binário Windows x64</button>
             <button class="itab" type="button" role="tab" data-install="src" aria-selected="false">Código-fonte</button>
             <button class="itab" type="button" role="tab" data-install="mcp" aria-selected="false">Claude Code (MCP)</button>
           </div>
@@ -1282,14 +1077,26 @@
 <span class="p">$ </span>mv siliconflower-linux-x64 ~/.local/bin/siliconflower</pre>
           <p class="install-note">Para atualizar depois, basta rodar <code>siliconflower upgrade</code> (faz troca atômica com backup em <code>siliconflower.old</code> e confere o SHA-256).</p>
         </div>
+        <div class="install-pane" data-pane="win" hidden>
+          <pre id="cmd-win"><span class="c"># no PowerShell, sem administrador; os dois hashes precisam ser iguais</span>
+<span class="p">&gt; </span>$base = "https://github.com/1155dosilicon/siliconflower/releases/latest/download"
+<span class="p">&gt; </span>curl.exe -fLO "$base/siliconflower-windows-x64.exe" -fLO "$base/SHA256SUMS"
+<span class="p">&gt; </span>(Get-FileHash siliconflower-windows-x64.exe).Hash
+<span class="p">&gt; </span>Select-String windows SHA256SUMS
+<span class="p">&gt; </span>$dir = "$env:LOCALAPPDATA\Programs\siliconflower"
+<span class="p">&gt; </span>New-Item -ItemType Directory -Force $dir | Out-Null
+<span class="p">&gt; </span>Move-Item siliconflower-windows-x64.exe "$dir\siliconflower.exe"
+<span class="p">&gt; </span>[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$dir", "User")</pre>
+          <p class="install-note">Requer Windows 10 1809 ou mais novo. Abra outro terminal para o <code>PATH</code> novo valer. Diferenças entre os sistemas em <a href="https://github.com/1155dosilicon/siliconflower/blob/main/docs/PLATAFORMAS.md" target="_blank" rel="noopener">PLATAFORMAS.md</a>.</p>
+        </div>
         <div class="install-pane" data-pane="src" hidden>
           <pre id="cmd-src"><span class="c"># requer Bun &gt;= 1.3 e Rust &gt;= 1.88</span>
 <span class="p">$ </span>git clone https://github.com/1155dosilicon/siliconflower.git
 <span class="p">$ </span>cd siliconflower
 <span class="p">$ </span>bun install
-<span class="p">$ </span>bun run build            <span class="c"># gera dist/siliconflower</span>
-<span class="p">$ </span>npm run install:bin      <span class="c"># instala em ~/.local/bin/siliconflower</span></pre>
-          <p class="install-note">Use <code>SILICONFLOWER_SEM_TELA=1 bun run build</code> caso queira compilar sem a TUI em Rust.</p>
+<span class="p">$ </span>bun run build            <span class="c"># gera dist/siliconflower (.exe no Windows)</span>
+<span class="p">$ </span>npm run install:bin      <span class="c"># Linux: ~/.local/bin · Windows: %LOCALAPPDATA%\Programs\siliconflower</span></pre>
+          <p class="install-note">No Linux, use <code>SILICONFLOWER_SEM_TELA=1 bun run build</code> caso queira compilar sem a TUI em Rust.</p>
         </div>
         <div class="install-pane" data-pane="mcp" hidden>
           <pre id="cmd-mcp"><span class="c"># registra o Siliconflower como servidor MCP para o Claude Code</span>
@@ -1298,27 +1105,27 @@
         </div>
       </div>
 
-      <div class="caution-strip reveal">
-        <strong>Atenção de segurança:</strong> o agente não possui sandbox — comandos executam em <code>$SHELL</code> com seus privilégios. Revise as regras em <code>/permissions</code> e leia o <a href="https://github.com/1155dosilicon/siliconflower/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md ↗</a> antes de dar acesso irrestrito.
+      <div class="caution-strip">
+        <strong>Atenção de segurança:</strong> o agente não possui sandbox — comandos executam em <code>$SHELL</code> (no Windows, no PowerShell) com seus privilégios. Revise as regras em <code>/permissions</code> e leia o <a href="https://github.com/1155dosilicon/siliconflower/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md ↗</a> antes de dar acesso irrestrito.
       </div>
     </section>
 
     <!-- Atalhos -->
     <section class="section shell" id="atalhos">
-      <header class="section-head reveal">
+      <header class="section-head">
         <div>
-          <p class="kicker">fluidez no teclado</p>
+          <p class="kicker">Fluidez no teclado</p>
           <h2>Atalhos essenciais.</h2>
         </div>
         <p class="lead">Tudo acessível sem tirar as mãos do teclado — e com suporte completo a mouse para rolar, selecionar e colar imagens.</p>
       </header>
-      <div class="kbd-grid reveal">
-        <div class="kbd-item"><span>Enviar pedido / quebrar linha</span><span class="kbd-keys"><kbd>Enter</kbd> <kbd>Alt+Enter</kbd></span></div>
+      <div class="kbd-grid">
+        <div class="kbd-item"><span>Enviar pedido / quebrar linha</span><span class="kbd-keys"><kbd>Enter</kbd> <kbd>Ctrl+J</kbd></span></div>
         <div class="kbd-item"><span>Alternar modo (PROG / SISTEMA / PLANO)</span><span class="kbd-keys"><kbd>Shift+Tab</kbd></span></div>
         <div class="kbd-item"><span>Ajustar nível de raciocínio</span><span class="kbd-keys"><kbd>Ctrl+T</kbd></span></div>
         <div class="kbd-item"><span>Autocompletar comando / arquivo</span><span class="kbd-keys"><kbd>/</kbd> <kbd>@</kbd> <kbd>Tab</kbd></span></div>
         <div class="kbd-item"><span>Cancelar resposta em andamento</span><span class="kbd-keys"><kbd>Esc</kbd> <kbd>Ctrl+C</kbd></span></div>
-        <div class="kbd-item"><span>Colar texto ou imagem (via xclip)</span><span class="kbd-keys"><kbd>Ctrl+V</kbd></span></div>
+        <div class="kbd-item"><span>Colar texto ou imagem (Linux: requer xclip; imagem no Windows Terminal: Alt+V)</span><span class="kbd-keys"><kbd>Ctrl+V</kbd> <kbd>Alt+V</kbd></span></div>
         <div class="kbd-item"><span>Inspecionar diff / desfazer último turno</span><span class="kbd-keys"><kbd>/diff</kbd> <kbd>/undo</kbd></span></div>
         <div class="kbd-item"><span>Diagnóstico / custo / ajuda</span><span class="kbd-keys"><kbd>/doctor</kbd> <kbd>/cost</kbd> <kbd>/ajuda</kbd></span></div>
       </div>
@@ -1326,9 +1133,8 @@
 
     <!-- CTA final -->
     <section class="section shell">
-      <div class="cta-box reveal">
-        <span class="cta-ghost" aria-hidden="true">SF</span>
-        <p class="kicker">código aberto · mit</p>
+      <div class="cta-box">
+        <p class="kicker">Código aberto · mit</p>
         <h2>Pronto para florescer no seu terminal.</h2>
         <p>Código-fonte, changelog completo, guia de uso e releases verificadas por SHA-256 estão disponíveis no GitHub. Compatível também com <a href="https://github.com/1155dosilicon/anvil-unix" target="_blank" rel="noopener" style="color: var(--green); text-underline-offset: 3px;">anvil-unix</a> para adicionar 19 tools MCP de C/C++/Rust/LSP automaticamente.</p>
         <div class="actions">
@@ -1372,28 +1178,6 @@
         if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
       });
 
-      // Barra de progresso de leitura
-      const progress = document.getElementById('scroll-progress');
-      const onScroll = () => {
-        const max = document.documentElement.scrollHeight - innerHeight;
-        const pct = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-        progress.style.transform = `scaleX(${pct})`;
-      };
-      addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      // Scroll-reveal
-      if ('IntersectionObserver' in window && !reducedMotion) {
-        const ro = new IntersectionObserver(entries => {
-          entries.forEach(en => {
-            if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); }
-          });
-        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-        document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-      } else {
-        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-      }
-
       // Highlight da navegação
       const secMap = new Map();
       navLinks.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -1408,151 +1192,6 @@
           });
         }, { rootMargin: '-45% 0px -50% 0px' });
         secMap.forEach((_, sec) => spy.observe(sec));
-      }
-
-      // Typewriter no hero
-      const phrases = [
-        'Tela cheia em Rust que não pisca',
-        '34 ferramentas nativas em paralelo',
-        'Alibaba Cloud · Qwen · DeepSeek · GLM',
-        'Cliente & servidor MCP + LSP + subagentes'
-      ];
-      const twEl = document.getElementById('typewriter');
-      if (!reducedMotion && twEl) {
-        let pi = 0, ci = phrases[0].length, deleting = true;
-        const tick = () => {
-          const text = phrases[pi];
-          if (deleting) {
-            ci--;
-            twEl.textContent = text.slice(0, ci);
-            if (ci <= 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(tick, 280); return; }
-            setTimeout(tick, 26);
-          } else {
-            ci++;
-            twEl.textContent = text.slice(0, ci);
-            if (ci >= text.length) { deleting = true; setTimeout(tick, 2300); return; }
-            setTimeout(tick, 44);
-          }
-        };
-        setTimeout(tick, 2200);
-      }
-
-      // Canvas interativo de pétalas geométricas de silício
-      const canvas = document.getElementById('petal-canvas');
-      const hero = document.querySelector('.hero');
-      const fxToggle = document.getElementById('fx-toggle');
-      let fxEnabled = !reducedMotion;
-      fxToggle.setAttribute('aria-pressed', String(fxEnabled));
-
-      if (canvas && canvas.getContext) {
-        const ctx = canvas.getContext('2d');
-        const colors = ['#e07b5a', '#f09574', '#e879a9', '#b7c8aa'];
-        let w = 0, h = 0, raf = 0;
-        const petals = [];
-        const bursts = [];
-
-        const resize = () => {
-          const dpr = Math.min(devicePixelRatio || 1, 2);
-          w = hero.clientWidth; h = hero.clientHeight;
-          canvas.width = Math.max(1, Math.floor(w * dpr));
-          canvas.height = Math.max(1, Math.floor(h * dpr));
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        };
-        resize();
-        addEventListener('resize', resize);
-
-        const spawn = (randomY = false) => ({
-          x: Math.random() * w,
-          y: randomY ? Math.random() * h : -20,
-          s: 5 + Math.random() * 8,
-          vy: 0.35 + Math.random() * 0.65,
-          vx: (Math.random() - 0.5) * 0.45,
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.018,
-          sway: Math.random() * Math.PI * 2,
-          alpha: 0.16 + Math.random() * 0.28,
-          col: colors[Math.floor(Math.random() * colors.length)],
-          chip: Math.random() < 0.25
-        });
-        for (let i = 0; i < 28; i++) petals.push(spawn(true));
-
-        const drawPetal = (p, alpha) => {
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.globalAlpha = alpha;
-          ctx.strokeStyle = p.col;
-          ctx.fillStyle = p.col;
-          if (p.chip) {
-            ctx.lineWidth = 1;
-            ctx.strokeRect(-p.s * 0.5, -p.s * 0.5, p.s, p.s);
-            ctx.fillRect(-1.2, -1.2, 2.4, 2.4);
-          } else {
-            ctx.beginPath();
-            ctx.moveTo(0, -p.s);
-            ctx.quadraticCurveTo(p.s * 0.72, 0, 0, p.s);
-            ctx.quadraticCurveTo(-p.s * 0.72, 0, 0, -p.s);
-            ctx.fill();
-            ctx.globalAlpha = alpha * 0.7;
-            ctx.strokeStyle = '#fff3ed';
-            ctx.lineWidth = 0.6;
-            ctx.beginPath();
-            ctx.moveTo(0, -p.s * 0.6);
-            ctx.lineTo(0, p.s * 0.6);
-            ctx.stroke();
-          }
-          ctx.restore();
-        };
-
-        const loop = () => {
-          ctx.clearRect(0, 0, w, h);
-          if (!fxEnabled) { raf = 0; return; }
-          for (let i = 0; i < petals.length; i++) {
-            const p = petals[i];
-            p.sway += 0.015;
-            p.x += p.vx + Math.sin(p.sway) * 0.35;
-            p.y += p.vy;
-            p.rot += p.vr;
-            if (p.y > h + 24 || p.x < -30 || p.x > w + 30) petals[i] = spawn(false);
-            drawPetal(p, p.alpha);
-          }
-          for (let i = bursts.length - 1; i >= 0; i--) {
-            const b = bursts[i];
-            b.x += b.vx; b.y += b.vy; b.vy += 0.04; b.rot += b.vr; b.life -= 0.018;
-            if (b.life <= 0) { bursts.splice(i, 1); continue; }
-            drawPetal(b, b.life * 0.7);
-          }
-          raf = requestAnimationFrame(loop);
-        };
-        if (fxEnabled) raf = requestAnimationFrame(loop);
-
-        hero.addEventListener('click', e => {
-          if (!fxEnabled || e.target.closest('a, button')) return;
-          const r = hero.getBoundingClientRect();
-          const cx = e.clientX - r.left, cy = e.clientY - r.top;
-          for (let i = 0; i < 12; i++) {
-            const ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
-            const spd = 1.2 + Math.random() * 2.4;
-            bursts.push({
-              x: cx, y: cy,
-              vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd - 0.8,
-              s: 4 + Math.random() * 5,
-              rot: Math.random() * Math.PI,
-              vr: (Math.random() - 0.5) * 0.1,
-              life: 1,
-              col: colors[i % colors.length],
-              chip: i % 4 === 0
-            });
-          }
-        });
-
-        fxToggle.addEventListener('click', () => {
-          fxEnabled = !fxEnabled;
-          fxToggle.setAttribute('aria-pressed', String(fxEnabled));
-          if (fxEnabled && !raf) raf = requestAnimationFrame(loop);
-          if (!fxEnabled) ctx.clearRect(0, 0, w, h);
-        });
       }
 
       // Simulador de terminal interativo
@@ -1583,7 +1222,7 @@
           ]
         },
         mcp: {
-          model: 'deepseek-v3', reason: 'medium', mode: 'programação', tokens: '6.8K',
+          model: 'deepseek-v4-pro', reason: 'high', mode: 'programação', tokens: '6.8K',
           lines: [
             `<div class="sim-user">claude mcp add --scope user siliconflower -- siliconflower mcp</div>`,
             `<div class="sim-tool"><span class="tri">▸</span> <span class="name">mcp_server</span> <span class="arg">stdio JSON-RPC 2.0 pronto</span></div>`,
@@ -1592,7 +1231,7 @@
           ]
         },
         cli: {
-          model: 'glm-5', reason: 'low', mode: 'sistema', tokens: '1.9K',
+          model: 'glm-5.4', reason: 'low', mode: 'sistema', tokens: '1.9K',
           lines: [
             `<div class="sim-user">cat erro.log | siliconflower run --stdin --json -q "resuma a causa"</div>`,
             `<div class="sim-tool"><span class="tri">▸</span> <span class="name">run_headless</span> <span class="arg">mesmas ferramentas, skills e memória da TUI</span></div>`,
@@ -1630,35 +1269,10 @@
       document.getElementById('sim-replay').addEventListener('click', () => playScene(currentScene));
       playScene('diff');
 
-      // Efeito tilt 3D na captura real
-      const tilt = document.getElementById('tilt-card');
-      if (tilt && !reducedMotion) {
-        tilt.addEventListener('mousemove', e => {
-          const r = tilt.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-          tilt.style.transform = `rotateX(${(0.5 - py) * 7}deg) rotateY(${(px - 0.5) * 9}deg)`;
-          tilt.style.setProperty('--mx', `${px * 100}%`);
-          tilt.style.setProperty('--my', `${py * 100}%`);
-        });
-        tilt.addEventListener('mouseleave', () => { tilt.style.transform = 'none'; });
-      }
-
-      // Spotlight que segue o cursor nos cards
-      document.querySelectorAll('[data-spotlight-group]').forEach(group => {
-        group.addEventListener('mousemove', e => {
-          const card = e.target.closest('.spot-card, .tool-chip');
-          if (!card) return;
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--x', `${e.clientX - r.left}px`);
-          card.style.setProperty('--y', `${e.clientY - r.top}px`);
-        });
-      });
-
       // Playground de modos e raciocínio
       const modeData = {
         PROG: { title: 'Modo PROG — desenvolvimento', text: 'Edita arquivos, aplica patches, roda testes e acompanha diagnósticos LSP em tempo real com proteção contra sobrescrita externa.' },
-        SISTEMA: { title: 'Modo SISTEMA — administração Linux', text: 'Foco em serviços, logs, pacotes, arquivos de configuração e diagnósticos do sistema usando o shell com suas regras de permissão.' },
+        SISTEMA: { title: 'Modo SISTEMA — administração do sistema', text: 'Foco em serviços, logs, pacotes, arquivos de configuração e diagnósticos do sistema usando o shell com suas regras de permissão.' },
         PLANO: { title: 'Modo PLANO — exploração segura', text: 'Investiga o repositório, lê código, cria plano de execução estruturado e tira dúvidas antes de modificar qualquer arquivo.' }
       };
       const reasonData = {
@@ -1700,6 +1314,7 @@
       // Abas de instalação + copiar
       const copyTexts = {
         bin: `base=https://github.com/1155dosilicon/siliconflower/releases/latest/download\ncurl -fLO "$base/siliconflower-linux-x64" -fLO "$base/SHA256SUMS"\nsha256sum -c SHA256SUMS --ignore-missing\nchmod +x siliconflower-linux-x64\nmv siliconflower-linux-x64 ~/.local/bin/siliconflower`,
+        win: `$base = "https://github.com/1155dosilicon/siliconflower/releases/latest/download"\ncurl.exe -fLO "$base/siliconflower-windows-x64.exe" -fLO "$base/SHA256SUMS"\n(Get-FileHash siliconflower-windows-x64.exe).Hash\nSelect-String windows SHA256SUMS\n$dir = "$env:LOCALAPPDATA\\Programs\\siliconflower"\nNew-Item -ItemType Directory -Force $dir | Out-Null\nMove-Item siliconflower-windows-x64.exe "$dir\\siliconflower.exe"\n[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$dir", "User")`,
         src: `git clone https://github.com/1155dosilicon/siliconflower.git\ncd siliconflower\nbun install\nbun run build\nnpm run install:bin`,
         mcp: `claude mcp add --scope user siliconflower -- siliconflower mcp`
       };

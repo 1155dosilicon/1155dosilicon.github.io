@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anvil (anvil-win) — Toolchain offline e servidor MCP/LSP para agentes de IA no Windows</title>
-  <meta name="description" content="Anvil (anvil-win v0.7.2): canivete suíço portátil e 100% offline em Rust para agentes de IA no Windows 10/11 x86_64. Instala Clang/LLVM 23, Rust 1.100 (gnullvm/UCRT), CMake 4.5, Ninja 1.13, NASM 3.02 e LLDB do pendrive para o SSD sem admin, com servidor MCP de 20 tools e ponte LSP para clangd e rust-analyzer.">
-  <meta name="description" lang="en" content="Anvil (anvil-win v0.7.2): portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100 gnullvm/UCRT, CMake 4.5, Ninja 1.13, NASM 3.02, LLDB) and 20-tool JSON-RPC 2.0 MCP server with clangd and rust-analyzer LSP bridge for AI agents on Windows 10/11 x86_64.">
+  <meta name="description" content="Anvil (anvil-win v0.7.6): canivete suíço portátil e 100% offline em Rust para agentes de IA no Windows 10/11 x86_64. Instala Clang/LLVM 23, Rust 1.100 (gnullvm/UCRT), CMake 4.5, Ninja 1.13, NASM 3.02 e LLDB do pendrive para o SSD sem admin, com servidor MCP de 20 tools e ponte LSP para clangd e rust-analyzer.">
+  <meta name="description" lang="en" content="Anvil (anvil-win v0.7.6): portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100 gnullvm/UCRT, CMake 4.5, Ninja 1.13, NASM 3.02, LLDB) and 20-tool JSON-RPC 2.0 MCP server with clangd and rust-analyzer LSP bridge for AI agents on Windows 10/11 x86_64.">
   <meta name="author" content="1155dosilicon">
-  <meta name="theme-color" content="#151513">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="color-scheme" content="light">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://1155dosilicon.github.io/anvil.html">
   <link rel="alternate" type="text/plain" href="https://1155dosilicon.github.io/llms.txt" title="Documentação para LLMs">
@@ -19,11 +19,11 @@
   <meta property="og:title" content="Anvil (anvil-win) — Toolchain offline e MCP/LSP para agentes de IA">
   <meta property="og:description" content="Clang/LLVM 23, Rust 1.100, CMake, Ninja, LLDB, ponte LSP e 20 tools MCP num único anvil.exe portátil e sem admin para Windows x86_64.">
   <meta property="og:url" content="https://1155dosilicon.github.io/anvil.html">
-  <meta property="og:image" content="https://1155dosilicon.github.io/og-cover.jpg">
+  <meta property="og:image" content="https://1155dosilicon.github.io/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Anvil (anvil-win) — Toolchain offline e MCP/LSP para agentes de IA">
   <meta name="twitter:description" content="Portable offline C/C++/Rust toolchain and 20-tool MCP/LSP server for AI agents on Windows 10/11 x86_64.">
-  <meta name="twitter:image" content="https://1155dosilicon.github.io/og-cover.jpg">
+  <meta name="twitter:image" content="https://1155dosilicon.github.io/og-cover.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,7 +31,7 @@
     "name": "Anvil (anvil-win)",
     "url": "https://1155dosilicon.github.io/anvil.html",
     "codeRepository": "https://github.com/1155dosilicon/anvil-win",
-    "softwareVersion": "0.7.2",
+    "softwareVersion": "0.7.6",
     "license": "https://opensource.org/licenses/MIT",
     "operatingSystem": "Windows 10/11 x86_64",
     "programmingLanguage": ["Rust", "C", "C++"],
@@ -47,35 +47,36 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #151513;
-      --bg-raised: #191916;
-      --surface: #1c1c19;
-      --surface-hover: #21211d;
-      --term: #10100f;
-      --ink: #f1efe8;
-      --ink-2: #c9c6be;
-      --muted: #b0ada4;
-      --muted-2: #8b887f;
-      --green: #b7c8aa;
-      --green-soft: rgba(183, 200, 170, .1);
-      --line: rgba(241, 239, 232, .11);
-      --line-strong: rgba(241, 239, 232, .22);
-      --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
-      --sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "IBM Plex Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
-      --max: 1180px;
+      color-scheme: light;
+      --bg: #faf9f5;
+      --bg-raised: #f3f1ea;
+      --surface: #fffefb;
+      --surface-hover: #f6f4ed;
+      --term: #1a1a18;
+      --ink: #141413;
+      --ink-2: #3d3d3a;
+      --muted: #5e5d59;
+      --muted-2: #6b6a64;
+      /* Destaque unico: o verde da marca, escurecido para ter contraste no creme */
+      --green: #4f6546;
+      --green-soft: rgba(79, 101, 70, .09);
+      --line: rgba(20, 20, 19, .12);
+      --line-strong: rgba(20, 20, 19, .24);
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      --max: 1120px;
       --nav-h: 68px;
       --ease: cubic-bezier(.2, .7, .2, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-color: #3a3a35 var(--bg); }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-color: #c9c6bb var(--bg); }
     body { margin: 0; color: var(--ink); background: var(--bg); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
-    ::selection { color: #161713; background: var(--green); }
+    ::selection { color: #fff; background: #4f6546; }
     a { color: inherit; }
     a, button { -webkit-tap-highlight-color: transparent; }
     h1, h2, h3, h4, p, dl, dd, pre { margin: 0; }
@@ -83,22 +84,22 @@
     p, dd { text-wrap: pretty; }
     code { font-family: var(--mono); }
     :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
-    .skip-link { position: fixed; top: -60px; left: 16px; z-index: 100; padding: 10px 14px; border-radius: 8px; color: #161713; background: var(--green); font-weight: 500; text-decoration: none; }
+    .skip-link { position: fixed; top: -60px; left: 16px; z-index: 100; padding: 10px 14px; border-radius: 8px; color: #fff; background: var(--green); font-weight: 500; text-decoration: none; }
     .skip-link:focus { top: 16px; }
     .shell { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
 
     /* Navegação */
-    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(21, 21, 19, .9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(250, 249, 245, .94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
     .nav { min-height: var(--nav-h); display: flex; align-items: center; gap: 32px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font: 600 14px var(--sans); letter-spacing: .02em; }
     .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--green); background: var(--green-soft); font: 500 12px var(--mono); transition: border-color .2s; }
-    .brand:hover .brand-mark { border-color: rgba(183, 200, 170, .55); }
+    .brand:hover .brand-mark { border-color: rgba(79, 101, 70, .55); }
     .brand-name span { color: var(--green); }
     .nav-links { margin-left: auto; display: flex; align-items: center; gap: 26px; }
     .nav-links a { color: var(--muted); text-decoration: none; font: 500 14px var(--sans); transition: color .2s; }
     .nav-links a:hover, .nav-links a.is-active { color: var(--ink); }
     .nav-links a.is-active { text-decoration-line: underline; text-decoration-color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 10px; }
-    .nav-links .nav-cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: rgba(255, 255, 255, .035); transition: border-color .2s, color .2s; }
+    .nav-links .nav-cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: transparent; transition: border-color .2s, color .2s; }
     .nav-links .nav-cta:hover { border-color: var(--green); color: var(--green); }
     .menu-button { display: none; position: relative; width: 42px; height: 42px; margin-left: auto; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: transparent; cursor: pointer; }
     .menu-button span { position: absolute; left: 12px; right: 12px; height: 1.5px; border-radius: 2px; background: var(--green); transition: transform .25s var(--ease); }
@@ -108,22 +109,22 @@
     .menu-button[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
     /* Hero */
-    .hero { position: relative; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 75% 60% at 85% 20%, rgba(183, 200, 170, .08), transparent 65%); }
+    .hero { position: relative; border-bottom: 1px solid var(--line);  }
     .hero-inner { padding: clamp(64px, 9vw, 108px) 0 clamp(56px, 8vw, 88px); }
-    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; color: var(--green); font: 400 13px var(--mono); }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; color: var(--green); font: 500 14px var(--sans); }
     .eyebrow::before { width: 24px; height: 1px; content: ""; background: currentColor; }
-    h1 { font: 300 clamp(2.8rem, 6.2vw, 5.4rem)/1.02 var(--serif); letter-spacing: -.035em; }
+    h1 { font: 400 clamp(2.8rem, 6.2vw, 5.4rem)/1.02 var(--serif); letter-spacing: -.022em; }
     .h1-line { display: block; }
-    .h1-term { display: block; margin-top: .18em; color: var(--green); font-family: var(--mono); font-weight: 400; font-size: .56em; line-height: 1.2; letter-spacing: -.01em; }
+    .h1-term { display: block; margin-top: .18em; color: var(--green); font-size: .62em; line-height: 1.2; }
     .hero-copy { max-width: 44em; margin: 26px 0 32px; color: var(--ink-2); font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.7; }
     .hero-copy code { color: var(--ink); font-size: .92em; }
 
     /* Botões */
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); text-decoration: none; font: 500 14px var(--sans); transition: background-color .2s, border-color .2s, color .2s; }
-    .button.primary { color: #1a1b17; border-color: #e8e5dc; background: #e8e5dc; }
-    .button.primary:hover { border-color: var(--ink); background: var(--ink); }
-    .button.secondary { background: rgba(255, 255, 255, .035); }
+    .button.primary { color: #faf9f5; border-color: #141413; background: #141413; }
+    .button.primary:hover { border-color: #3d3d3a; background: #3d3d3a; }
+    .button.secondary { background: transparent; }
     .button.secondary:hover { border-color: var(--green); color: var(--green); }
     .arrow { display: inline-block; transition: transform .2s var(--ease); }
     .button:hover .arrow.out { transform: translate(2px, -2px); }
@@ -141,8 +142,8 @@
     .section { padding: clamp(68px, 9vw, 108px) 0; }
     .section + .section { border-top: 1px solid var(--line); }
     .section-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: end; margin-bottom: 42px; }
-    .kicker { margin-bottom: 16px; color: var(--green); font: 400 13px var(--mono); }
-    h2 { max-width: 16em; font: 300 clamp(2rem, 4vw, 3.25rem)/1.08 var(--serif); letter-spacing: -.03em; }
+    .kicker { margin-bottom: 16px; color: var(--green); font: 500 14px var(--sans); }
+    h2 { max-width: 16em; font: 400 clamp(2rem, 4vw, 3.25rem)/1.08 var(--serif); letter-spacing: -.018em; }
     .lead { max-width: 38em; color: var(--muted); font-size: 1rem; line-height: 1.75; }
     .lead code { color: var(--ink-2); font-size: .9em; }
 
@@ -164,17 +165,24 @@
     table { width: 100%; border-collapse: collapse; font-size: .92rem; }
     th, td { text-align: left; padding: 13px 22px; border-bottom: 1px solid var(--line); vertical-align: top; }
     tr:last-child td { border-bottom: 0; }
-    th { color: var(--muted-2); font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; background: rgba(0, 0, 0, .14); }
+    th { color: var(--muted-2); font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; background: var(--bg-raised); }
     td { color: var(--ink-2); line-height: 1.6; }
     td:first-child { white-space: nowrap; color: var(--ink); font-weight: 500; }
     td code { color: var(--green); font-size: .88em; }
     td a { color: var(--green); text-underline-offset: 3px; }
 
+    .term-card {
+      color-scheme: dark;
+      --ink: #f1efe8; --ink-2: #cfc9be; --muted: #b0ada4; --muted-2: #9a978d; --green: #b7c8aa;
+      --green-soft: rgba(183, 200, 170, .12); --line: rgba(241, 239, 232, .13); --line-strong: rgba(241, 239, 232, .24);
+      color: var(--ink);
+    }
+
     /* Blocos de comando */
     .term-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .term-card { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--term); }
-    .term-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #191916; }
-    .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3934; }
+    .term-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #232320; }
+    .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: #4a4943; }
     .term-bar span { margin-left: 8px; color: var(--muted-2); font: 400 11.5px var(--mono); }
     .term-body { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; }
     .term-step { display: flex; flex-direction: column; gap: 3px; }
@@ -247,12 +255,12 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-inner shell">
-        <p class="eyebrow">anvil-win · <span data-gh-release="1155dosilicon/anvil-win">v0.7.2</span> · licença MIT · Windows 10/11 x86_64</p>
+        <p class="eyebrow">anvil-win · <span data-gh-release="1155dosilicon/anvil-win">v0.7.6</span> · licença MIT · Windows 10/11 x86_64</p>
         <h1>
           <span class="h1-line">Toolchain offline.</span>
           <span class="h1-term">MCP + LSP nativos no Windows.</span>
         </h1>
-        <p class="hero-copy">Canivete suíço portátil e 100% offline em Rust para agentes de IA programarem em C, C++, Rust e Assembly sem Visual Studio Build Tools e sem administrador. Um único <code>anvil.exe</code> (~4–5 MB) instala os toolchains do pendrive para o SSD, cria shims multicall, configura os agentes e expõe 20 tools MCP + ponte LSP.</p>
+        <p class="hero-copy">Canivete suíço portátil e 100% offline em Rust para agentes de IA programarem em C, C++, Rust e Assembly sem Visual Studio Build Tools e sem administrador. Um único <code>anvil.exe</code> (~5 MB) instala os toolchains do pendrive para o SSD, cria shims multicall, configura os agentes e expõe 20 tools MCP + ponte LSP.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/1155dosilicon/anvil-win/releases/latest" target="_blank" rel="noopener">Baixar release <span class="arrow out" aria-hidden="true">↗</span></a>
           <a class="button secondary" href="https://github.com/1155dosilicon/anvil-win" target="_blank" rel="noopener">Ver código-fonte <span class="arrow out" aria-hidden="true">↗</span></a>
@@ -263,7 +271,7 @@
 
     <div class="status">
       <div class="status-grid shell">
-        <div class="status-item"><span class="status-name">versão atual</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-win">v0.7.2</strong></div>
+        <div class="status-item"><span class="status-name">versão atual</span><strong class="status-value" data-gh-release="1155dosilicon/anvil-win">v0.7.6</strong></div>
         <div class="status-item"><span class="status-name">servidor mcp</span><strong class="status-value">20 tools</strong></div>
         <div class="status-item"><span class="status-name">agentes suportados</span><strong class="status-value">9+</strong></div>
         <div class="status-item"><span class="status-name">smoke-tests</span><strong class="status-value">7 cenários</strong></div>
@@ -273,7 +281,7 @@
     <section class="section shell" id="toolchains">
       <header class="section-head">
         <div>
-          <p class="kicker"># stack nativa</p>
+          <p class="kicker">Stack nativa</p>
           <h2>Toolchains unificados e shims sem admin.</h2>
         </div>
         <p class="lead">C, C++ e Rust compartilham a mesma biblioteca C (<code>UCRT</code>) no Windows. Executáveis e DLLs saem standalone por padrão, sem depender de <code>libc++.dll</code> ou Visual Studio Build Tools.</p>
@@ -313,7 +321,7 @@
     <section class="section shell" id="mcp">
       <header class="section-head">
         <div>
-          <p class="kicker"># anvil mcp</p>
+          <p class="kicker">Servidor MCP</p>
           <h2>20 tools MCP e ponte LSP embutida.</h2>
         </div>
         <p class="lead">JSON-RPC 2.0 sobre <code>stdio</code> com execução paralela de até 8 chamadas read-only, barreira FIFO para escritas/builds, validação estrita de schema e coordenadas <strong>1-based</strong> com caminhos absolutos. <a href="https://github.com/1155dosilicon/anvil-win/blob/main/crates/anvil-mcp/src/tools.rs" target="_blank" rel="noopener">Ver schema completo ↗</a></p>
@@ -327,7 +335,7 @@
         <table>
           <thead><tr><th>Tool</th><th>Função</th></tr></thead>
           <tbody>
-            <tr><td><code>rust_cargo</code></td><td><code>check</code>, <code>build</code>, <code>test</code>, <code>clippy</code>, <code>clippy_fix</code>, <code>doc --no-deps</code>, <code>fmt_check</code>, <code>fmt</code> e <code>cached_crates</code> com erros priorizados e falhas estruturadas.</td></tr>
+            <tr><td><code>rust_cargo</code></td><td><code>check</code>, <code>build</code>, <code>test</code>, <code>clippy</code>, <code>clippy_fix</code>, <code>doc --no-deps</code>, <code>fmt_check</code>, <code>fmt</code>, <code>clean</code> e <code>cached_crates</code> com erros priorizados e falhas estruturadas.</td></tr>
             <tr><td><code>cc_build</code></td><td>Compila via CMake + Ninja (emite <code>compile_commands.json</code>), <code>Makefile</code> ou <code>files</code> direto com Clang/NASM, sanitizers (<code>address</code>, <code>undefined</code>) e diagnósticos de linker.</td></tr>
             <tr><td><code>cc_test</code></td><td>Compila o projeto CMake (reaproveitando cache) e executa CTest (<code>--output-on-failure</code>) com falhas estruturadas em <code>tests</code>.</td></tr>
             <tr><td><code>cc_lint</code></td><td>Roda <code>clang-tidy</code> com <code>mode</code> obrigatório (<code>check</code> ou <code>fix</code>); usa perfil padrão do Anvil se não houver <code>.clang-tidy</code> e devolve diagnósticos compactos sem notas duplicadas.</td></tr>
@@ -379,7 +387,7 @@
     <section class="section shell" id="agentes">
       <header class="section-head">
         <div>
-          <p class="kicker"># anvil agents setup</p>
+          <p class="kicker">Agentes</p>
           <h2>Auto-configuração segura de agentes.</h2>
         </div>
         <p class="lead">Registra o servidor <code>anvil mcp</code> com caminho absoluto e instala as 5 skills no formato nativo de cada cliente, preservando comentários, chaves e outros MCPs.</p>
@@ -411,7 +419,7 @@
     <section class="section shell" id="uso">
       <header class="section-head">
         <div>
-          <p class="kicker"># fluxo completo</p>
+          <p class="kicker">Fluxo completo</p>
           <h2>Do pendrive ao código em minutos.</h2>
         </div>
         <p class="lead">Monte o pendrive uma vez em uma máquina com internet e leve tudo para qualquer PC Windows 10/11 x64 offline. Para Linux/Unix nativo, veja o irmão <a href="https://github.com/1155dosilicon/anvil-unix" target="_blank" rel="noopener">anvil-unix ↗</a>.</p>

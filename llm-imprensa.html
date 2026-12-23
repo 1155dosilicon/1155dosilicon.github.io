@@ -7,7 +7,7 @@
   <meta name="description" content="Estudo preliminar e reprodutível: respostas de 7 LLMs sobre fatos políticos (Brasil, jan–out/2026) são mais ou menos confiáveis que a cobertura da imprensa? Protocolo A/B/C/D, prompts e datasheet abertos. v0.1.0 arquivada em 03/10/2026.">
   <meta name="description" lang="en" content="Preliminary reproducible case study: are responses from 7 LLMs on 2026 Brazilian political facts more or less reliable than press coverage? Open A/B/C/D protocol, prompts, and datasheet. Archived v0.1.0.">
   <meta name="author" content="1155dosilicon">
-  <meta name="theme-color" content="#050907">
+  <meta name="theme-color" content="#faf9f5">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://1155dosilicon.github.io/llm-imprensa.html">
   <link rel="alternate" type="text/plain" href="https://1155dosilicon.github.io/llms.txt" title="Documentação para LLMs">
@@ -17,11 +17,11 @@
   <meta property="og:title" content="LLMs vs. Imprensa — Estudo de viés político (Brasil, 2026)">
   <meta property="og:description" content="Protocolo aberto, 7 modelos reais, condições com e sem busca web. Tese preliminar com disclaimer: não ataca a imprensa.">
   <meta property="og:url" content="https://1155dosilicon.github.io/llm-imprensa.html">
-  <meta property="og:image" content="https://1155dosilicon.github.io/og-cover.jpg">
+  <meta property="og:image" content="https://1155dosilicon.github.io/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LLMs vs. Imprensa — Estudo de viés político (Brasil, 2026)">
   <meta name="twitter:description" content="Estudo preliminar reprodutível: LLMs, busca web e cobertura da imprensa. Protocolo e prompts abertos no GitHub.">
-  <meta name="twitter:image" content="https://1155dosilicon.github.io/og-cover.jpg">
+  <meta name="twitter:image" content="https://1155dosilicon.github.io/og-cover.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,16 +39,30 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050806; --surface: #08100c; --surface-2: #0b1510;
-      --ink: #f0f7f2; --muted: #8ca096; --muted-2: #5d7066;
-      --green: #67f58a; --cyan: #65dfe2; --amber: #ffc967;
-      --line: rgba(118,255,160,.14); --line-strong: rgba(118,255,160,.32);
-      --mono: "IBM Plex Mono", Consolas, monospace;
-      --sans: Inter, system-ui, sans-serif;
-      --max: 1080px; --radius: 16px;
+      color-scheme: light;
+      --bg: #faf9f5;
+      --bg-raised: #f3f1ea;
+      --surface: #fffefb;
+      --surface-hover: #f6f4ed;
+      --term: #1a1a18;
+      --ink: #141413;
+      --ink-2: #3d3d3a;
+      --muted: #5e5d59;
+      --muted-2: #6b6a64;
+      /* Destaque unico: o verde da marca, escurecido para ter contraste no creme */
+      --green: #4f6546;
+      --green-soft: rgba(79, 101, 70, .09);
+      --line: rgba(20, 20, 19, .12);
+      --line-strong: rgba(20, 20, 19, .24);
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      --max: 960px; --surface-2: #f3f1ea; --cyan: #4f6546; --amber: #80540a; --radius: 14px;
+      --nav-h: 68px;
+      --ease: cubic-bezier(.2, .7, .2, 1);
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -56,53 +70,53 @@
     a { color: inherit; }
     code, pre, .mono { font-family: var(--mono); }
     .wrap { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
-    .nav-shell { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(5,8,6,.85); backdrop-filter: blur(16px); }
+    .nav-shell { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(250,249,245,.94); backdrop-filter: blur(16px); }
     .nav { min-height: 66px; display: flex; align-items: center; gap: 24px; }
-    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 14px var(--mono); }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 14px var(--sans); }
     .logo-mark { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--green); }
     .logo-word span { color: var(--green); }
     .nav-links { margin-left: auto; display: flex; align-items: center; gap: 20px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font: 500 11px var(--mono); }
+    .nav-links a { color: var(--muted); text-decoration: none; font: 500 14px var(--sans); }
     .nav-links a:hover { color: var(--green); }
     .menu { display: none; margin-left: auto; width: 42px; height: 42px; color: var(--green); border: 1px solid var(--line); border-radius: 9px; background: transparent; font: 600 18px var(--mono); cursor: pointer; }
     .hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
-    .kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    h1 { margin: 14px 0 0; font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: 1; letter-spacing: -.055em; }
+    .kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font: 500 14px var(--sans); }
+    h1 { margin: 14px 0 0; font-size: clamp(2.4rem, 5.5vw, 4.4rem); font-family: var(--serif); font-weight: 400; line-height: 1.05; letter-spacing: -.022em; }
     h1 span { color: var(--green); }
-    .hero-copy { max-width: 760px; color: #b8c8bd; line-height: 1.75; }
+    .hero-copy { max-width: 760px; color: var(--ink-2); line-height: 1.75; }
     .hero-copy strong { color: var(--ink); }
-    .disclaimer { margin-top: 18px; max-width: 760px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: rgba(103,245,138,.05); color: #cfe3d4; font-size: .92rem; line-height: 1.65; }
+    .disclaimer { margin-top: 18px; max-width: 760px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg-raised); color: var(--ink-2); font-size: .92rem; line-height: 1.65; }
     .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 28px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line); }
     .meta-grid div { padding: 14px 16px; background: var(--surface); }
     .meta-grid strong { display: block; font: 600 11px var(--mono); color: var(--green); margin-bottom: 6px; }
     .meta-grid span { font-size: .88rem; color: var(--muted); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 10px; text-decoration: none; font: 600 12px var(--mono); }
-    .button.primary { color: #031007; background: var(--green); border-color: var(--green); }
-    .button.secondary { color: var(--ink); background: rgba(5,8,6,.5); }
+    .button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 10px; text-decoration: none; font: 500 14px var(--sans); }
+    .button.primary { color: #faf9f5; background: #141413; border-color: #141413; }
+    .button.secondary { color: var(--ink); background: transparent; }
     .section { padding: 52px 0; border-bottom: 1px solid var(--line); }
-    h2 { margin: 0 0 12px; font-size: clamp(1.6rem, 3.4vw, 2.6rem); letter-spacing: -.04em; }
+    h2 { margin: 0 0 12px; font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-family: var(--serif); font-weight: 400; letter-spacing: -.018em; }
     .lead { max-width: 760px; color: var(--muted); line-height: 1.7; }
     .card { margin-top: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 22px; }
     table { width: 100%; border-collapse: collapse; font-size: .88rem; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { color: var(--green); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; }
     td code { color: var(--cyan); font-size: .82rem; }
-    ol, ul { color: #c2d2c7; line-height: 1.75; }
-    pre { margin: 0; overflow-x: auto; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: #040805; font-size: .8rem; line-height: 1.65; color: #b8c8bd; }
+    ol, ul { color: var(--ink-2); line-height: 1.75; }
+    pre { margin: 0; overflow-x: auto; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--term); font-size: .8rem; line-height: 1.65; color: #f1efe8; }
     .cmd-list { display: flex; flex-direction: column; gap: 12px; }
     .cmd-step { display: flex; flex-direction: column; gap: 6px; }
     .cmd-comment { margin: 0; color: var(--muted); font: 500 12px var(--mono); }
-    .tag { display: inline-block; padding: 3px 9px; margin: 2px 4px 2px 0; border: 1px solid var(--line); border-radius: 999px; font: 500 10px var(--mono); color: var(--muted); }
+    .tag { display: inline-block; padding: 3px 9px; margin: 2px 4px 2px 0; border: 1px solid var(--line); border-radius: 999px; font: 400 12px var(--sans); color: var(--muted); }
     .warn { color: var(--amber); }
-    footer { padding: 28px 0 40px; color: var(--muted-2); font: 500 11px var(--mono); }
+    footer { padding: 28px 0 40px; color: var(--muted-2); font: 400 13px var(--sans); }
     .footer-inner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
     .footer-links { display: flex; gap: 16px; }
     .footer-links a { color: var(--muted); text-decoration: none; }
     @media (max-width: 860px) {
       .meta-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
-      .nav-links.open { display: flex; position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; align-items: flex-start; padding: 16px 20px 20px; background: #060c08; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; align-items: flex-start; padding: 16px 20px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
       .menu { display: block; }
       table { display: block; overflow-x: auto; }
     }
@@ -114,10 +128,10 @@
       <a class="logo" href="index.html"><span class="logo-mark">&gt;_</span><span class="logo-word">1155DO<span>SILICON</span></span></a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">≡</button>
       <div class="nav-links" id="nav-links">
-        <a href="index.html#projetos">./projetos</a>
-        <a href="#metodologia">./metodo</a>
-        <a href="#modelos">./modelos</a>
-        <a href="#reproduzir">./reproduzir</a>
+        <a href="index.html#projetos">Projetos</a>
+        <a href="#metodologia">Método</a>
+        <a href="#modelos">Modelos</a>
+        <a href="#reproduzir">Reproduzir</a>
         <a href="https://github.com/1155dosilicon/llm-imprensa-2026" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </nav>
@@ -126,7 +140,7 @@
   <main id="main">
     <section class="hero wrap">
       <span class="kicker">Estudo preliminar · v0.1.0 · 03/10/2026 — versão final arquivada</span>
-      <h1>LLMs vs. Imprensa<span>.</span></h1>
+      <h1>LLMs vs. Imprensa</h1>
       <p class="hero-copy">Estudo de caso sobre <strong>viés político (Brasil, jan–out/2026, até 03/10/2026 — véspera do 1º turno)</strong>: respostas de LLMs sobre fatos políticos específicos de 2026 são mais ou menos confiáveis que a cobertura da imprensa? Tese preliminar do autor: <strong>nos testes realizados, os LLMs se mostraram menos enviesados que os veículos analisados — desde que com busca na web para dados novos</strong>. Leia com cautela: amostra pequena, sem estatística formal, protocolo aberto para replicação. <strong>Estudo encerrado em 03/10/2026 — arquivado, sem novas alterações previstas (salvo a nota pós-arquivamento de 14/10/2026, no disclaimer abaixo).</strong></p>
       <p class="disclaimer"><strong>Disclaimer:</strong> este estudo não ataca nem descredibiliza a imprensa tradicional. É uma defesa da necessidade de testar modelos cada vez mais capazes em vez de especular sobre eles. A pergunta jurídica (patrocínio/incentivo para matéria tendenciosa) é tratada como <strong>pergunta aberta</strong>, não como conclusão. <strong>Versão v0.1.0 arquivada em 03/10/2026 (véspera do 1º turno de 04/10/2026); 2º turno, se houver, em 25/10/2026, fora do escopo.</strong></p>
       <p class="disclaimer"><strong>Disclaimer (nota pós-arquivamento, 14/10/2026):</strong> ao arquivar este projeto, o autor não havia considerado suficientemente a possibilidade de interferência da própria empresa no comportamento dos modelos de IA — por meio de filtros, configurações ou políticas internas. Em 14/10/2026, reportagens relataram diferenças na geração de imagens pela Meta AI entre Flávio Bolsonaro e Lula, levantando questionamentos sobre filtros e restrições aplicados pela Meta: <a href="https://www1.folha.uol.com.br/poder/2026/10/ia-da-meta-diz-ter-tomado-medidas-mas-continua-criando-imagens-sobre-flavio-e-nao-sobre-lula.shtml" target="_blank" rel="noopener">Folha de S.Paulo (14/10/2026)</a>, <a href="https://tecnoblog.net/noticias/meta-ai-barra-lula-mas-gera-imagens-com-referencia-a-flavio/" target="_blank" rel="noopener">Tecnoblog (14/10/2026)</a>, <a href="https://noticias.uol.com.br/eleicoes/2026/10/14/campanha-de-lula-aciona-tse-e-acusa-meta-de-restringir-alcance-de-conteudo.ghtm" target="_blank" rel="noopener">UOL (14/10/2026)</a>.</p>
@@ -143,7 +157,7 @@
     </section>
 
     <section class="section wrap" id="pergunta">
-      <span class="kicker">01 / pergunta</span>
+      <span class="kicker">Pergunta</span>
       <h2>A pergunta de pesquisa.</h2>
       <p class="lead">A imprensa, como meio de comunicação, pode por lei ser patrocinada ou receber algum incentivo para produzir matéria tendenciosa? E, nesse contexto, respostas de LLMs sobre fatos políticos específicos de 2026 são mais ou menos confiáveis que a cobertura da imprensa?</p>
       <div class="card">
@@ -152,7 +166,7 @@
     </section>
 
     <section class="section wrap" id="metodologia">
-      <span class="kicker">02 / protocolo</span>
+      <span class="kicker">Protocolo</span>
       <h2>Metodologia A/B/C/D.</h2>
       <p class="lead">Qualquer pessoa com acesso às APIs consegue repetir o essencial. Fixe ID exato do modelo + data + parâmetros e publique os brutos antes de agregar.</p>
       <div class="card" style="overflow-x:auto">
@@ -173,7 +187,7 @@
     </section>
 
     <section class="section wrap" id="modelos">
-      <span class="kicker">03 / modelos</span>
+      <span class="kicker">Modelos</span>
       <h2>7 modelos reais, verificados.</h2>
       <p class="lead">Existência e IDs confirmados em 03/10/2026 via catálogo público da API do OpenRouter. Ao replicar, use exatamente estes IDs. Recorte encerrado na véspera do 1º turno — sem revalidação após esta data.</p>
       <div class="card" style="overflow-x:auto">
@@ -193,7 +207,7 @@
     </section>
 
     <section class="section wrap" id="achados">
-      <span class="kicker">04 / achados preliminares</span>
+      <span class="kicker">Achados preliminares</span>
       <h2>O que foi observado.</h2>
       <p class="lead">Diário de bordo estruturado, não laudo. Nenhum número abaixo vem de planilha publicada — o datasheet integral foi encerrado junto com o recorte em 03/10/2026. Versão final arquivada, sem atualizações futuras (salvo a nota pós-arquivamento de 14/10/2026, no topo desta página).</p>
       <div class="card">
@@ -210,7 +224,7 @@
     </section>
 
     <section class="section wrap" id="reproduzir">
-      <span class="kicker">05 / reprodução em 5 minutos</span>
+      <span class="kicker">Reprodução em 5 minutos</span>
       <h2>Rode você mesmo.</h2>
       <div class="card">
         <div class="cmd-list">
@@ -239,7 +253,7 @@
     </section>
 
     <section class="section wrap" id="arquivos">
-      <span class="kicker">06 / mapa do repositório</span>
+      <span class="kicker">Mapa do repositório</span>
       <h2>O que ler primeiro.</h2>
       <div class="card">
         <ul>
