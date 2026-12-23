@@ -7,8 +7,9 @@
   <meta name="description" content="Anvil (anvil-win v0.7.6): canivete suíço portátil e 100% offline em Rust para agentes de IA no Windows 10/11 x86_64. Instala Clang/LLVM 23, Rust 1.100 (gnullvm/UCRT), CMake 4.5, Ninja 1.13, NASM 3.02 e LLDB do pendrive para o SSD sem admin, com servidor MCP de 20 tools e ponte LSP para clangd e rust-analyzer.">
   <meta name="description" lang="en" content="Anvil (anvil-win v0.7.6): portable 100% offline USB-to-SSD C/C++/Rust toolchain (Clang/LLVM 23, Rust 1.100 gnullvm/UCRT, CMake 4.5, Ninja 1.13, NASM 3.02, LLDB) and 20-tool JSON-RPC 2.0 MCP server with clangd and rust-analyzer LSP bridge for AI agents on Windows 10/11 x86_64.">
   <meta name="author" content="1155dosilicon">
-  <meta name="theme-color" content="#faf9f5">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0d0d0c">
+  <meta name="color-scheme" content="dark light">
+  <script>try{if(localStorage.getItem('1155-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#faf9f5';}}catch(e){}</script>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://1155dosilicon.github.io/anvil.html">
   <link rel="alternate" type="text/plain" href="https://1155dosilicon.github.io/llms.txt" title="Documentação para LLMs">
@@ -50,21 +51,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light;
-      --bg: #faf9f5;
-      --bg-raised: #f3f1ea;
-      --surface: #fffefb;
-      --surface-hover: #f6f4ed;
-      --term: #1a1a18;
-      --ink: #141413;
-      --ink-2: #3d3d3a;
-      --muted: #5e5d59;
-      --muted-2: #6b6a64;
-      /* Destaque unico: o verde da marca, escurecido para ter contraste no creme */
-      --green: #4f6546;
-      --green-soft: rgba(79, 101, 70, .09);
-      --line: rgba(20, 20, 19, .12);
-      --line-strong: rgba(20, 20, 19, .24);
+      color-scheme: dark;
+      --bg: #0d0d0c;
+      --bg-raised: #141412;
+      --surface: #181816;
+      --surface-hover: #20201d;
+      --term: #090908;
+      --term-bar: #151513;
+      --ink: #f1efe8;
+      --ink-2: #cfccc4;
+      --muted: #a3a097;
+      --muted-2: #848178;
+      --green: #b7c8aa;
+      --green-soft: rgba(183, 200, 170, .11);
+      --green-border: rgba(183, 200, 170, .48);
+      --line: rgba(241, 239, 232, .10);
+      --line-strong: rgba(241, 239, 232, .20);
+      --topbar-bg: rgba(13, 13, 12, .90);
+      --btn-primary-bg: #f1efe8;
+      --btn-primary-ink: #0d0d0c;
+      --btn-primary-hover: #dcd9cf;
+      --selection-bg: #b7c8aa;
+      --selection-ink: #0d0d0c;
+      --scrollbar-thumb: #363632;
       --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
       --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
@@ -72,11 +81,36 @@
       --nav-h: 68px;
       --ease: cubic-bezier(.2, .7, .2, 1);
     }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #faf9f5;
+      --bg-raised: #f3f1ea;
+      --surface: #fffefb;
+      --surface-hover: #f6f4ed;
+      --term: #1a1a18;
+      --term-bar: #232320;
+      --ink: #141413;
+      --ink-2: #3d3d3a;
+      --muted: #5e5d59;
+      --muted-2: #6b6a64;
+      --green: #4f6546;
+      --green-soft: rgba(79, 101, 70, .09);
+      --green-border: rgba(79, 101, 70, .55);
+      --line: rgba(20, 20, 19, .12);
+      --line-strong: rgba(20, 20, 19, .24);
+      --topbar-bg: rgba(250, 249, 245, .94);
+      --btn-primary-bg: #141413;
+      --btn-primary-ink: #faf9f5;
+      --btn-primary-hover: #3d3d3a;
+      --selection-bg: #4f6546;
+      --selection-ink: #fff;
+      --scrollbar-thumb: #c9c6bb;
+    }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-color: #c9c6bb var(--bg); }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-color: var(--scrollbar-thumb) var(--bg); }
     body { margin: 0; color: var(--ink); background: var(--bg); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
-    ::selection { color: #fff; background: #4f6546; }
+    ::selection { color: var(--selection-ink); background: var(--selection-bg); }
     a { color: inherit; }
     a, button { -webkit-tap-highlight-color: transparent; }
     h1, h2, h3, h4, p, dl, dd, pre { margin: 0; }
@@ -84,16 +118,16 @@
     p, dd { text-wrap: pretty; }
     code { font-family: var(--mono); }
     :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
-    .skip-link { position: fixed; top: -60px; left: 16px; z-index: 100; padding: 10px 14px; border-radius: 8px; color: #fff; background: var(--green); font-weight: 500; text-decoration: none; }
+    .skip-link { position: fixed; top: -60px; left: 16px; z-index: 100; padding: 10px 14px; border-radius: 8px; color: var(--selection-ink); background: var(--green); font-weight: 500; text-decoration: none; }
     .skip-link:focus { top: 16px; }
     .shell { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
 
     /* Navegação */
-    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(250, 249, 245, .94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-    .nav { min-height: var(--nav-h); display: flex; align-items: center; gap: 32px; }
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: var(--topbar-bg); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    .nav { min-height: var(--nav-h); display: flex; align-items: center; gap: 20px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font: 600 14px var(--sans); letter-spacing: .02em; }
     .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--green); background: var(--green-soft); font: 500 12px var(--mono); transition: border-color .2s; }
-    .brand:hover .brand-mark { border-color: rgba(79, 101, 70, .55); }
+    .brand:hover .brand-mark { border-color: var(--green-border); }
     .brand-name span { color: var(--green); }
     .nav-links { margin-left: auto; display: flex; align-items: center; gap: 26px; }
     .nav-links a { color: var(--muted); text-decoration: none; font: 500 14px var(--sans); transition: color .2s; }
@@ -101,7 +135,13 @@
     .nav-links a.is-active { text-decoration-line: underline; text-decoration-color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 10px; }
     .nav-links .nav-cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: transparent; transition: border-color .2s, color .2s; }
     .nav-links .nav-cta:hover { border-color: var(--green); color: var(--green); }
-    .menu-button { display: none; position: relative; width: 42px; height: 42px; margin-left: auto; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: transparent; cursor: pointer; }
+    .theme-toggle { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: transparent; cursor: pointer; flex-shrink: 0; transition: border-color .2s, color .2s; }
+    .theme-toggle:hover { border-color: var(--green); color: var(--green); }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    .menu-button { display: none; position: relative; width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: transparent; cursor: pointer; }
     .menu-button span { position: absolute; left: 12px; right: 12px; height: 1.5px; border-radius: 2px; background: var(--green); transition: transform .25s var(--ease); }
     .menu-button span:first-child { top: 15.5px; }
     .menu-button span:last-child { top: 23px; }
@@ -122,8 +162,8 @@
     /* Botões */
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); text-decoration: none; font: 500 14px var(--sans); transition: background-color .2s, border-color .2s, color .2s; }
-    .button.primary { color: #faf9f5; border-color: #141413; background: #141413; }
-    .button.primary:hover { border-color: #3d3d3a; background: #3d3d3a; }
+    .button.primary { color: var(--btn-primary-ink); border-color: var(--btn-primary-bg); background: var(--btn-primary-bg); }
+    .button.primary:hover { border-color: var(--btn-primary-hover); background: var(--btn-primary-hover); }
     .button.secondary { background: transparent; }
     .button.secondary:hover { border-color: var(--green); color: var(--green); }
     .arrow { display: inline-block; transition: transform .2s var(--ease); }
@@ -181,7 +221,7 @@
     /* Blocos de comando */
     .term-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .term-card { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--term); }
-    .term-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #232320; }
+    .term-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--term-bar); }
     .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: #4a4943; }
     .term-bar span { margin-left: 8px; color: var(--muted-2); font: 400 11.5px var(--mono); }
     .term-body { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; }
@@ -215,6 +255,8 @@
     @media (max-width: 700px) {
       :root { --nav-h: 62px; }
       .shell { width: min(calc(100% - 28px), var(--max)); }
+      .nav { gap: 10px; }
+      .theme-toggle { margin-left: auto; width: 42px; height: 42px; border-radius: 9px; }
       .menu-button { display: block; }
       .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 10px 14px 18px; border-bottom: 1px solid var(--line); background: var(--bg); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s var(--ease), visibility 0s linear .2s; }
       .nav-links.open { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s var(--ease); }
@@ -240,7 +282,6 @@
         <span class="brand-mark" aria-hidden="true">&gt;_</span>
         <span class="brand-name">1155DO<span>SILICON</span></span>
       </a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
       <div class="nav-links" id="nav-links">
         <a href="#toolchains">Toolchains</a>
         <a href="#mcp">MCP (20)</a>
@@ -249,6 +290,11 @@
         <a href="index.html">Portal</a>
         <a class="nav-cta" href="https://github.com/1155dosilicon/anvil-win" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
+      <button class="theme-toggle" type="button" aria-label="Mudar para tema claro" title="Alternar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
     </nav>
   </header>
 
@@ -488,6 +534,21 @@
 
   <script>
     (() => {
+      const themeBtn = document.querySelector('.theme-toggle');
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const syncTheme = light => {
+        if (light) document.documentElement.dataset.theme = 'light';
+        else delete document.documentElement.dataset.theme;
+        if (themeMeta) themeMeta.content = light ? '#faf9f5' : '#0d0d0c';
+        if (themeBtn) themeBtn.setAttribute('aria-label', light ? 'Mudar para tema escuro' : 'Mudar para tema claro');
+      };
+      syncTheme(document.documentElement.dataset.theme === 'light');
+      if (themeBtn) themeBtn.addEventListener('click', () => {
+        const nextLight = document.documentElement.dataset.theme !== 'light';
+        syncTheme(nextLight);
+        try { localStorage.setItem('1155-theme', nextLight ? 'light' : 'dark'); } catch {}
+      });
+
       const menuButton = document.querySelector('.menu-button');
       const navLinks = document.getElementById('nav-links');
       const setMenu = open => {

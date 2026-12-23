@@ -7,7 +7,9 @@
   <meta name="description" content="Estudo preliminar e reprodutível: respostas de 7 LLMs sobre fatos políticos (Brasil, jan–out/2026) são mais ou menos confiáveis que a cobertura da imprensa? Protocolo A/B/C/D, prompts e datasheet abertos. v0.1.0 arquivada em 03/10/2026.">
   <meta name="description" lang="en" content="Preliminary reproducible case study: are responses from 7 LLMs on 2026 Brazilian political facts more or less reliable than press coverage? Open A/B/C/D protocol, prompts, and datasheet. Archived v0.1.0.">
   <meta name="author" content="1155dosilicon">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#0d0d0c">
+  <meta name="color-scheme" content="dark light">
+  <script>try{if(localStorage.getItem('1155-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#faf9f5';}}catch(e){}</script>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://1155dosilicon.github.io/llm-imprensa.html">
   <link rel="alternate" type="text/plain" href="https://1155dosilicon.github.io/llms.txt" title="Documentação para LLMs">
@@ -42,6 +44,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
   <style>
     :root {
+      color-scheme: dark;
+      --bg: #0d0d0c;
+      --bg-raised: #141412;
+      --surface: #181816;
+      --surface-hover: #20201d;
+      --term: #090908;
+      --ink: #f1efe8;
+      --ink-2: #cfccc4;
+      --muted: #a3a097;
+      --muted-2: #848178;
+      --green: #b7c8aa;
+      --green-soft: rgba(183, 200, 170, .11);
+      --line: rgba(241, 239, 232, .10);
+      --line-strong: rgba(241, 239, 232, .20);
+      --topbar-bg: rgba(13, 13, 12, .90);
+      --btn-primary-bg: #f1efe8;
+      --btn-primary-ink: #0d0d0c;
+      --selection-bg: #b7c8aa;
+      --selection-ink: #0d0d0c;
+      --scrollbar-thumb: #363632;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      --max: 960px; --surface-2: #141412; --cyan: #b7c8aa; --amber: #e2b866; --radius: 14px;
+      --nav-h: 68px;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+    :root[data-theme="light"] {
       color-scheme: light;
       --bg: #faf9f5;
       --bg-raised: #f3f1ea;
@@ -52,33 +82,40 @@
       --ink-2: #3d3d3a;
       --muted: #5e5d59;
       --muted-2: #6b6a64;
-      /* Destaque unico: o verde da marca, escurecido para ter contraste no creme */
       --green: #4f6546;
       --green-soft: rgba(79, 101, 70, .09);
       --line: rgba(20, 20, 19, .12);
       --line-strong: rgba(20, 20, 19, .24);
-      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-      --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
-      --max: 960px; --surface-2: #f3f1ea; --cyan: #4f6546; --amber: #80540a; --radius: 14px;
-      --nav-h: 68px;
-      --ease: cubic-bezier(.2, .7, .2, 1);
+      --topbar-bg: rgba(250, 249, 245, .94);
+      --btn-primary-bg: #141413;
+      --btn-primary-ink: #faf9f5;
+      --selection-bg: #4f6546;
+      --selection-ink: #fff;
+      --scrollbar-thumb: #c9c6bb;
+      --surface-2: #f3f1ea; --cyan: #4f6546; --amber: #80540a;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scrollbar-color: var(--scrollbar-thumb) var(--bg); }
     body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--sans); overflow-x: hidden; }
+    ::selection { color: var(--selection-ink); background: var(--selection-bg); }
     a { color: inherit; }
     code, pre, .mono { font-family: var(--mono); }
     .wrap { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
-    .nav-shell { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(250,249,245,.94); backdrop-filter: blur(16px); }
-    .nav { min-height: 66px; display: flex; align-items: center; gap: 24px; }
+    .nav-shell { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: var(--topbar-bg); backdrop-filter: blur(16px); }
+    .nav { min-height: 66px; display: flex; align-items: center; gap: 18px; }
     .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 14px var(--sans); }
-    .logo-mark { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--green); }
+    .logo-mark { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--green); background: var(--green-soft); }
     .logo-word span { color: var(--green); }
     .nav-links { margin-left: auto; display: flex; align-items: center; gap: 20px; }
     .nav-links a { color: var(--muted); text-decoration: none; font: 500 14px var(--sans); }
     .nav-links a:hover { color: var(--green); }
-    .menu { display: none; margin-left: auto; width: 42px; height: 42px; color: var(--green); border: 1px solid var(--line); border-radius: 9px; background: transparent; font: 600 18px var(--mono); cursor: pointer; }
+    .theme-toggle { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: transparent; cursor: pointer; flex-shrink: 0; transition: border-color .2s, color .2s; }
+    .theme-toggle:hover { border-color: var(--green); color: var(--green); }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    .menu { display: none; width: 42px; height: 42px; color: var(--green); border: 1px solid var(--line); border-radius: 9px; background: transparent; font: 600 18px var(--mono); cursor: pointer; }
     .hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
     .kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font: 500 14px var(--sans); }
     h1 { margin: 14px 0 0; font-size: clamp(2.4rem, 5.5vw, 4.4rem); font-family: var(--serif); font-weight: 400; line-height: 1.05; letter-spacing: -.022em; }
@@ -92,7 +129,7 @@
     .meta-grid span { font-size: .88rem; color: var(--muted); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
     .button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 10px; text-decoration: none; font: 500 14px var(--sans); }
-    .button.primary { color: #faf9f5; background: #141413; border-color: #141413; }
+    .button.primary { color: var(--btn-primary-ink); background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); }
     .button.secondary { color: var(--ink); background: transparent; }
     .section { padding: 52px 0; border-bottom: 1px solid var(--line); }
     h2 { margin: 0 0 12px; font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-family: var(--serif); font-weight: 400; letter-spacing: -.018em; }
@@ -117,6 +154,8 @@
       .meta-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
       .nav-links.open { display: flex; position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; align-items: flex-start; padding: 16px 20px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .nav { gap: 10px; }
+      .theme-toggle { margin-left: auto; width: 42px; height: 42px; border-radius: 9px; }
       .menu { display: block; }
       table { display: block; overflow-x: auto; }
     }
@@ -126,7 +165,6 @@
   <header class="nav-shell">
     <nav class="nav wrap" aria-label="Navegação">
       <a class="logo" href="index.html"><span class="logo-mark">&gt;_</span><span class="logo-word">1155DO<span>SILICON</span></span></a>
-      <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">≡</button>
       <div class="nav-links" id="nav-links">
         <a href="index.html#projetos">Projetos</a>
         <a href="#metodologia">Método</a>
@@ -134,6 +172,11 @@
         <a href="#reproduzir">Reproduzir</a>
         <a href="https://github.com/1155dosilicon/llm-imprensa-2026" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
+      <button class="theme-toggle" type="button" aria-label="Mudar para tema claro" title="Alternar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">≡</button>
     </nav>
   </header>
 
@@ -276,6 +319,21 @@
   </footer>
 
   <script>
+    const themeBtn = document.querySelector('.theme-toggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const syncTheme = light => {
+      if (light) document.documentElement.dataset.theme = 'light';
+      else delete document.documentElement.dataset.theme;
+      if (themeMeta) themeMeta.content = light ? '#faf9f5' : '#0d0d0c';
+      if (themeBtn) themeBtn.setAttribute('aria-label', light ? 'Mudar para tema escuro' : 'Mudar para tema claro');
+    };
+    syncTheme(document.documentElement.dataset.theme === 'light');
+    if (themeBtn) themeBtn.addEventListener('click', () => {
+      const nextLight = document.documentElement.dataset.theme !== 'light';
+      syncTheme(nextLight);
+      try { localStorage.setItem('1155-theme', nextLight ? 'light' : 'dark'); } catch {}
+    });
+
     const menuButton = document.querySelector('.menu');
     const navLinks = document.querySelector('.nav-links');
     menuButton.addEventListener('click', () => {

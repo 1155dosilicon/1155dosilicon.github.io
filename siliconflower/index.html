@@ -7,8 +7,9 @@
   <meta name="description" content="Siliconflower (v0.26.0): agente de IA de linha de comando para Linux e Windows (x86_64) com tela cheia em Rust que não pisca, 34 ferramentas nativas, LSP, subagentes, cliente/servidor MCP e modelos da Alibaba Cloud (Qwen, DeepSeek e GLM).">
   <meta name="description" lang="en" content="Siliconflower (v0.26.0): CLI AI coding agent for Linux and Windows x86_64 featuring a flicker-free Rust TUI, 34 native parallel tools, LSP diagnostics, subagents, MCP client/server, and Alibaba Cloud models (Qwen, DeepSeek, GLM).">
   <meta name="author" content="1155dosilicon">
-  <meta name="theme-color" content="#faf9f5">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0d0d0c">
+  <meta name="color-scheme" content="dark light">
+  <script>try{if(localStorage.getItem('1155-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#faf9f5';}}catch(e){}</script>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://1155dosilicon.github.io/siliconflower/">
   <meta property="og:locale" content="pt_BR">
@@ -50,31 +51,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light;
-      --bg: #faf9f5;
-      --bg-raised: #f3f1ea;
-      --surface: #fffefb;
-      --surface-hover: #f6f4ed;
-      --term: #1a1a18;
-      --ink: #141413;
-      --ink-2: #3d3d3a;
-      --muted: #5e5d59;
-      --muted-2: #6b6a64;
-      /* Destaque unico: o verde da marca, escurecido para ter contraste no creme */
-      --green: #4f6546;
+      color-scheme: dark;
+      --bg: #0d0d0c;
+      --bg-raised: #141412;
+      --bg-deep: #141412;
+      --surface: #181816;
+      --surface-hover: #20201d;
+      --term: #090908;
+      --term-bar: #151513;
+      --ink: #f1efe8;
+      --ink-2: #cfccc4;
+      --muted: #a3a097;
+      --muted-2: #848178;
+      --green: #b7c8aa;
+      --green-soft: rgba(183, 200, 170, .11);
       --coral: var(--green);
       --coral-bright: var(--green);
       --blossom: var(--green);
       --green-diff: #7ee09b;
       --red-diff: #f07b7e;
-      --gold: #80540a;
+      --gold: #e2b866;
+      --gold-border: rgba(226, 184, 102, .38);
+      --gold-soft: rgba(226, 184, 102, .07);
       --coral-soft: var(--green-soft);
       --blossom-soft: var(--green-soft);
-      --line-coral: rgba(79, 101, 70, .38);
-      --bg-deep: #f3f1ea;
-      --green-soft: rgba(79, 101, 70, .09);
-      --line: rgba(20, 20, 19, .12);
-      --line-strong: rgba(20, 20, 19, .24);
+      --line-coral: rgba(183, 200, 170, .42);
+      --line: rgba(241, 239, 232, .10);
+      --line-strong: rgba(241, 239, 232, .20);
+      --topbar-bg: rgba(13, 13, 12, .90);
+      --btn-primary-bg: #f1efe8;
+      --btn-primary-ink: #0d0d0c;
+      --btn-primary-hover: #dcd9cf;
+      --selection-bg: #b7c8aa;
+      --selection-ink: #0d0d0c;
+      --scrollbar-thumb: #363632;
+      --meter-off: #2a2a26;
+      --svg-petal-1: #b7c8aa;
+      --svg-petal-2: #8da381;
+      --svg-petal-3: #5a704e;
+      --svg-stroke: #b7c8aa;
+      --svg-stroke-mid: #8da381;
+      --svg-stroke-soft: rgba(183, 200, 170, .45);
+      --svg-ring: rgba(241, 239, 232, .11);
+      --svg-ring-accent: rgba(183, 200, 170, .28);
       --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
       --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
@@ -82,9 +101,47 @@
       --nav-h: 68px;
       --ease: cubic-bezier(.2, .7, .2, 1);
     }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #faf9f5;
+      --bg-raised: #f3f1ea;
+      --bg-deep: #f3f1ea;
+      --surface: #fffefb;
+      --surface-hover: #f6f4ed;
+      --term: #1a1a18;
+      --term-bar: #232320;
+      --ink: #141413;
+      --ink-2: #3d3d3a;
+      --muted: #5e5d59;
+      --muted-2: #6b6a64;
+      --green: #4f6546;
+      --green-soft: rgba(79, 101, 70, .09);
+      --gold: #80540a;
+      --gold-border: rgba(128, 84, 10, .4);
+      --gold-soft: rgba(128, 84, 10, .05);
+      --line-coral: rgba(79, 101, 70, .38);
+      --line: rgba(20, 20, 19, .12);
+      --line-strong: rgba(20, 20, 19, .24);
+      --topbar-bg: rgba(250, 249, 245, .94);
+      --btn-primary-bg: #141413;
+      --btn-primary-ink: #faf9f5;
+      --btn-primary-hover: #3d3d3a;
+      --selection-bg: #4f6546;
+      --selection-ink: #fff;
+      --scrollbar-thumb: #c9c6bb;
+      --meter-off: #dcd9ce;
+      --svg-petal-1: #8da381;
+      --svg-petal-2: #6d8562;
+      --svg-petal-3: #a9b99f;
+      --svg-stroke: #4f6546;
+      --svg-stroke-mid: #6d8562;
+      --svg-stroke-soft: rgba(79, 101, 70, .5);
+      --svg-ring: rgba(20, 20, 19, .09);
+      --svg-ring-accent: rgba(79, 101, 70, .24);
+    }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-color: #c9c6bb var(--bg); }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-color: var(--scrollbar-thumb) var(--bg); }
     body {
       margin: 0;
       color: var(--ink);
@@ -94,7 +151,7 @@
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
-    ::selection { color: #fff; background: #4f6546; }
+    ::selection { color: var(--selection-ink); background: var(--selection-bg); }
     a { color: inherit; }
     a, button { -webkit-tap-highlight-color: transparent; }
     img { display: block; max-width: 100%; }
@@ -102,7 +159,7 @@
     h1, h2, h3 { font-weight: 400; text-wrap: balance; }
     code, kbd { font-family: var(--mono); }
     :focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
-    .skip-link { position: fixed; top: -60px; left: 16px; z-index: 120; padding: 10px 14px; border-radius: 8px; color: #fff; background: var(--green); font-weight: 500; text-decoration: none; }
+    .skip-link { position: fixed; top: -60px; left: 16px; z-index: 120; padding: 10px 14px; border-radius: 8px; color: var(--selection-ink); background: var(--green); font-weight: 500; text-decoration: none; }
     .skip-link:focus { top: 16px; }
     .shell { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
 
@@ -110,11 +167,11 @@
     .topbar {
       position: sticky; top: 0; z-index: 40;
       border-bottom: 1px solid var(--line);
-      background: rgba(250, 249, 245, .94);
+      background: var(--topbar-bg);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
     }
-    .nav { min-height: var(--nav-h); display: flex; align-items: center; gap: 24px; }
+    .nav { min-height: var(--nav-h); display: flex; align-items: center; gap: 18px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font: 600 14px var(--sans); letter-spacing: .02em; }
     .brand-mark {
       display: grid; place-items: center;
@@ -144,7 +201,13 @@
       transition: border-color .2s, background-color .2s, color .2s;
     }
     .nav-links .nav-cta:hover { border-color: var(--coral); background: var(--green-soft); color: var(--green); }
-    .menu-button { display: none; position: relative; width: 42px; height: 42px; margin-left: auto; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: transparent; cursor: pointer; }
+    .theme-toggle { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: transparent; cursor: pointer; flex-shrink: 0; transition: border-color .2s, color .2s; }
+    .theme-toggle:hover { border-color: var(--green); color: var(--green); }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    .menu-button { display: none; position: relative; width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: transparent; cursor: pointer; }
     .menu-button span { position: absolute; left: 12px; right: 12px; height: 1.5px; border-radius: 2px; background: var(--coral); transition: transform .25s var(--ease); }
     .menu-button span:first-child { top: 15.5px; }
     .menu-button span:last-child { top: 23px; }
@@ -210,11 +273,11 @@
       transition: transform .18s var(--ease), background-color .2s, border-color .2s, color .2s, box-shadow .2s;
     }
     .button.primary {
-      color: #faf9f5;
-      border-color: #141413;
-      background: #141413;
+      color: var(--btn-primary-ink);
+      border-color: var(--btn-primary-bg);
+      background: var(--btn-primary-bg);
     }
-    .button.primary:hover { border-color: #3d3d3a; background: #3d3d3a; }
+    .button.primary:hover { border-color: var(--btn-primary-hover); background: var(--btn-primary-hover); }
     .button.secondary { background: transparent; }
     .button.secondary:hover { border-color: var(--coral); color: var(--coral-bright); }
     .arrow { display: inline-block; transition: transform .2s var(--ease); }
@@ -429,7 +492,7 @@
     .pg-desc strong { display: block; margin-bottom: 6px; font: 500 14.5px var(--mono); color: var(--ink); }
     .pg-desc p { color: var(--muted); font-size: .92rem; line-height: 1.6; }
     .meter-bars { display: flex; align-items: flex-end; gap: 6px; height: 42px; margin-top: 14px; }
-    .meter-bars i { flex: 1; border-radius: 3px 3px 0 0; background: #dcd9ce; transition: background-color .25s; }
+    .meter-bars i { flex: 1; border-radius: 3px 3px 0 0; background: var(--meter-off); transition: background-color .25s; }
     .meter-bars i.on { background: var(--green); }
     .meter-bars i:nth-child(1) { height: 22%; }
     .meter-bars i:nth-child(2) { height: 34%; }
@@ -493,7 +556,7 @@
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       padding: 12px 16px;
       border-bottom: 1px solid var(--line);
-      background: #232320;
+      background: var(--term-bar);
     }
     .install-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .itab {
@@ -554,9 +617,9 @@
     .caution-strip {
       margin-top: 26px;
       padding: 16px 20px;
-      border: 1px dashed rgba(128, 84, 10, .4);
+      border: 1px dashed var(--gold-border);
       border-radius: 12px;
-      background: rgba(128, 84, 10, .05);
+      background: var(--gold-soft);
       color: var(--ink-2);
       font-size: .9rem;
       line-height: 1.6;
@@ -593,6 +656,8 @@
     @media (max-width: 720px) {
       :root { --nav-h: 62px; }
       .shell { width: min(calc(100% - 28px), var(--max)); }
+      .nav { gap: 10px; }
+      .theme-toggle { margin-left: auto; width: 42px; height: 42px; border-radius: 9px; }
       .menu-button { display: block; }
       .nav-links {
         position: absolute; top: 100%; left: 0; right: 0;
@@ -629,7 +694,6 @@
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-sub">siliconflower</span>
       </a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
       <div class="nav-links" id="nav-links">
         <a href="#terminal">Terminal</a>
         <a href="#recursos">Recursos</a>
@@ -637,6 +701,11 @@
         <a href="#instalar">Instalar</a>
         <a class="nav-cta" href="https://github.com/1155dosilicon/siliconflower" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
+      <button class="theme-toggle" type="button" aria-label="Mudar para tema claro" title="Alternar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
     </nav>
   </header>
 
@@ -659,14 +728,14 @@
           <svg class="emblem-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="petalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#8da381" stop-opacity=".95"/>
-                <stop offset="55%" stop-color="#6d8562" stop-opacity=".75"/>
-                <stop offset="100%" stop-color="#a9b99f" stop-opacity=".42"/>
+                <stop offset="0%" stop-color="var(--svg-petal-1)" stop-opacity=".95"/>
+                <stop offset="55%" stop-color="var(--svg-petal-2)" stop-opacity=".75"/>
+                <stop offset="100%" stop-color="var(--svg-petal-3)" stop-opacity=".42"/>
               </linearGradient>
               <linearGradient id="petalAlt" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#a9b99f" stop-opacity=".85"/>
-                <stop offset="60%" stop-color="#6d8562" stop-opacity=".45"/>
-                <stop offset="100%" stop-color="#4f6546" stop-opacity=".35"/>
+                <stop offset="0%" stop-color="var(--svg-petal-1)" stop-opacity=".8"/>
+                <stop offset="60%" stop-color="var(--svg-petal-2)" stop-opacity=".45"/>
+                <stop offset="100%" stop-color="var(--svg-petal-3)" stop-opacity=".35"/>
               </linearGradient>
               <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#e4ecdf"/>
@@ -677,9 +746,9 @@
 
             <!-- Anéis externos de silício -->
             <g class="ring-slow" fill="none">
-              <circle cx="200" cy="200" r="176" stroke="rgba(79,101,70,.24)" stroke-width="1" stroke-dasharray="6 10"/>
-              <circle cx="200" cy="200" r="154" stroke="rgba(20,20,19,.09)" stroke-width="1"/>
-              <g fill="#6d8562" opacity=".65">
+              <circle cx="200" cy="200" r="176" stroke="var(--svg-ring-accent)" stroke-width="1" stroke-dasharray="6 10"/>
+              <circle cx="200" cy="200" r="154" stroke="var(--svg-ring)" stroke-width="1"/>
+              <g fill="var(--svg-stroke-mid)" opacity=".75">
                 <circle cx="200" cy="24" r="3"/>
                 <circle cx="376" cy="200" r="3"/>
                 <circle cx="200" cy="376" r="3"/>
@@ -687,70 +756,70 @@
               </g>
             </g>
             <g class="ring-rev" fill="none">
-              <circle cx="200" cy="200" r="136" stroke="rgba(79,101,70,.22)" stroke-width="1" stroke-dasharray="2 8"/>
-              <polygon points="200,56 324,128 324,272 200,344 76,272 76,128" stroke="rgba(79,101,70,.16)" stroke-width="1"/>
+              <circle cx="200" cy="200" r="136" stroke="var(--svg-ring-accent)" stroke-width="1" stroke-dasharray="2 8"/>
+              <polygon points="200,56 324,128 324,272 200,344 76,272 76,128" stroke="var(--svg-ring-accent)" stroke-opacity=".75" stroke-width="1"/>
             </g>
 
             <!-- Flor de silício (8 pétalas geométricas com trilhas PCB) -->
             <g class="flower-breathe">
               <!-- Camada de pétalas traseira (45°) -->
               <g transform="rotate(22.5 200 200)">
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(45 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(90 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(135 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(180 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(225 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(270 200 200)"/>
-                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="rgba(79,101,70,.5)" stroke-width="1" transform="rotate(315 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="var(--svg-stroke-soft)" stroke-width="1"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="var(--svg-stroke-soft)" stroke-width="1" transform="rotate(45 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="var(--svg-stroke-soft)" stroke-width="1" transform="rotate(90 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="var(--svg-stroke-soft)" stroke-width="1" transform="rotate(135 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="var(--svg-stroke-soft)" stroke-width="1" transform="rotate(180 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="var(--svg-stroke-soft)" stroke-width="1" transform="rotate(225 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="var(--svg-stroke-soft)" stroke-width="1" transform="rotate(270 200 200)"/>
+                <path d="M200 200 C176 150, 174 96, 200 62 C226 96, 224 150, 200 200Z" fill="url(#petalAlt)" fill-opacity=".34" stroke="var(--svg-stroke-soft)" stroke-width="1" transform="rotate(315 200 200)"/>
               </g>
 
               <!-- Camada principal com trilhas de circuito -->
               <g id="main-petals">
                 <g transform="rotate(0 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#4f6546" stroke-width="1.4"/>
-                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#4f6546" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
-                  <circle cx="200" cy="80" r="3" fill="#4f6546"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="var(--svg-stroke)" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
+                  <circle cx="200" cy="80" r="3" fill="var(--svg-stroke)"/>
                 </g>
                 <g transform="rotate(45 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#6d8562" stroke-width="1.2"/>
-                  <path d="M200 172 L200 94" stroke="#4f6546" stroke-opacity=".45" stroke-width="1" fill="none"/>
-                  <circle cx="200" cy="90" r="2.6" fill="#a9b99f"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="var(--svg-stroke-mid)" stroke-width="1.2"/>
+                  <path d="M200 172 L200 94" stroke="var(--svg-stroke)" stroke-opacity=".45" stroke-width="1" fill="none"/>
+                  <circle cx="200" cy="90" r="2.6" fill="var(--svg-petal-1)"/>
                 </g>
                 <g transform="rotate(90 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#4f6546" stroke-width="1.4"/>
-                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#4f6546" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
-                  <circle cx="200" cy="80" r="3" fill="#4f6546"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="var(--svg-stroke)" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
+                  <circle cx="200" cy="80" r="3" fill="var(--svg-stroke)"/>
                 </g>
                 <g transform="rotate(135 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#6d8562" stroke-width="1.2"/>
-                  <path d="M200 172 L200 94" stroke="#4f6546" stroke-opacity=".45" stroke-width="1" fill="none"/>
-                  <circle cx="200" cy="90" r="2.6" fill="#a9b99f"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="var(--svg-stroke-mid)" stroke-width="1.2"/>
+                  <path d="M200 172 L200 94" stroke="var(--svg-stroke)" stroke-opacity=".45" stroke-width="1" fill="none"/>
+                  <circle cx="200" cy="90" r="2.6" fill="var(--svg-petal-1)"/>
                 </g>
                 <g transform="rotate(180 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#4f6546" stroke-width="1.4"/>
-                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#4f6546" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
-                  <circle cx="200" cy="80" r="3" fill="#4f6546"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="var(--svg-stroke)" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
+                  <circle cx="200" cy="80" r="3" fill="var(--svg-stroke)"/>
                 </g>
                 <g transform="rotate(225 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#6d8562" stroke-width="1.2"/>
-                  <path d="M200 172 L200 94" stroke="#4f6546" stroke-opacity=".45" stroke-width="1" fill="none"/>
-                  <circle cx="200" cy="90" r="2.6" fill="#a9b99f"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="var(--svg-stroke-mid)" stroke-width="1.2"/>
+                  <path d="M200 172 L200 94" stroke="var(--svg-stroke)" stroke-opacity=".45" stroke-width="1" fill="none"/>
+                  <circle cx="200" cy="90" r="2.6" fill="var(--svg-petal-1)"/>
                 </g>
                 <g transform="rotate(270 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="#4f6546" stroke-width="1.4"/>
-                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="#4f6546" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
-                  <circle cx="200" cy="80" r="3" fill="#4f6546"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".28" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+                  <path d="M200 172 L200 84 M200 128 L184 112 M200 128 L216 112" stroke="var(--svg-stroke)" stroke-opacity=".6" stroke-width="1.1" fill="none"/>
+                  <circle cx="200" cy="80" r="3" fill="var(--svg-stroke)"/>
                 </g>
                 <g transform="rotate(315 200 200)">
-                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="#6d8562" stroke-width="1.2"/>
-                  <path d="M200 172 L200 94" stroke="#4f6546" stroke-opacity=".45" stroke-width="1" fill="none"/>
-                  <circle cx="200" cy="90" r="2.6" fill="#a9b99f"/>
+                  <path d="M200 200 C166 146, 168 92, 200 46 C232 92, 234 146, 200 200Z" fill="url(#petalGrad)" fill-opacity=".24" stroke="var(--svg-stroke-mid)" stroke-width="1.2"/>
+                  <path d="M200 172 L200 94" stroke="var(--svg-stroke)" stroke-opacity=".45" stroke-width="1" fill="none"/>
+                  <circle cx="200" cy="90" r="2.6" fill="var(--svg-petal-1)"/>
                 </g>
               </g>
 
               <!-- Núcleo: die de silício -->
-              <rect x="164" y="164" width="72" height="72" rx="14" fill="#171412" stroke="#4f6546" stroke-width="1.8"/>
+              <rect x="164" y="164" width="72" height="72" rx="14" fill="#171412" stroke="var(--svg-stroke)" stroke-width="1.8"/>
               <rect x="174" y="174" width="52" height="52" rx="9" fill="url(#coreGrad)" class="die-pulse"/>
               <rect x="184" y="184" width="32" height="32" rx="5" fill="#151513" stroke="rgba(255,240,232,.55)" stroke-width="1"/>
               <text x="200" y="205" text-anchor="middle" fill="#dbe6d4" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">&gt;_</text>
@@ -932,51 +1001,45 @@
 
       <div class="arch-wrap">
         <svg class="arch-svg" viewBox="0 0 920 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxo de arquitetura do Siliconflower">
-          <defs>
-            <linearGradient id="boxLine" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#4f6546"/>
-              <stop offset="100%" stop-color="#4f6546"/>
-            </linearGradient>
-          </defs>
-          <!-- Conexões animadas -->
-          <g fill="none" stroke-width="1.8">
-            <path d="M210 130 L310 130" stroke="#4f6546"/>
-            <path d="M530 104 L640 62" stroke="#4f6546"/>
-            <path d="M530 130 L640 130" stroke="#4f6546"/>
-            <path d="M530 156 L640 198" stroke="#4f6546"/>
+          <!-- Conexões -->
+          <g fill="none" stroke-width="1.8" stroke="var(--svg-stroke-soft)">
+            <path d="M210 130 L310 130"/>
+            <path d="M530 104 L640 62"/>
+            <path d="M530 130 L640 130"/>
+            <path d="M530 156 L640 198"/>
           </g>
           <!-- Nó 1: TUI Rust -->
           <g>
-            <rect x="20" y="76" width="190" height="108" rx="14" fill="#fffefb" stroke="url(#boxLine)" stroke-width="1.5"/>
-            <text x="115" y="108" text-anchor="middle" fill="#4f6546" font-family="JetBrains Mono, monospace" font-size="11.5">TELA NATIVA</text>
-            <text x="115" y="132" text-anchor="middle" fill="#141413" font-family="Inter, sans-serif" font-size="16" font-weight="600">Rust TUI</text>
-            <text x="115" y="156" text-anchor="middle" fill="#5e5d59" font-family="JetBrains Mono, monospace" font-size="11">mouse · diff · imagem</text>
+            <rect x="20" y="76" width="190" height="108" rx="14" fill="var(--surface)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="115" y="108" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="11.5">TELA NATIVA</text>
+            <text x="115" y="132" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="16" font-weight="600">Rust TUI</text>
+            <text x="115" y="156" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11">mouse · diff · imagem</text>
           </g>
           <!-- Nó 2: Motor -->
           <g>
-            <rect x="310" y="64" width="220" height="132" rx="14" fill="#fffefb" stroke="#4f6546" stroke-width="1.8"/>
-            <text x="420" y="96" text-anchor="middle" fill="#4f6546" font-family="JetBrains Mono, monospace" font-size="11.5">ORQUESTRADOR</text>
-            <text x="420" y="122" text-anchor="middle" fill="#141413" font-family="Inter, sans-serif" font-size="17" font-weight="600">Motor Siliconflower</text>
-            <text x="420" y="146" text-anchor="middle" fill="#5e5d59" font-family="JetBrains Mono, monospace" font-size="11">hooks · permissões · undo</text>
-            <text x="420" y="168" text-anchor="middle" fill="#6b6a64" font-family="JetBrains Mono, monospace" font-size="10.5">~/.siliconflower/ (0600)</text>
+            <rect x="310" y="64" width="220" height="132" rx="14" fill="var(--surface)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="420" y="96" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="11.5">ORQUESTRADOR</text>
+            <text x="420" y="122" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="17" font-weight="600">Motor Siliconflower</text>
+            <text x="420" y="146" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11">hooks · permissões · undo</text>
+            <text x="420" y="168" text-anchor="middle" fill="var(--muted-2)" font-family="JetBrains Mono, monospace" font-size="10.5">~/.siliconflower/ (0600)</text>
           </g>
           <!-- Nó 3A: Alibaba Cloud -->
           <g>
-            <rect x="640" y="24" width="256" height="72" rx="12" fill="#fffefb" stroke="rgba(79,101,70,.5)" stroke-width="1.4"/>
-            <text x="768" y="54" text-anchor="middle" fill="#4f6546" font-family="Inter, sans-serif" font-size="14.5" font-weight="600">Alibaba Cloud API</text>
-            <text x="768" y="76" text-anchor="middle" fill="#5e5d59" font-family="JetBrains Mono, monospace" font-size="11">Qwen · DeepSeek · GLM</text>
+            <rect x="640" y="24" width="256" height="72" rx="12" fill="var(--surface)" stroke="var(--svg-stroke-soft)" stroke-width="1.4"/>
+            <text x="768" y="54" text-anchor="middle" fill="var(--green)" font-family="Inter, sans-serif" font-size="14.5" font-weight="600">Alibaba Cloud API</text>
+            <text x="768" y="76" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="11">Qwen · DeepSeek · GLM</text>
           </g>
           <!-- Nó 3B: 34 Tools + LSP -->
           <g>
-            <rect x="640" y="106" width="256" height="60" rx="12" fill="#fffefb" stroke="rgba(79,101,70,.5)" stroke-width="1.4"/>
-            <text x="768" y="132" text-anchor="middle" fill="#4f6546" font-family="Inter, sans-serif" font-size="14" font-weight="600">34 Tools + LSP + Worktrees</text>
-            <text x="768" y="151" text-anchor="middle" fill="#5e5d59" font-family="JetBrains Mono, monospace" font-size="10.5">TS · Rust · C/C++ · Python · Go</text>
+            <rect x="640" y="106" width="256" height="60" rx="12" fill="var(--surface)" stroke="var(--svg-stroke-soft)" stroke-width="1.4"/>
+            <text x="768" y="132" text-anchor="middle" fill="var(--green)" font-family="Inter, sans-serif" font-size="14" font-weight="600">34 Tools + LSP + Worktrees</text>
+            <text x="768" y="151" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">TS · Rust · C/C++ · Python · Go</text>
           </g>
           <!-- Nó 3C: Subagentes & MCP -->
           <g>
-            <rect x="640" y="176" width="256" height="64" rx="12" fill="#fffefb" stroke="rgba(79,101,70,.5)" stroke-width="1.4"/>
-            <text x="768" y="203" text-anchor="middle" fill="#4f6546" font-family="Inter, sans-serif" font-size="14" font-weight="600">Subagentes &amp; MCP</text>
-            <text x="768" y="223" text-anchor="middle" fill="#5e5d59" font-family="JetBrains Mono, monospace" font-size="10.5">stdio · HTTP · SSE · Claude Code</text>
+            <rect x="640" y="176" width="256" height="64" rx="12" fill="var(--surface)" stroke="var(--svg-stroke-soft)" stroke-width="1.4"/>
+            <text x="768" y="203" text-anchor="middle" fill="var(--green)" font-family="Inter, sans-serif" font-size="14" font-weight="600">Subagentes &amp; MCP</text>
+            <text x="768" y="223" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">stdio · HTTP · SSE · Claude Code</text>
           </g>
         </svg>
       </div>
@@ -1163,6 +1226,22 @@
   <script>
     (() => {
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Tema (escuro por padrão)
+      const themeBtn = document.querySelector('.theme-toggle');
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const syncTheme = light => {
+        if (light) document.documentElement.dataset.theme = 'light';
+        else delete document.documentElement.dataset.theme;
+        if (themeMeta) themeMeta.content = light ? '#faf9f5' : '#0d0d0c';
+        if (themeBtn) themeBtn.setAttribute('aria-label', light ? 'Mudar para tema escuro' : 'Mudar para tema claro');
+      };
+      syncTheme(document.documentElement.dataset.theme === 'light');
+      if (themeBtn) themeBtn.addEventListener('click', () => {
+        const nextLight = document.documentElement.dataset.theme !== 'light';
+        syncTheme(nextLight);
+        try { localStorage.setItem('1155-theme', nextLight ? 'light' : 'dark'); } catch {}
+      });
 
       // Menu mobile
       const menuBtn = document.querySelector('.menu-button');
