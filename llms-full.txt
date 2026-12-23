@@ -156,4 +156,4 @@ O **otimizador-windows** (v3.4.1) é uma automação pós-instalação em PowerS
 - **Foco:** Performance extrema de software, ferramentas para sistemas operacionais (Windows e Linux) e infraestrutura/toolchains para agentes autônomos de Inteligência Artificial.
 - **GitHub:** [https://github.com/1155dosilicon](https://github.com/1155dosilicon) (Repositórios públicos ativos)
 - **YouTube:** [https://youtube.com/@1155doSilicon](https://youtube.com/@1155doSilicon)
-- **Licenças:** a maioria em MIT; monitores do Windows em GPL-2.0, anvil-zig e Rumble Racing em GPL-3.0, Roleta em BSD-3-Clause e o estudo em CC-BY-4.0 (veja cada repositório).
+- **Licenças:** a maioria em MIT; monitores do Windows em GPL-2.0, anvil-zig, WinTask, winshot e Rumble Racing em GPL-3.0, Roleta em BSD-3-Clause e o estudo em CC-BY-4.0 (veja cada repositório).
